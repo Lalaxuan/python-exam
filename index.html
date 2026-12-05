@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《Python資料科學導論》期末考互動練習系統（陳祥輝老師課程 1151）</title>
+<style>
+/* ================= 基礎 ================= */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:#1F2328;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+code,pre,textarea,.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace}
+a{color:#1976D2}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+h1,h2,h3,h4{line-height:1.35;margin:.6em 0 .4em}
+pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}
+.tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #D0D7DE;border-radius:6px;margin:8px 0}
+.tbl-wrap table{min-width:560px}
+th,td{border-bottom:1px solid #EAEEF2;padding:6px 8px;text-align:left;vertical-align:top;font-size:13.5px}
+th{background:#F6F8FA;font-weight:600;white-space:nowrap}
+td code{background:#F7F7F7;border:1px solid #EAEEF2;border-radius:4px;padding:0 4px;font-size:12.5px;word-break:break-all}
+.muted{color:#656D76}
+.small{font-size:12.5px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid #D0D7DE;background:#F6F8FA;margin:0 4px 4px 0;white-space:nowrap}
+.tag.lv-basic{background:#E8F5E9;border-color:#A5D6A7;color:#1B5E20}
+.tag.lv-adv{background:#E3F2FD;border-color:#90CAF9;color:#0D47A1}
+.tag.lv-final{background:#FFF3E0;border-color:#FFB74D;color:#E65100}
+.tag.out{background:#F3E5F5;border-color:#CE93D8;color:#4A148C}
+
+/* ================= Sticky 導覽列 ================= */
+#topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid #D0D7DE;backdrop-filter:saturate(1.2) blur(4px)}
+#topbar .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 4px}
+#topbar .brand{font-weight:700;font-size:15px;white-space:nowrap}
+#topbar .prog{flex:1 1 180px;min-width:150px;display:flex;align-items:center;gap:8px}
+.progbar{flex:1;height:8px;background:#EAEEF2;border-radius:99px;overflow:hidden}
+.progbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#43A047,#1976D2);transition:width .4s}
+#progText{font-size:13px;white-space:nowrap;color:#1F2328}
+.tb-btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #D0D7DE;background:#F6F8FA;color:#1F2328;border-radius:6px;padding:5px 10px;font-size:13px;line-height:1.3}
+.btn:hover{background:#EEF1F4}
+.btn.primary{background:#1976D2;border-color:#1565C0;color:#fff}
+.btn.primary:hover{background:#1565C0}
+.btn.run{background:#2E7D32;border-color:#1B5E20;color:#fff;font-weight:700;padding:7px 14px}
+.btn.run:hover{background:#1B5E20}
+.btn.warn{background:#FFF8E1;border-color:#FFD54F}
+.btn.danger{background:#FFEBEE;border-color:#EF9A9A;color:#B71C1C}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+#capsules{display:flex;gap:5px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cap{flex:0 0 auto;min-width:32px;height:28px;border-radius:99px;border:1px solid #D0D7DE;background:#fff;font-size:12.5px;font-weight:600;color:#57606A;padding:0 8px}
+.cap.pass{background:#2E7D32;border-color:#1B5E20;color:#fff}
+.cap.fail{background:#D32F2F;border-color:#B71C1C;color:#fff}
+.cap.cur{outline:2px solid #1976D2;outline-offset:1px}
+.filter-sw{display:inline-flex;border:1px solid #D0D7DE;border-radius:6px;overflow:hidden}
+.filter-sw button{border:0;background:#fff;padding:5px 10px;font-size:13px;color:#57606A}
+.filter-sw button.on{background:#1976D2;color:#fff}
+
+/* ================= 總複習面板 ================= */
+#review{margin:14px 0 18px;border:1px solid #D0D7DE;border-radius:8px;overflow:hidden}
+#review>.rv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#F6F8FA;border-bottom:1px solid #D0D7DE;cursor:pointer;user-select:none}
+#review>.rv-head h2{font-size:16px;margin:0}
+#review.collapsed>.rv-body{display:none}
+#review.collapsed>.rv-head{border-bottom:0}
+.rv-tabs{display:flex;gap:0;border-bottom:1px solid #D0D7DE;overflow-x:auto;background:#fff}
+.rv-tabs button{border:0;background:none;padding:10px 14px;font-size:14px;color:#57606A;border-bottom:3px solid transparent;white-space:nowrap}
+.rv-tabs button.on{color:#1976D2;border-bottom-color:#1976D2;font-weight:700}
+.rv-pane{display:none;padding:12px 14px 16px}
+.rv-pane.on{display:block}
+.fold{border:1px solid #D0D7DE;border-radius:6px;margin:10px 0;background:#fff}
+.fold>summary{cursor:pointer;padding:8px 12px;font-weight:600;background:#FAFBFC;border-radius:6px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸ ";color:#1976D2}
+.fold[open]>summary::before{content:"▾ "}
+.fold>.fold-body{padding:6px 12px 12px}
+.timeline{list-style:none;margin:0;padding:0;border-left:3px solid #90CAF9}
+.timeline li{position:relative;padding:4px 0 10px 14px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:#1976D2;border:2px solid #fff}
+.timeline b{color:#0D47A1}
+.callout{border-left:4px solid #FFB300;background:#FFF8E1;padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0}
+.callout.red{border-color:#E53935;background:#FFEBEE}
+.callout.blue{border-color:#1976D2;background:#E3F2FD}
+.callout.green{border-color:#43A047;background:#E8F5E9}
+.sop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.sop{border:1px solid #D0D7DE;border-radius:8px;padding:10px 12px;background:#fff;position:relative}
+.sop .no{position:absolute;top:-10px;left:10px;background:#1976D2;color:#fff;border-radius:99px;font-weight:700;font-size:12px;padding:1px 10px}
+.sop h4{margin:.5em 0 .3em;font-size:15px}
+.code{background:#F7F7F7;border:1px solid #D0D7DE;border-radius:6px;padding:8px 10px;font-size:13px;margin:6px 0;white-space:pre;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.code .c{color:#6A737D}
+.code .k{color:#D73A49;font-weight:600}
+.code .s{color:#032F62}
+.code .bad{background:#FFEBEE;text-decoration:wavy underline #E53935}
+.sym-table td:first-child{white-space:nowrap;font-weight:700}
+.sym-table td:first-child code{font-size:14px}
+.pred{counter-reset:p;list-style:none;padding:0;margin:0}
+.pred li{counter-increment:p;position:relative;padding:8px 10px 8px 42px;border:1px solid #EAEEF2;border-radius:6px;margin:6px 0;background:#fff}
+.pred li::before{content:counter(p);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:#E65100;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.anatomy{display:flex;flex-wrap:wrap;gap:3px;font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:14px;margin:6px 0}
+.anatomy span{border:1px solid #D0D7DE;border-radius:4px;padding:1px 5px;background:#F7F7F7;cursor:help}
+.anatomy span:hover,.anatomy span.on{background:#1976D2;color:#fff;border-color:#1565C0}
+#anatomyExplain{min-height:2.2em}
+
+/* ================= 題目 Cell ================= */
+#questions{margin-bottom:60px}
+.q-card{border:1px solid #D0D7DE;border-radius:8px;margin:18px 0;background:#fff;overflow:hidden}
+.q-card.hidden{display:none}
+.q-head{padding:10px 14px 6px;border-bottom:1px solid #EAEEF2}
+.q-head h3{font-size:16.5px;margin:.2em 0 .3em}
+.q-prompt{padding:8px 14px 4px;font-size:14.5px}
+.q-prompt pre{background:#FAFBFC;border:1px dashed #D0D7DE;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+.envbar{margin:6px 14px 0;border:1px solid #C8E6C9;background:#F1F8E9;border-radius:6px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.envbar .envtxt{flex:1 1 240px;min-width:0;word-break:break-all}
+.envbar code{background:#fff;border:1px solid #DCEDC8;border-radius:4px;padding:0 4px}
+.filepreview{margin:6px 14px 0;display:none}
+.filepreview.on{display:block}
+.filepreview pre{background:#FFFDF5;border:1px solid #E6DFC3;border-radius:6px;padding:8px 10px;margin:0;font-size:12.5px;max-height:260px;overflow:auto}
+.cell{display:flex;gap:0;margin:10px 14px 0;border:1px solid transparent;border-left:4px solid transparent;border-radius:4px;transition:border-color .15s}
+.cell.focus{border-left-color:#1976D2;border-color:#D0D7DE}
+.prompt-col .btn.run{white-space:normal;line-height:1.25;text-align:center}
+.prompt-col{flex:0 0 96px;padding:8px 6px 0 0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.prompt-col .inlbl{color:#303F9F;font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:13px;white-space:nowrap}
+.edit-col{flex:1;min-width:0}
+.symbar{display:flex;flex-wrap:wrap;gap:4px;padding:4px 0 6px}
+.symbar button{border:1px solid #D0D7DE;background:#fff;border-radius:6px;min-width:38px;height:32px;padding:0 8px;font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:13.5px;color:#24292F;touch-action:manipulation}
+.symbar button:active{background:#E3F2FD}
+textarea.code-in{display:block;width:100%;min-height:190px;resize:vertical;background:#F7F7F7;border:1px solid #D0D7DE;border-radius:4px;padding:10px;font-size:14px;line-height:1.5;color:#1F2328;tab-size:4;-moz-tab-size:4;white-space:pre;overflow:auto;outline:none}
+textarea.code-in:focus{border-color:#1976D2;background:#FBFBFB}
+.cell-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0 0}
+.attempts{font-size:12px;color:#656D76;margin-left:auto}
+.hintbox{margin:8px 14px 0}
+.hint{border:1px solid #FFE082;background:#FFFDE7;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:13.5px}
+.hint b{color:#E65100}
+.hint pre{background:#fff;border:1px solid #F0E6B0;border-radius:4px;padding:6px 8px;margin:6px 0 0;font-size:12.5px;white-space:pre;overflow-x:auto}
+.solution{margin:8px 14px 0}
+.ll-list{margin:6px 0;padding:0;list-style:none}
+.ll-list li{display:flex;gap:8px;border-bottom:1px dashed #EAEEF2;padding:5px 0;font-size:13.5px;flex-wrap:wrap}
+.ll-list li code{flex:0 1 auto;max-width:100%;background:#F7F7F7;border:1px solid #EAEEF2;border-radius:4px;padding:0 5px;white-space:pre-wrap;word-break:break-all;font-size:12.5px}
+.outwrap{display:flex;margin:10px 14px 14px}
+.outwrap .prompt-col .inlbl{color:#C62828}
+.out-col{flex:1;min-width:0}
+.out-empty{color:#8C959F;font-size:13px;padding:8px 0}
+.badge{display:inline-block;font-weight:700;border-radius:6px;padding:4px 10px;font-size:14px;margin:4px 0}
+.badge.ok{background:#E8F5E9;color:#1B5E20;border:1px solid #A5D6A7}
+.badge.ng{background:#FFEBEE;color:#B71C1C;border:1px solid #EF9A9A}
+.egg{background:#E3F2FD;border:1px solid #90CAF9;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.term{background:#FFFFFF;border:1px solid #D0D7DE;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:13px;color:#24292F;max-height:360px;overflow:auto;white-space:pre}
+.filecard{border:1px solid #D0D7DE;border-radius:8px;background:#FAFBFC;margin:6px 0;overflow:hidden}
+.filecard .fc-top{display:flex;gap:10px;align-items:center;padding:8px 10px;flex-wrap:wrap}
+.filecard .fc-icon{font-size:30px;line-height:1}
+.filecard .fc-name{font-weight:700;word-break:break-all}
+.filecard .fc-meta{font-size:12px;color:#656D76}
+.filecard pre{margin:0;border-top:1px solid #D0D7DE;background:#fff;padding:8px 10px;font-size:12.5px;max-height:300px;overflow:auto;white-space:pre}
+.chartbox{border:1px solid #D0D7DE;border-radius:8px;padding:6px;background:#fff;margin:6px 0}
+.chartbox canvas{display:block;width:100%;height:auto}
+.diag{border:1px solid #FFCDD2;background:#FFF5F5;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:13.5px}
+.diag .dt{font-weight:700;color:#B71C1C}
+.diag.warn{border-color:#FFE082;background:#FFFDE7}
+.diag.warn .dt{color:#E65100}
+.diag .ln{display:inline-block;background:#B71C1C;color:#fff;border-radius:4px;font-size:11.5px;padding:0 6px;margin-right:6px}
+.diag pre{background:#fff;border:1px solid #F3D3D3;border-radius:4px;padding:4px 8px;margin:4px 0 0;font-size:12.5px;white-space:pre;overflow-x:auto}
+.footer{color:#8C959F;font-size:12px;text-align:center;padding:20px 0 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#24292F;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:.95}
+
+/* ================= 手機直向 ================= */
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .wrap{padding:0 8px}
+  #topbar .brand{font-size:13.5px;width:100%}
+  .q-head,.q-prompt{padding-left:10px;padding-right:10px}
+  .envbar,.filepreview,.hintbox,.solution{margin-left:10px;margin-right:10px}
+  .cell,.outwrap{flex-direction:column;margin-left:10px;margin-right:10px}
+  .prompt-col{flex:0 0 auto;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;padding:4px 0}
+  .symbar button{min-width:40px;height:36px;font-size:14px;flex:1 0 auto}
+  .prompt-col .btn.run{white-space:nowrap}
+  textarea.code-in{font-size:16px;min-height:220px}
+  .rv-pane{padding:10px 10px 14px}
+  .tbl-wrap table{min-width:520px}
+  .attempts{margin-left:0;width:100%}
+}
+@media print{#topbar,.symbar,.cell-actions{display:none}}
+
+/* ================= UX 升級：行動端導覽與閱讀體驗（.ux- 模組） ================= */
+.ux-mode-hidden{display:none!important}
+#topbar.ux-topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(208,215,222,.85);box-shadow:0 2px 10px rgba(0,0,0,.05);max-width:100%}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#topbar.ux-topbar{background:rgba(255,255,255,.97)}}
+#topbar.ux-topbar .progbar>i{transition:width .3s ease}
+#topbar.ux-topbar #jumpSel{max-width:300px;min-height:32px}
+.ux-modesw{display:inline-flex;gap:6px;flex:0 0 auto}
+.ux-mode-btn{min-height:40px;padding:6px 14px;border:1px solid #D0D7DE;background:#fff;color:#57606A;border-radius:10px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;touch-action:manipulation;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.ux-mode-btn:hover{background:#F3F6F9}
+.ux-mode-btn[aria-pressed="true"]{background:#1976D2;border-color:#1565C0;color:#fff;box-shadow:0 2px 6px rgba(25,118,210,.28)}
+.ux-mode-btn:focus-visible,.ux-qnav-btn:focus-visible,.ux-fab:focus-visible,.ux-sheet-tab:focus-visible,.ux-sheet-close:focus-visible{outline:2px solid #1976D2;outline-offset:2px}
+.ux-break{display:none}
+.ux-qnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 14px 14px;padding-top:10px;border-top:1px dashed #D0D7DE}
+.ux-qnav-btn{min-height:40px;min-width:96px;padding:6px 14px;border:1px solid #D0D7DE;background:#F6F8FA;color:#1F2328;border-radius:10px;font-size:14px;font-weight:600;touch-action:manipulation}
+.ux-qnav-btn:hover:not(:disabled){background:#E3F2FD;border-color:#90CAF9}
+.ux-qnav-btn:disabled{opacity:.4;cursor:not-allowed}
+.ux-qnav-pos{font-size:13px;color:#656D76;white-space:nowrap}
+.ux-fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:950;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#FFCA28,#FB8C00);color:#3E2723;font-size:12.5px;font-weight:800;line-height:1.1;box-shadow:0 6px 18px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;transition:transform .15s ease,opacity .2s ease,width .2s ease,height .2s ease}
+.ux-fab .ux-fab-ico{font-size:18px;line-height:1}
+.ux-fab:active{transform:scale(.93)}
+.ux-fab.ux-fab-kb{width:44px;height:44px;opacity:.85}
+.ux-fab.ux-fab-kb .ux-fab-txt{display:none}
+#toast.toast{z-index:960}
+.ux-scrim{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.28);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.ux-scrim.ux-open{opacity:1;visibility:visible;transition:opacity .25s ease}
+.ux-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1001;margin:0 auto;width:100%;max-width:860px;max-height:70vh;max-height:70dvh;display:flex;flex-direction:column;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px 18px 0 0;border:1px solid rgba(208,215,222,.9);border-bottom:0;box-shadow:0 -8px 30px rgba(0,0,0,.16);padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain;transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.ux-sheet.ux-open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ux-sheet-grip{flex:0 0 auto;width:42px;height:5px;border-radius:99px;background:#C9D1D9;margin:8px auto 2px}
+.ux-sheet-head{flex:0 0 auto;padding:4px 14px 10px;border-bottom:1px solid rgba(208,215,222,.8)}
+.ux-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ux-sheet-title{font-weight:700;font-size:15px;min-width:0}
+.ux-sheet-close{flex:0 0 auto;min-height:40px;padding:6px 14px;border:0;border-radius:10px;background:#D32F2F;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 2px 6px rgba(211,47,47,.3);touch-action:manipulation}
+.ux-sheet-tabs{display:flex;gap:6px}
+.ux-sheet-tab{flex:1 1 0;min-width:0;min-height:40px;padding:6px 8px;border:1px solid #D0D7DE;background:#fff;color:#57606A;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.25;touch-action:manipulation}
+.ux-sheet-tab[aria-selected="true"]{background:#E3F2FD;border-color:#1976D2;color:#0D47A1}
+.ux-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 14px 18px}
+.ux-sheet-body .sop-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));margin-top:6px}
+.ux-sheet-body .sop{min-width:0}
+.ux-sheet-body .fold{margin:4px 0}
+@media (max-width:640px){
+  #topbar.ux-topbar .brand{display:none}
+  #topbar.ux-topbar .row1{gap:6px;padding:6px 0}
+  #topbar.ux-topbar .tb-btns{display:contents}
+  #topbar.ux-topbar .ux-modesw{order:1;flex:1 1 100%;display:flex}
+  .ux-mode-btn{flex:1 1 0;min-width:0;padding:6px 8px}
+  #topbar.ux-topbar .prog{order:2;flex:1 1 110px;min-width:0}
+  #topbar.ux-topbar #progText{font-size:12.5px}
+  #topbar.ux-topbar #btnExport{order:3;padding:5px 8px;font-size:12.5px}
+  #topbar.ux-topbar #btnReset{order:4;padding:5px 8px;font-size:12.5px}
+  #topbar.ux-topbar .ux-break{display:block;order:5;flex:0 0 100%;height:0}
+  #topbar.ux-topbar #jumpSel{order:6;flex:1 1 0;min-width:0;width:0;max-width:none;min-height:36px;font-size:16px;padding:4px 6px}
+  #topbar.ux-topbar .filter-sw{order:7;flex:0 0 auto}
+  #topbar.ux-topbar .filter-sw button{padding:6px 8px;font-size:12.5px;min-height:36px}
+  #topbar.ux-topbar #capsules{display:none}
+  .ux-qnav{margin:0 10px 12px}
+  .ux-qnav-btn{min-width:0;padding:6px 10px}
+  .ux-sheet-head{padding:2px 10px 8px}
+  .ux-sheet-body{padding:10px 10px 16px}
+}
+@media print{.ux-fab,.ux-scrim,.ux-sheet,.ux-qnav,.ux-modesw{display:none!important}}
+</style>
+</head>
+<body>
+<!-- CHECKPOINT: HEAD_AND_CSS_DONE -->
+
+<!-- ================= Sticky 導覽列 ================= -->
+<header id="topbar">
+  <div class="wrap">
+    <div class="row1">
+      <div class="brand">🐍 Python資料科學導論・期末衝刺 Notebook</div>
+      <div class="prog"><div class="progbar"><i id="progFill"></i></div><span id="progText">已完成 0 / 20 題</span></div>
+      <div class="tb-btns">
+        <span class="filter-sw" role="group" aria-label="篩選">
+          <button type="button" id="fltAll" class="on">全部題目</button>
+          <button type="button" id="fltWrong">只看錯題</button>
+        </span>
+        <select id="jumpSel" class="btn" aria-label="快速跳題"></select>
+        <button type="button" class="btn" id="btnExport">⬇️ 匯出進度</button>
+        <button type="button" class="btn danger" id="btnReset">↺ 重設</button>
+      </div>
+    </div>
+    <div id="capsules" aria-label="題號膠囊列"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 考前急救總複習面板 ================= -->
+<section id="review">
+  <div class="rv-head" id="rvHead" role="button" tabindex="0" aria-expanded="true">
+    <h2>🚑 考前急救總複習面板</h2>
+    <span class="muted small" id="rvToggleTxt">點我收合 ▲</span>
+  </div>
+  <div class="rv-body">
+    <nav class="rv-tabs" role="tablist">
+      <button type="button" class="on" data-pane="pane1">📋 考情與 C 槽總表</button>
+      <button type="button" data-pane="pane2">🪜 萬用 5 步驟 SOP</button>
+      <button type="button" data-pane="pane3">🔬 逐符號顯微鏡</button>
+    </nav>
+
+    <!-- ========== 分頁 1：考情與 C 槽總表 ========== -->
+    <div class="rv-pane on" id="pane1">
+      <div class="callout blue small">以下所有內容皆整理自 <code>parsed_docs/</code> 的 31 份轉檔教材（講義 .ipynb、老師版 HTML 筆記、上課紀錄、期中考卷與本人作答）。教材中沒出現的細節一律不寫。</div>
+
+      <details class="fold" open>
+        <summary>① 課程時間軸（第一堂 → 第十一堂）</summary>
+        <div class="fold-body">
+          <ul class="timeline">
+            <li><b>第一堂 09/17</b>：環境建置 — 移除舊 Anaconda、建立虛擬環境 <code>conda create --name Py314 python=3.14 anaconda</code>、<code>conda activate Py314</code>、Jupyter Notebook 快捷鍵、Markdown（Unit00）。</li>
+            <li><b>第二堂 09/24</b>：Unit01 Python 的基本認識與操作 — 變數、運算子、<code>print()</code>、<code>type()</code>、<code>"{}".format()</code> 與 <code>f"..."</code>。</li>
+            <li><b>第三堂 10/01</b>：Unit02 基本物件 <code>list</code>、<code>tuple</code>、<code>set</code>、<code>dict</code> — 索引、切片 <code>[::-1]</code>、<code>dict.fromkeys()</code>、<code>d.items()</code>。</li>
+            <li><b>第四～六堂 10/08–10/22</b>：Unit03 流程控制與迴圈 — <code>if/elif/else</code>、<code>X if C else Y</code>、<code>for/while</code>、<code>break/continue</code>、<code>range()</code> vs <code>np.arange()</code> vs <code>np.linspace()</code>、<code>input()</code> 回傳 str、<code>isdigit()</code>、<code>np.random.randint/choice/seed</code>、串列生成式、新聞字頻統計、<code>sorted(d.items(), key=lambda x : x[1], reverse=True)</code>、質數判斷、<code>def</code> 函數。</li>
+            <li><b>第七堂 10/29</b>：Unit04 讀寫檔案 — <code>os</code>（getcwd/chdir/mkdir/makedirs/remove）、encode/decode（cp950、utf-8、utf-8-sig）、<code>open()</code> 的 <code>rt/wt/at/bw/br</code>、<code>readline()/readlines()/read()</code>、<code>with open(...) as ...:</code>、<code>glob.glob(..., recursive=True)</code>、<code>pickle</code>／<code>joblib</code>、<code>pd.read_csv()</code>／<code>pd.read_excel()</code>、<code>to_csv()</code>／<code>to_excel()</code>。</li>
+            <li><b>第八堂 11/05</b>：<b>期中考</b>（5 題 × 20%）＋ Unit05 Pandas 開始。</li>
+            <li><b>第九堂 11/19</b>：Unit05 Pandas Series／DataFrame — <code>shape/columns/dtypes/info()/describe()</code>、統計量、<code>isna().sum()</code>、<code>dropna()</code>、欄位選取、布林篩選 <code>&amp; |</code>、<code>query()</code>、<code>isin()</code>、<code>iloc/loc/iat/at</code>、list/dict 轉 DataFrame、<code>pd.concat()</code>、<b>【非常重要的練習】合併 AirQty(201604) 30 個檔案</b>。</li>
+            <li><b>第十堂 11/26</b>：Unit06 影像與 NumPy — <code>np.array</code>、<code>reshape()</code>（含 -1）、陣列四則運算、<code>plt.imread/imshow/show</code>、RGB 通道交換、上下左右翻轉 <code>[::-1]</code>、縮圖 <code>[::4, ::4, :]</code>、裁圖、灰階公式、<code>plt.subplot()</code>／<code>subplot2grid()</code>、<code>plt.savefig()</code> 必須在 <code>plt.show()</code> 之前。</li>
+            <li><b>第十一堂 12/03</b>：Unit07 基本繪圖（<code>plot/bar/scatter/hist/pie</code>、<code>title/xlabel/ylabel/legend/grid/xticks</code>、中文字型 <code>FontProperties</code>、<code>cars.csv</code>、二次曲線 2x²-5x+6）＋ Unit08 例外處理（<code>try/except/finally</code>、<code>raise</code>、自訂例外）。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>② 教材分類總覽（31 份轉檔）</summary>
+        <div class="fold-body">
+          <div class="tbl-wrap"><table>
+            <tr><th>類別</th><th>檔案（parsed_docs）</th><th>重點</th></tr>
+            <tr><td>各堂講義（學生版）</td><td><code>[20260924第二堂]</code> Unit01 ×2、<code>[20261001第三堂]</code> Unit02 ×3、<code>[20261008第四堂]</code>/<code>[20261015第五堂]</code> Unit03、<code>[20261029第七堂]</code> Unit04、<code>[20261105第八堂]</code>/<code>[20261119第九堂]</code> Unit05、<code>[20261126第十堂]</code> Unit06、<code>[20261203第十一堂]</code> Unit07、Unit08（空白版）</td><td>課堂空白練習格，配合老師版 HTML 填寫</td></tr>
+            <tr><td>上課筆記／紀錄</td><td><code>[根目錄]_講義加筆記.txt</code>、<code>[根目錄]_【課程名稱】…1126record.txt</code>、<code>[根目錄]_1126.txt</code>、<code>[20260917第一堂]_0917_老師講義+我的筆記.txt</code></td><td>老師版完整程式與執行結果、環境安裝步驟、紅字提醒</td></tr>
+            <tr><td>自己的課堂程式</td><td><code>[程式]_20260917_01</code> ～ <code>[程式]_20261126_Unit06</code>、<code>[程式]_outf.txt</code></td><td>實際跑過的輸出（AirQty、news、PyFruits-360、RedBall）</td></tr>
+            <tr><td>期中考</td><td><code>[20261105第八堂]_Py1151midExam_512345678陳祥輝</code>（空白考卷）、<code>[程式_期中考]_Py1151midExam_711478911林佳璇</code>（作答）</td><td>5 題各 20%：因數分組 dict、凱薩加解密、glob 水果計數、三角形、猜數字 ?A?B</td></tr>
+            <tr><td>其他</td><td>Jupyter 快捷鍵 PDF ×2、<code>簡報1</code></td><td>Shift+Enter 執行等</td></tr>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>③ 老師口頭／紅字強調（高頻提示）</summary>
+        <div class="fold-body">
+          <div class="callout red"><b>【期中考注意事項原文】</b>程式無法執行（compile error）一律以 0 分計；刪除不必要的程式碼否則扣分；沒用到的模組不要 import；所有執行結果都必須顯示於 jupyter notebook；「此處是執行驗證處，不得變更」；繳交前先 <b>restart kernel</b> 每題重跑一次；禁止使用任何 AI 工具。</div>
+          <ul>
+            <li>「<b>多個條件篩選資料時，記得每個條件前後要加上 ( )</b>」，邏輯判斷用 <code>&amp;</code>（and）、<code>|</code>（or）。（Unit05）</li>
+            <li>「<b>【非常重要的練習】</b>請將 <code>C:\Data\PyData\AirQty(201604)</code> 下所有檔案讀入，並合併成一個 DataFrame」。（Unit05）</li>
+            <li><code>r</code>：raw string，「代表後面字串裡面沒有特殊字元，全部都是一般字元」。（Unit04）</li>
+            <li>「如果只給檔名，就會寫到當下的工作目錄；如果寫絕對路徑，檔案就不會到處亂放」。（Unit04）</li>
+            <li><code>\</code> 是換行的連結符號，「後面不可以有任何的文字，空白也不可以」；不想用 <code>\</code> 可以前後加 <code>( ... )</code>。（Unit03/04）</li>
+            <li>錯誤示範：「不當內縮」→ <code>IndentationError: unexpected indent</code>；<code>else</code> 也是區塊，「也要加 <code>:</code>（不要忘記!!）」。（Unit03）</li>
+            <li><code>input()</code> 回傳一定是 <code>str</code>，要用 <code>int()</code> 轉；輸入文字會 <code>ValueError</code>。（Unit03）</li>
+            <li>初始化 <code>total = 0</code>：「(1)宣告變數存在 (2)給定初始值，避免使用到前面的舊值」。（Unit03）</li>
+            <li><code>inplace=True</code> 會改變物件本身、回傳 <code>None</code>；<code>inplace=False</code> 只回傳結果。（Unit05）</li>
+            <li><code>pd.concat(axis=0)</code>「要注意的是 index 重複問題」→ <code>ignore_index=True</code>。（Unit05）</li>
+            <li><code>plt.savefig()</code>「必須在 <code>plt.show()</code> 之前，否則圖檔就會被清除」。（Unit06 筆記）</li>
+            <li><code>np.random.seed()</code> 👈 特別要注意；<code>from ... import</code>「要注意不要蓋到內建的物件」。（Unit03）</li>
+            <li>Unit08 參考資料標題：「【很重要】Built-in Exceptions」。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>④ 老師程式碼「指紋」（命名與寫法習慣）</summary>
+        <div class="fold-body">
+          <div class="tbl-wrap"><table>
+            <tr><th>面向</th><th>老師實際寫法（教材原句）</th></tr>
+            <tr><td>檔名／路徑變數</td><td><code>fname = r"C:\Data\PyData\..."</code>（單一檔）、<code>path = r"C:\Data\news"</code>（資料夾）、<code>fnames = glob.glob(...)</code>（多檔 list）、迴圈變數 <code>fn</code></td></tr>
+            <tr><td>檔案物件</td><td>寫檔 <code>outf</code>、讀檔 <code>inpf</code>；兩種都教：<code>outf = open(...)</code> … <code>outf.flush()</code> <code>outf.close()</code>，以及 <code>with open(...) as inpf :</code></td></tr>
+            <tr><td>open 參數</td><td>一律具名：<code>mode="rt"</code> / <code>"wt"</code> / <code>"at"</code> / <code>"bw"</code> / <code>"br"</code>、<code>encoding="utf-8"</code>；讀新聞加 <code>errors="ignore"</code></td></tr>
+            <tr><td>讀取方式</td><td><code>readline()</code> 配 <code>while msg != "" :</code>、<code>readlines()</code> 回傳 list、<code>read()</code> 回傳 str、<code>open(...).read()</code> 匿名物件鏈式呼叫</td></tr>
+            <tr><td>容器</td><td><code>d = dict()</code>、<code>lst = list()</code>、<code>result = list()</code>、<code>news_list = list()</code>、<code>df_list = [...]</code>、<code>total = 0</code></td></tr>
+            <tr><td>字典計數</td><td>方法一 <code>if w not in d : d[w] = 1 else : d[w] = d[w] + 1</code>；方法二 <code>d[w] = d.get(w, 0) + 1</code>；方法三 <code>d[w] = news.count(w)</code>；方法四 <code>{w:news.count(w) for w in set(news) if w not in stop_words}</code></td></tr>
+            <tr><td>排序取前 N</td><td><code>sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]</code></td></tr>
+            <tr><td>字串</td><td><code>txt.split(sep=" ")</code>、<code>txt.replace(s, "")</code>、<code>"||".join(news_list)</code>、<code>fn.split("\\")[-2]</code>、<code>string.punctuation / printable / ascii_letters</code></td></tr>
+            <tr><td>格式</td><td>冒號前習慣留空白 <code>for fn in fnames :</code>；輸出標題 <code>print("【平均數】")</code>；<code>print(f"...")</code> 與 <code>"{}".format()</code> 並用</td></tr>
+            <tr><td>Pandas</td><td><code>import pandas as pd</code>；<code>pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")</code>；DataFrame 命名 <code>airQty</code>、<code>df_all</code>、<code>rlog</code>；<code>to_excel(..., index=False)</code></td></tr>
+            <tr><td>繪圖／影像</td><td><code>import matplotlib.pyplot as plt</code>；<code>plt.figure(figsize=[4, 3])</code>；<code>img = plt.imread(fname)</code>；中文字型 <code>fontset02 = FontProperties(fname=r"c:\windows\fonts\msjh.ttc", size=12)</code></td></tr>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="fold" open>
+        <summary>⑤ 學校電腦 C 槽路徑完整清冊（照抄教材）</summary>
+        <div class="fold-body">
+          <div class="callout small">老師在教材中<b>一律使用 <code>r"C:\..."</code> raw string 寫法</b>（極少數例外：<code>path = "C:\舊電腦資料"</code> 沒加 r 也能跑，是因為 <code>\舊</code> 剛好不是跳脫字元）。<code>"C:\\..."</code> 只出現在 Python 印出 list 時的顯示結果（例如 <code>'C:\\Data\\news\\cars.csv'</code>）；<code>"C:/..."</code> 教材中沒有出現，但 Python 合法。期中考說明：「所有需要用到的資料集，在上課的電腦內皆有」。</div>
+          <div class="tbl-wrap"><table>
+            <tr><th>路徑（老師原寫法）</th><th>用途／出處</th><th>編碼／備註</th></tr>
+            <tr><td><code>r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"</code></td><td>Unit04/05 read_csv、Series/DataFrame 全部示範</td><td><code>encoding="utf-8"</code>，shape (76, 17)</td></tr>
+            <tr><td><code>r"C:\Data\PyData\AirQty2016-06-01_CP950.csv"</code></td><td>Unit04 編碼比較</td><td><code>encoding="cp950"</code></td></tr>
+            <tr><td><code>r"C:\Data\PyData\AirQty2016-06-01_UTF8_BOM.csv"</code></td><td>Unit04 編碼比較</td><td><code>encoding="utf-8-sig"</code></td></tr>
+            <tr><td><code>r"C:\Data\PyData\airQty2016-06-30.csv"</code></td><td>Unit04 不規則檔案</td><td><code>cp950</code>、<code>skiprows=4</code>、<code>comment="!"</code></td></tr>
+            <tr><td><code>r"C:\Data\PyData\AirQty(201604)"</code> + <code>r"\*.csv"</code></td><td>Unit04 glob 單層、Unit05 concat 合併</td><td>30 個檔、<code>encoding="cp950"</code>、合併後 (2280, 17)</td></tr>
+            <tr><td><code>r"C:\Data\PyData\rlog2016-06-01.csv"</code> / <code>.xlsx</code></td><td>Unit04 read_csv vs read_excel 速度</td><td>(697287, 10)；xlsx 讀 1 分半</td></tr>
+            <tr><td><code>r"C:\Data\PyData\cars.csv"</code></td><td>Unit07 繪圖與資料集結合</td><td><code>pd.read_csv(fname)</code></td></tr>
+            <tr><td><code>r"C:\Data\news"</code> + <code>r"\**\*.csv"</code></td><td>Unit04 多層 glob、讀全部新聞</td><td><code>recursive=True</code>；<code>encoding="utf-8", errors="ignore"</code>；170 篇</td></tr>
+            <tr><td><code>r"C:\Data\news_list.pickle"</code></td><td>Unit04 pickle dump/load</td><td><code>mode="bw"</code> / <code>"br"</code></td></tr>
+            <tr><td><code>r"C:\Data\news_list.joblib"</code></td><td>Unit04 joblib dump/load</td><td><code>compress=0</code></td></tr>
+            <tr><td><code>r"C:\Data\airQty.xlsx"</code></td><td>Unit04 匯出 excel</td><td><code>sheet_name="空氣汙染指標", index=False</code></td></tr>
+            <tr><td><code>r"C:\Data\rlog.csv"</code></td><td>Unit04 匯出 csv</td><td><code>sep=";", index=False</code></td></tr>
+            <tr><td><code>r"C:\Data\outf.txt"</code></td><td>Unit04 老師版寫檔／讀檔</td><td><code>mode="wt"/"at"/"rt"</code>，<code>encoding="utf-8"</code></td></tr>
+            <tr><td><code>r"C:\舊電腦資料\outf.txt"</code>、<code>r"C:\舊電腦資料\try"</code></td><td>個人電腦練習版（同上）</td><td>同上</td></tr>
+            <tr><td><code>r"C:\TempDir"</code>、<code>r"C:\TempDir\AA\BB\CC\DD\EE"</code>、<code>r"C:\TempDir\AA\news.zip"</code></td><td>Unit04 os.mkdir / makedirs / removedirs / remove</td><td><code>os.makedirs(path, exist_ok=True)</code></td></tr>
+            <tr><td><code>r"C:\Data\PyFruits-360\Training"</code> + <code>r"\**\*.jpg"</code></td><td><b>期中考題03</b>、Unit06 影像堆疊</td><td>學校電腦 28736 張；筆電 129 張</td></tr>
+            <tr><td><code>r"C:\Data\PyImages\RedBall.jpg"</code></td><td>Unit06 imread/通道/翻轉/縮圖/灰階</td><td>shape (2364, 1774, 3)</td></tr>
+            <tr><td><code>r"C:\Data\PyImages\各種蔬果.jpg"</code>、<code>r"C:\Data\PyImages\神力女超人.jpg"</code></td><td>Unit06 灰階</td><td>存檔 <code>plt.savefig(r"C:\Data\各種蔬果.jpg")</code></td></tr>
+            <tr><td><code>r"C:\Data\PyImages\Apple.jpg"</code>、<code>Cherry.jpg</code>、<code>Lemon.jpg</code></td><td>Unit06 拉霸遊戲</td><td>（筆電版寫成 Cherrye.jpg）</td></tr>
+            <tr><td><code>r"C:\Data\test.txt"</code></td><td>Unit08 檔案不存在的例外示範</td><td>→ <code>FileNotFoundError</code></td></tr>
+            <tr><td><code>r"c:\windows\fonts\msjh.ttc"</code>、<code>simsun.ttc</code>、<code>kaiu.ttf</code></td><td>Unit06/07 中文字型</td><td><code>FontProperties(fname=..., size=12)</code></td></tr>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>⑥ 期中考拆解（Py1151midExam，5 題 × 20%）</summary>
+        <div class="fold-body">
+          <div class="tbl-wrap"><table>
+            <tr><th>題</th><th>主題</th><th>輸入 → 輸出模式</th><th>解題套路</th></tr>
+            <tr><td>01</td><td>因數倍數分組 <code>splitFactors(start, end, factors)</code></td><td>參數 → 回傳 dict</td><td>外層 for 因數、內層 for 區間、<code>x % f == 0</code>、<code>lst.append</code>、<code>d[f] = lst</code></td></tr>
+            <tr><td>02</td><td>文字轉換 <code>encrypt/decrypt(text, n_shift)</code></td><td>字串 → 回傳字串</td><td><code>string.ascii_letters</code>、<code>.index()</code>、位移、<code>% len()</code></td></tr>
+            <tr><td>03</td><td>檔案讀取與路徑 <code>countFruits(path, topN)</code></td><td>C 槽資料夾 → 回傳 list of tuple</td><td><code>glob(**, recursive=True)</code> → <code>fn.split("\\")[-2]</code> → 字典計數 → <code>sorted(...)[:topN]</code></td></tr>
+            <tr><td>04</td><td>三角形 <code>triangle(levels, marker, shift, isUp)</code></td><td>參數 → print 圖形</td><td><code>" " * (levels - i) + marker * (2*i - 1)</code></td></tr>
+            <tr><td>05</td><td>猜數字 ?A?B <code>guessNumber(rnd)</code></td><td>input → print</td><td><code>while True</code>、逐位比對、<code>break</code></td></tr>
+          </table></div>
+          <p class="small muted">共同特徵：<b>每題都要求寫成函數（def）</b>，再由「不得變更」的驗證 Cell 呼叫；回傳值型態（dict / list of tuple）必須與題目一致。</p>
+        </div>
+      </details>
+
+      <details class="fold" open>
+        <summary>⑦ 期末考高命中率五大考點預測</summary>
+        <div class="fold-body">
+          <p class="small">邏輯：期中考已考 Unit01～04 前半（迴圈、字串、dict、glob 路徑）。<b>期中後新增且尚未大考</b>的是 Unit04 後半（寫檔、pickle、read_csv）、Unit05 Pandas、Unit06 NumPy 影像、Unit07 繪圖、Unit08 例外 → 期末必然以這些為主，並沿用「def 函數 + 驗證 Cell」的考法。</p>
+          <ol class="pred">
+            <li><b>Pandas 讀檔 + 布林篩選</b>：<code>pd.read_csv(fname, encoding=...)</code>（utf-8 / cp950 / utf-8-sig 三兄弟）、<code>(條件1) &amp; (條件2)</code> 加括號、<code>query()</code>、<code>isin()</code>、<code>isna().sum()</code>、統計量。</li>
+            <li><b>glob 多檔 → <code>pd.concat()</code> 合併</b>：老師標註「非常重要的練習」，<code>ignore_index=True</code> 防 index 重複，答案 shape (2280, 17)。</li>
+            <li><b>matplotlib 繪圖</b>（第十一堂最新、期中完全沒考）：<code>plt.plot / bar / scatter</code> + <code>title / xlabel / ylabel / legend</code> + 中文字型 <code>fontproperties</code> + <code>plt.show()</code>；<code>savefig</code> 要在 <code>show</code> 前。</li>
+            <li><b>寫檔輸出</b>：<code>open(..., mode="wt"/"at", encoding="utf-8")</code> 或 <code>with open</code>；<code>to_csv / to_excel(index=False)</code>；<code>pickle.dump</code>。常與「字典計數 → 排序 → 寫成報表」綁在一起。</li>
+            <li><b>NumPy 影像 + 例外處理</b>：<code>plt.imread</code> 的 shape、切片翻轉縮圖 <code>[::4, ::4, :]</code>、灰階公式 0.299/0.587/0.114；<code>try / except FileNotFoundError / finally</code>。</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- ========== 分頁 2：萬用 5 步驟 SOP ========== -->
+    <div class="rv-pane" id="pane2">
+      <div class="callout green small">面對空白 Cell 不知道怎麼下筆？照順序問自己 5 個問題，每一步寫一兩行，程式就長出來了。</div>
+      <div class="sop-grid">
+        <div class="sop"><span class="no">STEP 1</span>
+          <h4>審題抓關鍵字（四要素）</h4>
+          <ul class="small">
+            <li><b>輸入</b>：檔案在哪？→ 抄下 C 槽路徑、副檔名、編碼。</li>
+            <li><b>邏輯</b>：要算什麼？計數、加總、篩選、排序？</li>
+            <li><b>容器</b>：結果放哪？數字 → <code>0</code>；一串 → <code>list()</code>；「誰出現幾次」→ <code>dict()</code>；表格 → DataFrame。</li>
+            <li><b>輸出</b>：<code>print</code>？<code>return</code>？寫新檔？畫圖？</li>
+          </ul>
+          <div class="code"><span class="c"># 題目：統計 C:\Data\news 下每個字出現次數，回傳前 10 名</span>
+<span class="c"># 輸入: r"C:\Data\news"  邏輯: 計數  容器: dict  輸出: return list</span></div>
+        </div>
+        <div class="sop"><span class="no">STEP 2</span>
+          <h4>迴圈「外面」先建空容器</h4>
+          <p class="small">容器要在 <code>for</code> 的<b>上一行</b>建立。寫在迴圈裡面，每讀一行就會被重新設成空的（歸零），最後只剩最後一筆。</p>
+          <div class="code">d = dict()            <span class="c"># ✅ 迴圈外：只建一次</span>
+<span class="k">for</span> fn <span class="k">in</span> fnames :
+    <span class="bad">d = dict()</span>        <span class="c"># ❌ 每圈都清空！</span>
+    ...</div>
+          <p class="small">老師原話：初始化「(1)宣告變數存在 (2)給定初始值，避免使用到前面的舊值」。</p>
+        </div>
+        <div class="sop"><span class="no">STEP 3</span>
+          <h4>讀取學校電腦 C 槽路徑</h4>
+          <div class="code">fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"  <span class="c"># ✅ 老師寫法</span>
+fname = "C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv" <span class="c"># ✅ 雙反斜線</span>
+fname = "C:/Data/PyData/AirQty2016-06-01_UTF8.csv"   <span class="c"># ✅ 正斜線</span>
+fname = <span class="bad">"C:\Data\news"</span>   <span class="c"># ❌ \n 變成換行！</span></div>
+          <p class="small"><b>encoding</b>：中文檔一定要寫。<code>utf-8</code>（UTF8 檔）、<code>cp950</code>（Big5／CP950 檔、AirQty(201604)）、<code>utf-8-sig</code>（UTF8_BOM 檔）。寫錯 → <code>UnicodeDecodeError</code>。</p>
+        </div>
+        <div class="sop"><span class="no">STEP 4</span>
+          <h4>迴圈與邏輯處理</h4>
+          <div class="code"><span class="k">with</span> open(fname, mode=<span class="s">"rt"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> inpf :
+    <span class="k">for</span> line <span class="k">in</span> inpf :            <span class="c"># ① 逐行</span>
+        line = line.strip()        <span class="c"># ② 去掉 \n</span>
+        cols = line.split(<span class="s">","</span>)    <span class="c"># ③ 切欄位</span>
+        <span class="k">if</span> cols[1] == <span class="s">"新北市"</span> :   <span class="c"># ④ 篩選 (==)</span>
+            d[cols[0]] = d.get(cols[0], 0) + 1  <span class="c"># ⑤ 累加</span></div>
+          <p class="small">Pandas 版：<code>df[(df["SO2"] &lt;= 1.2) &amp; (df["O3"] &gt;= 10)]</code>，每個條件都要括號。</p>
+        </div>
+        <div class="sop"><span class="no">STEP 5</span>
+          <h4>輸出結果／寫新檔／繪圖</h4>
+          <div class="code">print(f<span class="s">"共 {len(d)} 個字"</span>)                    <span class="c"># 印出</span>
+<span class="k">with</span> open(r<span class="s">"C:\Data\outf.txt"</span>, mode=<span class="s">"wt"</span>, encoding=<span class="s">"utf-8"</span>) <span class="k">as</span> outf :
+    outf.write(<span class="s">"..."</span> + <span class="s">"\n"</span>)                    <span class="c"># 寫檔(自動 close)</span>
+plt.bar(x, y)                                      <span class="c"># 繪圖</span>
+plt.title(<span class="s">"..."</span>, fontproperties=fontset02)
+plt.xlabel(<span class="s">"..."</span>); plt.ylabel(<span class="s">"..."</span>)
+plt.show()                                         <span class="c"># 最後一定要 show</span></div>
+          <p class="small">函數題記得 <code>return</code>（不是 print）；題目的驗證 Cell 會幫你 print。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 分頁 3：逐符號顯微鏡 ========== -->
+    <div class="rv-pane" id="pane3">
+      <div class="tbl-wrap"><table class="sym-table">
+        <tr><th>符號</th><th>① 為什麼出現在這裡</th><th>② 代表什麼（生活比喻）</th><th>③ 打錯／漏打會怎樣</th></tr>
+        <tr><td><code>變數名</code></td><td>給資料取名字，後面才能再拿出來用（<code>fname</code>、<code>d</code>、<code>airQty</code>）</td><td>貼在置物櫃上的名牌</td><td>拼錯或大小寫不同 → <code>NameError: name 'xxx' is not defined</code>；數字開頭 <code>1st</code> → <code>SyntaxError</code></td></tr>
+        <tr><td><code>=</code></td><td>賦值：把右邊的結果放進左邊的名字</td><td>「把東西放進櫃子」（右 → 左）</td><td>寫在 <code>if</code> 條件裡 <code>if x = 5 :</code> → <code>SyntaxError: invalid syntax</code>（Python 會提示 Maybe you meant '=='）</td></tr>
+        <tr><td><code>==</code></td><td>比較兩邊是否相等，結果是 True／False</td><td>「這兩個一樣嗎？」的問句</td><td>寫成 <code>=</code> 見上；拿 <code>"10" == 10</code> 比較會是 False（型態不同，<code>input()</code> 拿到的是 str）</td></tr>
+        <tr><td><code>{}</code></td><td>建立字典 <code>{"key": value}</code>；空字典 <code>{}</code> = <code>dict()</code>；也用於 f-string 的挖空</td><td>電話簿：用名字（key）查號碼（value）</td><td>查不存在的 key <code>d["蘋果"]</code> → <code>KeyError</code>；少了 <code>}</code> → <code>SyntaxError: '{' was never closed</code></td></tr>
+        <tr><td><code>[]</code></td><td>建立串列 <code>[1, 2]</code>、用索引取值 <code>lst[0]</code>、切片 <code>[::-1]</code>、DataFrame 取欄 <code>df["PSI"]</code></td><td>一排有編號的置物格，編號從 0 開始</td><td>超出範圍 <code>lst[3]</code>（只有 3 個）→ <code>IndexError: list index out of range</code>；DataFrame 欄名打錯 → <code>KeyError</code></td></tr>
+        <tr><td><code>()</code></td><td>呼叫函式並傳參數 <code>open(fname, mode="rt")</code>；建立 tuple；Pandas 多條件每個條件加括號</td><td>按下按鈕，括號裡是給機器的材料</td><td>漏掉 <code>)</code> → <code>SyntaxError: '(' was never closed</code>；<code>plt.show</code> 沒加 <code>()</code> → 不會執行（只是拿到函式本身）</td></tr>
+        <tr><td><code>:</code></td><td><code>for / if / elif / else / def / with / while / try / except</code> 行尾，宣告「下面是一個區塊」；也用在 dict 的 key:value、切片</td><td>章節標題後面的冒號：「以下內容屬於我」</td><td>漏打 → <code>SyntaxError: expected ':'</code>（老師：「else 也要加 :（不要忘記!!）」）</td></tr>
+        <tr><td><code>縮排</code></td><td>冒號下一行要往右縮 4 格，代表屬於這個區塊</td><td>大綱的子項目往內縮</td><td>沒縮 → <code>IndentationError: expected an indented block</code>；多縮 → <code>IndentationError: unexpected indent</code>；Tab 與空白混用 → <code>TabError</code></td></tr>
+        <tr><td><code>r"..."</code></td><td>raw string：反斜線就只是反斜線，不當跳脫字元（Windows 路徑必備）</td><td>「照字面念，不要自己翻譯」</td><td>沒加 r 的 <code>"C:\Data\news"</code>：<code>\n</code> 變換行 → <code>FileNotFoundError</code>；<code>"C:\Users"</code> 的 <code>\U</code> → <code>SyntaxError: (unicode error)</code></td></tr>
+        <tr><td><code>\</code> 與 <code>/</code></td><td>Windows 路徑用 <code>\</code>；Python 也接受 <code>/</code>；<code>\</code> 在一般字串中是跳脫字元開頭（<code>\n</code> 換行、<code>\t</code> Tab）；行尾 <code>\</code> 是續行</td><td><code>\</code> 是「暗號開頭」，<code>/</code> 是普通斜線</td><td>續行 <code>\</code> 後面多一個空白 → <code>SyntaxError: unexpected character after line continuation character</code>；<code>fn.split("\")</code> → 字串沒結束 <code>SyntaxError</code>，要寫 <code>"\\"</code></td></tr>
+        <tr><td><code>.</code></td><td>點號呼叫「物件的方法／屬性」：<code>line.strip()</code>、<code>d.items()</code>、<code>airQty.shape</code>、<code>plt.show()</code></td><td>「某某人的某某技能」：小明.跑步()</td><td>方法名打錯 → <code>AttributeError: 'str' object has no attribute 'strp'</code>；沒 import 就用 <code>pd.</code> → <code>NameError: name 'pd' is not defined</code></td></tr>
+        <tr><td><code>f"..."</code></td><td>格式化字串：<code>{}</code> 中放變數或運算式，直接嵌進文字</td><td>填空題模板：「你好，{名字}」</td><td>忘了 f → 原樣印出 <code>{num}</code>；<code>{}</code> 內引號與外層相同（舊版 Python）→ <code>SyntaxError</code>，內層請改用另一種引號</td></tr>
+      </table></div>
+
+      <h4>🧪 典型核心範例逐符號拆解（期中考題03 的關鍵一行）</h4>
+      <p class="small muted">點／滑過每一塊看解說：</p>
+      <div class="anatomy" id="anatomy">
+        <span data-exp="fnames：老師習慣的變數名，裝「很多個檔名」的 list（複數 s）。">fnames</span>
+        <span data-exp="= 賦值：把右邊 glob 找到的結果（list）放進 fnames。">=</span>
+        <span data-exp="glob：模組名稱，要先 import glob。">glob</span>
+        <span data-exp=". 點號：呼叫 glob 模組裡的 glob() 函式。">.</span>
+        <span data-exp="glob()：依照萬用字元樣式找出所有符合的檔案路徑，回傳 list。">glob</span>
+        <span data-exp="( 開始傳參數。忘了配對的 ) 會出現 SyntaxError: '(' was never closed。">(</span>
+        <span data-exp="path：資料夾路徑變數，例如 r&quot;C:\Data\PyFruits-360\Training&quot;。">path</span>
+        <span data-exp="+ 字串相加：把資料夾路徑和後面的樣式接在一起。">+</span>
+        <span data-exp="r&quot;\**\*.jpg&quot;：r 防跳脫；** 代表任意多層子資料夾；*.jpg 代表所有 jpg 檔。">r"\**\*.jpg"</span>
+        <span data-exp=", 逗號：分隔不同參數。">,</span>
+        <span data-exp="recursive=True：具名參數，搭配 ** 才會往下層資料夾搜尋。沒寫的話 ** 只當成一層。">recursive=True</span>
+        <span data-exp=") 參數結束。">)</span>
+      </div>
+      <div class="callout blue small" id="anatomyExplain">👆 點選上方任一塊符號</div>
+      <div class="code">def countFruits(path=r"C:\Data\PyFruits-360\Training", topN=20) :   <span class="c"># def 宣告函數；參數有預設值；行尾冒號</span>
+    fnames = glob.glob(path + r"\**\*.jpg", recursive=True)       <span class="c"># 找出所有 jpg（list）</span>
+    d = dict()                                                     <span class="c"># 迴圈「外」建空字典</span>
+    for fn in fnames :                                             <span class="c"># 逐一取出檔名</span>
+        fruit = fn.split("\\")[-2]                                 <span class="c"># 用反斜線切開，倒數第 2 段 = 水果資料夾名</span>
+        if fruit in d :                                            <span class="c"># 出現過？</span>
+            d[fruit] += 1                                          <span class="c">#   是 → 次數 +1</span>
+        else :                                                     <span class="c"># else 也要冒號！</span>
+            d[fruit] = 1                                           <span class="c">#   否 → 第一次，設為 1</span>
+    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]  <span class="c"># 依次數(x[1])由大到小，取前 topN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKPOINT: REVIEW_PANEL_DONE -->
+
+<!-- ================= 實戰題庫（由 JS 渲染） ================= -->
+<section id="questions" aria-label="20 題考場實戰題庫"></section>
+<div class="footer">資料來源：parsed_docs/ 課程轉檔教材（陳祥輝老師 1151 Python資料科學導論）｜本頁完全離線運作，進度儲存在瀏覽器 localStorage（py_ds_final_exam_v1）</div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* 以 String.raw 書寫 Python 程式碼與檔案內容：反斜線（C:\Data\...）完全照字面保存，不會被 JS 跳脫 */
+const R = String.raw;
+const QUESTIONS = [];
+
+/* ===================== 第 1 題 ===================== */
+QUESTIONS.push({
+  id: 1, lessonTag: "第五堂", difficulty: "基礎", outputType: "console",
+  title: "累加器入門：1～20 之間「奇數」的平方和",
+  prompt: "（Unit03 原題）請寫一個程式，計算 1～20 之間所有<b>奇數</b>的平方和（1² + 3² + 5² + … + 19²），並用 print() 印出結果。傳統 for 迴圈或串列生成式 sum([...]) 都可以。",
+  virtualEnv: { path: "", fileName: "（本題不需讀檔，資料由 range() 產生）", filePreview: R`range(1, 21)  → 1, 2, 3, ..., 20
+range(1, 21, 2) → 1, 3, 5, ..., 19   (step=2 直接跳過偶數)`, outputFilePath: "" },
+  teacherPreferredVars: ["total"],
+  teacherSolution: R`total = 0              # 初始化 : (1)宣告變數存在 (2)給定初始值，避免使用到前面的舊值
+
+for x in range(1, 21) :
+    if x%2 == 1 :
+        total = total + x**2
+
+print(total)`,
+  lineByLine: [
+    ["total = 0", "在迴圈「外面」建立累加器並歸零。放進迴圈裡會每圈被重設成 0。"],
+    ["for x in range(1, 21) :", "x 依序取 1～20（range 含起值、不含迄值，所以寫 21）。行尾冒號宣告區塊開始。"],
+    ["    if x%2 == 1 :", "% 是取餘數；除以 2 餘 1 就是奇數。比較要用 ==。"],
+    ["        total = total + x**2", "** 是次方。把舊的 total 加上 x 的平方再存回 total（等同 total += x**2）。"],
+    ["print(total)", "迴圈全部跑完後（沒有縮排）才印出，結果 1330。"]
+  ],
+  hints: [
+    { t: "套用 SOP 第 2 步（迴圈外建累加器 = 0）＋第 4 步（for 迴圈 + if 篩選奇數）＋第 5 步（print）。" },
+    { t: "骨架：一個數字容器、一個 for range、一個奇數判斷、一行累加。", code: R`total = 0
+for x in range(?, ?) :
+    if ??? :
+        total = ???
+print(total)` },
+    { t: "填空版：", code: R`total = 0
+for x in range(1, ___) :
+    if x % 2 == ___ :
+        total = total + x ___ 2
+print(total)` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { any: [/for\s+\w+\s+in\s+range\s*\(/, /sum\s*\(\s*\[?[^\]]*for\s+\w+\s+in\s+range/], msg: "需要用 for … in range(…) 迴圈，或 sum([… for x in range(…)]) 串列生成式來跑過 1～20。" },
+      { any: [/range\s*\(\s*1\s*,\s*(21|20\s*\+\s*1|20)\s*,\s*2\s*\)/, /%\s*2\s*==\s*1/, /%\s*2\s*!=\s*0/, /%\s*2\s*>\s*0/], msg: "還沒有「挑出奇數」：可以用 x % 2 == 1，或 range(1, 21, 2)。" },
+      { any: [/range\s*\(\s*[01]\s*,\s*(21|20\s*\+\s*1|20)\b/], msg: "range 的範圍不對：range(1, 21) 才會從 1 跑到 20（不含迄值 21）。" },
+      { any: [/\*\*\s*2/, /\b(\w+)\s*\*\s*\1\b/, /pow\s*\(/], msg: "平方的寫法是 x**2（兩個星號）。" },
+      { check: "containerOutsideLoop", kinds: ["num"], allowComp: true, msg: "需要一個在迴圈外面先設成 0 的累加變數，並在迴圈內 += 累加（或使用 sum([...])）。" },
+      { re: /print\s*\(/, msg: "最後要用 print() 把結果印出來。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.accumInLoop(c, "num").length > 0, msg: "你把累加器（= 0）寫在 for 迴圈「裡面」了。程式每跑一圈就把它重新歸零，最後只會剩下最後一個數的平方 361。請把 total = 0 移到 for 的上一行。" },
+    { test: (c) => /\w+\s*\^\s*2/.test(c), msg: "Python 的 ^ 不是次方，而是位元 XOR 運算（例如 3^2 = 1）。次方請用 **：x**2。" },
+    { test: (c) => /%\s*2\s*==\s*0/.test(c) && !/%\s*2\s*==\s*1/.test(c), msg: "x % 2 == 0 挑出來的是「偶數」喔！奇數是除以 2 餘 1：x % 2 == 1。" },
+    { test: (c) => /^\s+(\w+)\s*=\s*\w+\s*\*\*\s*2\s*$/m.test(c) && !/\+=|=\s*\w+\s*\+/.test(c), msg: "你寫成 total = x**2，每一圈都把舊值「覆蓋」掉，沒有加上去。要寫 total = total + x**2 或 total += x**2。" },
+    { test: (c) => H.stmtInLoop(c, /^\s*print\s*\(/), msg: "print() 縮排在迴圈裡面，會每圈印一次（印出 10 行中間值）。把 print 的縮排移回最左邊，讓它在迴圈結束後只印一次。" }
+  ],
+  mockResult: { console: R`1330` }
+});
+
+/* ===================== 第 2 題 ===================== */
+QUESTIONS.push({
+  id: 2, lessonTag: "第五堂", difficulty: "基礎", outputType: "console",
+  title: "條件篩選 + 串列建立：0 代表女生、1 代表男生",
+  prompt: "（Unit03 原題）如果 0 代表女生，1 代表男生，請將以下數列轉換成「女生」、「男生」，並<b>去除非 0、1 的資料</b>，結果存成一個 list 後印出。<pre>lst = [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1]</pre>",
+  virtualEnv: { path: "", fileName: "（資料直接寫在 Cell 內）", filePreview: R`lst = [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1]
+#                         ↑  ↑  2 和 3 不是 0/1，要被去除`, outputFilePath: "" },
+  teacherPreferredVars: ["result", "lst"],
+  teacherSolution: R`lst = [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1]
+result =  list()
+
+for x in lst :
+    if x in [0, 1] :
+        result.append("女生" if x == 0 else "男生")
+print(result)`,
+  lineByLine: [
+    ["lst = [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1]", "題目給的原始資料（list）。"],
+    ["result =  list()", "迴圈外先建一個空串列（等同 result = []），用來收集答案。"],
+    ["for x in lst :", "逐一取出每個數字放進 x。"],
+    ["    if x in [0, 1] :", "in 判斷 x 是否屬於 [0, 1]，2、3 會被跳過（這就是「去除」）。"],
+    ["        result.append(\"女生\" if x == 0 else \"男生\")", "三元運算 X if C else Y：x 是 0 放「女生」，否則放「男生」，用 .append() 加到串列尾端。"],
+    ["print(result)", "迴圈結束後印出整個串列。"]
+  ],
+  hints: [
+    { t: "SOP 第 2 步：迴圈外建空 list；第 4 步：for + if 篩選 + append；第 5 步：print。快速寫法也可以用串列生成式一行完成。" },
+    { t: "骨架：", code: R`result = list()
+for x in lst :
+    if x 屬於 0 或 1 :
+        result.append( 女生 或 男生 )
+print(result)` },
+    { t: "填空版：", code: R`lst = [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1]
+result = ______
+for x in lst :
+    if x in [___, ___] :
+        result.______("女生" if x == 0 else "男生")
+print(result)` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { re: /\[\s*0\s*,\s*0\s*,\s*1\s*,\s*0\s*,\s*1\s*,\s*1\s*,\s*0\s*,\s*2\s*,\s*3\s*,\s*0\s*,\s*1\s*,\s*1\s*\]/, msg: "請先把題目給的資料 [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1] 建立成串列。" },
+      { any: [/in\s*[\[\(\{]\s*0\s*,\s*1\s*[\]\)\}]/, /in\s*[\[\(\{]\s*1\s*,\s*0\s*[\]\)\}]/, /==\s*0[\s\S]*?(elif|or)[\s\S]*?==\s*1/, /<\s*2\b|<=\s*1\b/, /in\s+range\s*\(\s*2\s*\)/], msg: "還沒有把 2、3 這種「非 0、1」的資料去除。可以用 if x in [0, 1] : 先篩選。" },
+      { re: /["']女生["']/, msg: "結果中需要出現字串 \"女生\"。" },
+      { re: /["']男生["']/, msg: "結果中需要出現字串 \"男生\"。" },
+      { check: "containerOutsideLoop", kinds: ["list"], allowComp: true, msg: "需要一個在迴圈外建立的空串列並在迴圈內 .append()，或直接用串列生成式 [ ... for x in lst if ... ]。" },
+      { re: /print\s*\(/, msg: "最後要 print() 出結果串列。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.accumInLoop(c, "list").length > 0, msg: "空串列寫在 for 迴圈裡面了：每一圈都會重新變成空的 []，最後 result 只剩最後一筆。請把 result = list() 移到 for 的上一行。" },
+    { test: (c) => /==\s*0\s+or\s+1\b/.test(c), msg: "x == 0 or 1 在 Python 會被解讀成 (x == 0) or (1)，而 1 永遠是 True，所以 2、3 也會通過！要寫 x == 0 or x == 1，或 x in [0, 1]。" },
+    { test: (c) => /else\s*:[\s\S]{0,60}男生/.test(c) && !/in\s*[\[\(\{]\s*[01]\s*,\s*[01]/.test(c) && !/==\s*1/.test(c) && !/<\s*2|<=\s*1/.test(c), msg: "目前只判斷「是不是 0」，其餘全部丟給 else → 2 和 3 也會被當成「男生」。先用 if x in [0, 1] : 把不合格的資料擋掉。" },
+    { test: (c) => /==\s*["'][01]["']/.test(c), msg: "資料是整數 0、1，不是字串 '0'、'1'。寫成 x == \"0\" 永遠不會成立。把引號拿掉。" },
+    { test: (c) => /\.append\s*\(\s*["']女生["']\s*,\s*["']男生["']/.test(c), msg: "append() 一次只能放一個元素，放兩個參數會出現 TypeError: list.append() takes exactly one argument。" }
+  ],
+  mockResult: { console: R`['女生', '女生', '男生', '女生', '男生', '男生', '女生', '女生', '男生', '男生']` }
+});
+
+/* ===================== 第 3 題 ===================== */
+QUESTIONS.push({
+  id: 3, lessonTag: "第五堂", difficulty: "基礎", outputType: "console",
+  title: "字串清洗：去除標點後用 split 切成單字",
+  prompt: "（Unit03 字串的切割）以下英文句子含有標點符號。請利用 <code>string.punctuation</code> 把所有標點去除，再以空白切割成單字串列並印出。<pre>txt = \"No country for young men and women: why do older politicians seem to have such a tight grip on the US political system?\"</pre>",
+  virtualEnv: { path: "", fileName: "（資料直接寫在 Cell 內）", filePreview: R`txt = "No country for young men and women: why do older politicians seem to have such a tight grip on the US political system?"
+
+string.punctuation → !"#$%&'()*+,-./:;<=>?@[\]^_` + "`" + R`{|}~`, outputFilePath: "" },
+  teacherPreferredVars: ["txt", "s"],
+  teacherSolution: R`import string
+
+txt = "No country for young men and women: why do older politicians seem to have such a tight grip on the US political system?"
+for s in string.punctuation :
+    txt = txt.replace(s, "")
+print(txt.split(sep=" "))`,
+  lineByLine: [
+    ["import string", "匯入 string 模組，才能使用 string.punctuation（所有英文標點）。"],
+    ["txt = \"No country ... system?\"", "原始句子。"],
+    ["for s in string.punctuation :", "逐一取出每個標點符號。"],
+    ["    txt = txt.replace(s, \"\")", "把該標點換成空字串。字串不可變，replace 會「回傳新字串」，所以要用 txt = 接回來。"],
+    ["print(txt.split(sep=\" \"))", "以空白切割成 list 並印出。"]
+  ],
+  hints: [
+    { t: "SOP 第 4 步：for 走訪每個標點 → replace 清洗 → split 切欄位；第 5 步 print。" },
+    { t: "骨架：", code: R`import string
+txt = "..."
+for s in 所有標點 :
+    txt = txt.replace(?, ?)
+print(txt.split(?))` },
+    { t: "填空版：", code: R`import ______
+txt = "No country for young men and women: why do older politicians seem to have such a tight grip on the US political system?"
+for s in string.__________ :
+    txt = txt.______(s, "")
+print(txt.split(sep="___"))` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { re: /No country for young men/, msg: "請先把題目的句子 txt 建立起來。" },
+      { any: [/^\s*import\s+string\b/m, /^\s*from\s+string\s+import/m], msg: "要先 import string 才能使用 string.punctuation。" },
+      { re: /punctuation/, msg: "請使用 string.punctuation 取得所有標點符號。" },
+      { any: [/(\w+)\s*=\s*\1\s*\.\s*replace\s*\(/, /maketrans/, /["']{2}\s*\.\s*join\s*\(/], msg: "replace() 不會改變原字串，要寫 txt = txt.replace(s, \"\") 把結果接回來。" },
+      { any: [/\.split\s*\(\s*(sep\s*=\s*)?["'] ["']\s*\)/, /\.split\s*\(\s*\)/], msg: "最後要用 split(sep=\" \") 或 split() 依空白切割。" },
+      { re: /print\s*\(/, msg: "要 print() 出切割後的串列。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /^\s*\w+\.replace\s*\(/m.test(c) && !/(\w+)\s*=\s*\1\s*\.\s*replace/.test(c), msg: "你呼叫了 txt.replace(...) 但沒有接回來。字串是不可變物件，replace 只會「回傳」新字串，原本的 txt 完全沒變。改成 txt = txt.replace(s, \"\")。" },
+    { test: (c) => /string\.punctuation/.test(c) && !/^\s*(import\s+string|from\s+string\s+import)/m.test(c), msg: "用了 string.punctuation 卻沒有 import string，執行會出現 NameError: name 'string' is not defined。" },
+    { test: (c) => /\.split\s*\(\s*(sep\s*=\s*)?["'],["']\s*\)/.test(c), msg: "這句話是用「空白」分隔單字，不是逗號。split(\",\") 會切不開，請改成 split(sep=\" \")。" },
+    { test: (c) => /\.replace\s*\(\s*\w+\s*,\s*["'] ["']\s*\)/.test(c), msg: "把標點換成空白 \" \" 會讓 \"women: why\" 變成兩個空白，split(\" \") 後多出空字串 ''。請換成空字串 \"\"。" },
+    { test: (c) => H.stmtInLoop(c, /^\s*print\s*\(/), msg: "print 縮排在 for 裡面，會每去掉一個標點就印一次（印 32 次）。請把 print 移出迴圈。" }
+  ],
+  mockResult: { console: R`['No', 'country', 'for', 'young', 'men', 'and', 'women', 'why', 'do', 'older', 'politicians', 'seem', 'to', 'have', 'such', 'a', 'tight', 'grip', 'on', 'the', 'US', 'political', 'system']` }
+});
+
+/* ===================== 第 4 題 ===================== */
+QUESTIONS.push({
+  id: 4, lessonTag: "第六堂", difficulty: "基礎", outputType: "console",
+  title: "字典計數 + 排序：新聞中文字頻率前 N 名 countN(news, topN)",
+  prompt: "（Unit03【綜合練習】）變數 <code>news</code> 已存有課堂的颱風新聞全文。請寫一個函數 <code>countN(news, topN=20)</code>：排除標點與英數字（停用字），計算每個字出現的次數，<b>回傳</b>出現次數最多的前 topN 個 (字, 次數)。<pre># 此處是執行驗證處，不得變更\nprint(countN(news, topN=10))</pre>",
+  virtualEnv: { path: "", fileName: "news（Unit03 綜合練習：薔琵颱風新聞，已存在記憶體）", filePreview: R`news = """
+薔琵颱風已經減弱為中度颱風，但還是不容小覷。氣象署傍晚將陸上警戒範圍擴大為台灣本島19縣市，
+暴風圈預估明（23）日上午籠罩全台，10級暴風半徑可能掃到宜蘭東北角。颱風中心最接近台灣的時間點，
+為明日深夜到後（24）日清晨，也不排除登陸。值得注意的是，明日颱風最接近台灣，北部山區和宜蘭地區須嚴防豪雨等級以上降雨。
+基隆市上午已啟動預防性防颱封閉管制措施，包括潮境公園、大武崙沙灘等地區，已拉起封鎖線，禁止民眾進入。
+...（共 19 行）
+"""
+stop_words = ["，", "「", "。", "」", "（", "）", "、"] + list(string.printable)`, outputFilePath: "" },
+  teacherPreferredVars: ["d", "stop_words"],
+  teacherSolution: R`import string
+
+def countN(news, topN=20) :
+    stop_words = ["，", "「", "。", "」", "（", "）", "、"] + list(string.printable)
+    d = dict()
+    for w in news :
+        if w not in stop_words :
+            d[w] = d.get(w, 0) + 1
+    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]`,
+  lineByLine: [
+    ["import string", "string.printable 包含 0-9、英文字母、英文標點、空白與換行。"],
+    ["def countN(news, topN=20) :", "定義函數，topN 有預設值 20。"],
+    ["    stop_words = [...] + list(string.printable)", "停用字：中文標點 + 所有可列印的 ASCII 字元（含 \\n）。"],
+    ["    d = dict()", "迴圈外建空字典：key=字、value=次數。"],
+    ["    for w in news :", "字串可以直接 for，一次取一個字。"],
+    ["        if w not in stop_words :", "不是停用字才計數。"],
+    ["            d[w] = d.get(w, 0) + 1", "老師方法二：get 取不到就給 0，再 +1。等同 if/else 的方法一。"],
+    ["    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]", "items() 變成 (字, 次數)；依 x[1] 次數由大到小排序；切片取前 topN 個並回傳。"]
+  ],
+  hints: [
+    { t: "SOP 1：輸入 news 字串、邏輯＝計數、容器＝dict、輸出＝return list。SOP 2：d = dict() 放在 for 外。" },
+    { t: "骨架：", code: R`def countN(news, topN=20) :
+    stop_words = [...]
+    d = dict()
+    for w in news :
+        if 不是停用字 :
+            字典計數
+    return sorted( d.items(), key=依次數, reverse=True )[:topN]` },
+    { t: "填空版：", code: R`import string
+def countN(news, topN=20) :
+    stop_words = ["，", "「", "。", "」", "（", "）", "、"] + list(string.________)
+    d = dict()
+    for w in news :
+        if w ___ ___ stop_words :
+            d[w] = d.get(w, ___) + 1
+    return sorted(d.______(), key=lambda x : x[___], reverse=______)[:topN]` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { check: "def", name: "countN", minParams: 2, msg: "請定義函數 def countN(news, topN=20) :（驗證 Cell 會呼叫 countN(news, topN=10)）。" },
+      { any: [/string\.printable/, /string\.punctuation/, /not\s+in\s+\w+/, /isalpha|isdigit|isascii/], msg: "要排除標點與英數字（停用字），例如 if w not in stop_words :。" },
+      { check: "dictCount", msg: "需要「字典計數」：if w in d : d[w] += 1 / else : d[w] = 1，或 d[w] = d.get(w, 0) + 1，或 {w: news.count(w) for w in set(news)}，或 Counter。" },
+      { check: "sortedDesc", msg: "要依「次數」由大到小排序：sorted(d.items(), key=lambda x : x[1], reverse=True)（或 Counter 的 most_common）。" },
+      { any: [/\[\s*:\s*\w+\s*\]/, /most_common\s*\(\s*\w+\s*\)/], msg: "只要前 topN 名：在排序結果後面加切片 [:topN]。" },
+      { re: /^\s+return\b/m, msg: "函數要用 return 回傳結果（驗證 Cell 會幫你 print）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.accumInLoop(c, "dict").length > 0, msg: "d = dict() 寫在 for 迴圈裡面：每讀一個字字典就被清空，最後每個字都只剩 1 次。請移到 for 的上一行。" },
+    { test: (c) => /print\s*\(/.test(c) && !/^\s+return\b/m.test(c), msg: "函數裡用 print 而沒有 return，驗證 Cell 的 print(countN(...)) 會印出 None。把 print(...) 改成 return ...。" },
+    { test: (c) => /sorted\s*\(/.test(c) && !/reverse\s*=\s*True/.test(c) && !/-\s*\w+\s*\[\s*1\s*\]/.test(c), msg: "sorted() 預設由小到大，前 10 名會變成「出現 1 次」的字。加上 reverse=True。" },
+    { test: (c) => /lambda\s+(\w+)\s*:\s*\1\s*\[\s*0\s*\]/.test(c), msg: "key=lambda x : x[0] 是依「字」排序（x[0] 是 key）。次數在 x[1]。" },
+    { test: (c) => /sorted\s*\(\s*\w+\s*[,)]/.test(c) && !/\.items\s*\(/.test(c), msg: "sorted(d) 只會排序字典的 key（字），次數不見了。要排序 d.items()。" }
+  ],
+  mockResult: { console: R`[('風', 21), ('北', 14), ('颱', 14), ('上', 12), ('的', 12), ('部', 11), ('海', 10), ('區', 10), ('東', 9), ('雨', 9)]
+# 註：次數相同（如 北/颱 皆 14）的先後順序，會因字典建立順序不同而互換，屬正常現象。` }
+});
+
+/* ===================== 第 5 題 ===================== */
+QUESTIONS.push({
+  id: 5, lessonTag: "第八堂", difficulty: "基礎", outputType: "console",
+  title: "期中考題01 重現：splitFactors(start, end, factors) 因數倍數分組",
+  prompt: "（期中考題01-2，20%）請寫函數 <code>splitFactors(start, end, factors)</code>，找出 start～end（<b>含 end</b>）之間，每個因數 factor 的倍數，<b>回傳</b> dict：key 為因數、value 為倍數串列。<pre># 此處是執行驗證處，不得變更\nprint(splitFactors(11,50,[2,3,5,6,11]))\nprint(splitFactors(1,50,[5,6,11,13]))</pre>",
+  virtualEnv: { path: "", fileName: "（期中考：參數由驗證 Cell 傳入）", filePreview: R`# (1-1) 1-100 之間 2、3、6 的倍數 → 執行結果
+dict_items([(2, [2, 4, 6, ..., 100]), (3, [3, 6, ..., 99]), (6, [6, 12, ..., 96])])`, outputFilePath: "" },
+  teacherPreferredVars: ["d", "lst"],
+  teacherSolution: R`def splitFactors(start, end, factors) :
+    d = dict()
+    for f in factors :
+        lst = list()
+        for x in range(start, end + 1) :
+            if x % f == 0 :
+                lst.append(x)
+        d[f] = lst
+    return d`,
+  lineByLine: [
+    ["def splitFactors(start, end, factors) :", "依題目規定的函數名稱與 3 個參數。"],
+    ["    d = dict()", "所有迴圈外：存放最終結果的字典。"],
+    ["    for f in factors :", "外層：逐一取出每個因數。"],
+    ["        lst = list()", "注意！這個 list 要「每個因數重新開始」，所以放在外層迴圈內、內層迴圈外。"],
+    ["        for x in range(start, end + 1) :", "內層：跑過區間；end + 1 才會包含 end。"],
+    ["            if x % f == 0 :", "整除 → 是倍數。"],
+    ["                lst.append(x)", "加入這個因數的倍數串列。"],
+    ["        d[f] = lst", "內層跑完，把串列存入字典（key=因數）。"],
+    ["    return d", "所有因數處理完才回傳（縮排與第一個 for 對齊）。"]
+  ],
+  hints: [
+    { t: "SOP 2 的進階版：外層結果 dict 放最外面；每個因數各自的 list 放在「外層 for 裡、內層 for 外」。" },
+    { t: "骨架（兩層迴圈）：", code: R`def splitFactors(start, end, factors) :
+    d = dict()
+    for f in factors :
+        lst = list()
+        for x in range(start, end + 1) :
+            如果整除 → 加入 lst
+        d[f] = lst
+    return d` },
+    { t: "填空版：", code: R`def splitFactors(start, end, factors) :
+    d = dict()
+    for f in factors :
+        lst = list()
+        for x in range(start, end ___ 1) :
+            if x ___ f == 0 :
+                lst.______(x)
+        d[___] = lst
+    ______ d` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { check: "def", name: "splitFactors", minParams: 3, msg: "請定義 def splitFactors(start, end, factors) :（名稱與參數個數要和題目一樣）。" },
+      { any: [/range\s*\(\s*\w+\s*,\s*\w+\s*\+\s*1\s*\)/], msg: "區間要包含 end：range(start, end + 1)。" },
+      { re: /%\s*\w+\s*==\s*0/, msg: "倍數判斷：x % f == 0（整除）。" },
+      { check: "containerOutsideLoop", kinds: ["dict"], allowComp: true, msg: "需要一個在迴圈外建立的結果字典，再把每個因數的倍數串列存進去（或使用字典生成式）。" },
+      { any: [/\w+\s*\[\s*\w+\s*\]\s*=\s*[\w\[]/, /\{\s*\w+\s*:\s*\[/, /\.setdefault\s*\(/], msg: "要把每個因數的倍數串列存進字典：d[f] = lst。" },
+      { re: /^\s+return\b/m, msg: "函數要 return 字典（驗證 Cell 會 print 它）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /range\s*\(\s*\w+\s*,\s*\w+\s*\)/.test(c) && !/range\s*\(\s*\w+\s*,\s*\w+\s*\+\s*1\s*\)/.test(c), msg: "range(start, end) 不含 end，驗證結果中的 50（2、5 的倍數）會消失。改成 range(start, end + 1)。" },
+    { test: (c) => H.containers(c).some(k => k.kind === "list" && k.loopDepth === 0) && H.maxLoopDepth(c) >= 2 && !/\{\s*\w+\s*:\s*\[/.test(c), msg: "倍數串列 lst 放在「所有迴圈外」，所有因數會共用同一個串列，2 的倍數後面接著 3 的倍數…越來越長。請把 lst = list() 移到外層 for f in factors : 的下一行。" },
+    { test: (c) => H.stmtInLoop(c, /^\s*return\b/), msg: "return 縮排在迴圈裡面，第一個因數處理完函數就結束了，只會回傳 {2: [...]}。請把 return d 的縮排對齊第一個 for。" },
+    { test: (c) => /print\s*\(/.test(c) && !/^\s+return\b/m.test(c), msg: "函數只有 print 沒有 return，驗證 Cell 的 print(splitFactors(...)) 會印出 None。" },
+    { test: (c) => /%\s*\w+\s*=\s*0/.test(c) && !/%\s*\w+\s*==\s*0/.test(c), msg: "if x % f = 0 少了一個等號：= 是賦值、== 才是比較，會出現 SyntaxError。" }
+  ],
+  mockResult: { console: R`{2: [12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50], 3: [12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48], 5: [15, 20, 25, 30, 35, 40, 45, 50], 6: [12, 18, 24, 30, 36, 42, 48], 11: [11, 22, 33, 44]}
+{5: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50], 6: [6, 12, 18, 24, 30, 36, 42, 48], 11: [11, 22, 33, 44], 13: [13, 26, 39]}` }
+});
+
+/* ===================== 第 6 題 ===================== */
+QUESTIONS.push({
+  id: 6, lessonTag: "第七堂", difficulty: "基礎", outputType: "console",
+  title: "基礎檔案讀取：逐列讀出 C:\\Data\\outf.txt 並計數",
+  prompt: "（Unit04 open/read）學校電腦的 <code>C:\\Data\\outf.txt</code>（UTF-8）存有數列文字。請開檔「讀取」，逐列印出 <code>第 i 列 : 內容</code>（內容要去掉換行），最後印出 <code>共 N 列</code>。傳統 open…close 或 with open 皆可。",
+  virtualEnv: { path: R`C:\Data`, fileName: "outf.txt", filePreview: R`Python好好玩_001
+Python好好玩_001
+Python好好玩_001
+Python好好玩_004
+Python好好玩_004
+Python好好玩_004
+(檔案結尾，每列以 \n 結束；encoding="utf-8")`, outputFilePath: "" },
+  teacherPreferredVars: ["inpf", "msg"],
+  teacherSolution: R`n = 0
+with open(r"C:\Data\outf.txt", mode="rt", encoding="utf-8") as inpf :
+    for msg in inpf :
+        n += 1
+        print(f"第 {n} 列 : {msg.strip()}")
+print(f"共 {n} 列")`,
+  lineByLine: [
+    ["n = 0", "計數器放在迴圈外。"],
+    ["with open(r\"C:\\Data\\outf.txt\", mode=\"rt\", encoding=\"utf-8\") as inpf :", "r 防跳脫；mode=\"rt\" 讀取文字；中文檔必加 encoding；with 區塊結束自動 close。"],
+    ["    for msg in inpf :", "檔案物件可直接 for，一次讀一列（含尾端 \\n）。"],
+    ["        n += 1", "每讀一列計數 +1。"],
+    ["        print(f\"第 {n} 列 : {msg.strip()}\")", "strip() 去掉頭尾空白與 \\n，避免多印空行。"],
+    ["print(f\"共 {n} 列\")", "迴圈與 with 都結束後印總數。"]
+  ],
+  hints: [
+    { t: "SOP 3（C 槽路徑 + encoding）＋ SOP 4（for 逐列 + strip）＋ SOP 2（計數器在迴圈外）。也可用老師的 readline() + while msg != \"\" : 寫法。" },
+    { t: "骨架：", code: R`n = 0
+with open(路徑, mode="rt", encoding=?) as inpf :
+    for msg in inpf :
+        計數 + 印出(去掉換行)
+print(總數)` },
+    { t: "填空版：", code: R`n = 0
+with open(r"C:\Data\outf.txt", mode="___", encoding="______") as inpf :
+    for msg in inpf :
+        n ___ 1
+        print(f"第 {n} 列 : {msg.______()}")
+print(f"共 {n} 列")` }
+  ],
+  validation: {
+    paths: [R`C:\Data\outf.txt`],
+    rules: [
+      { check: "openFile", mode: "r", msg: "要用 open(..., mode=\"rt\") 以「讀取」模式開檔（with open(...) as 變數 : 或 變數 = open(...) 都可以）。" },
+      { re: /encoding\s*=\s*["']utf[-_]?8(-sig)?["']/i, msg: "中文檔請加 encoding=\"utf-8\"，學校 Windows 預設是 cp950 會讀成亂碼或 UnicodeDecodeError。" },
+      { any: [/for\s+\w+(\s*,\s*\w+)?\s+in\s+(enumerate\s*\(\s*)?\w+(\.readlines\s*\(\s*\))?/, /\.readline\s*\(/], msg: "要逐列處理：for msg in inpf :、for msg in inpf.readlines() :，或 readline() 搭配 while。" },
+      { any: [/\.strip\s*\(/, /\.rstrip\s*\(/, /\.replace\s*\(\s*["']\\n["']/, /end\s*=\s*["']["']/, /\[\s*:\s*-1\s*\]/], msg: "每列結尾都有換行字元 \\n，要用 .strip() 去掉（或 print(..., end=\"\")）。" },
+      { anyOf: [{ check: "containerOutsideLoop", kinds: ["num"] }, { re: /enumerate\s*\(/ }, { re: /len\s*\(/ }], msg: "需要計算總列數：迴圈外 n = 0 再 n += 1，或 enumerate()，或 len(readlines 的結果)。" },
+      { re: /print\s*\(/, msg: "要用 print() 印出每列與總數。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.accumInLoop(c, "num").length > 0, msg: "計數器 n = 0 寫在 for 迴圈裡面，每讀一列就歸零，最後永遠印「共 1 列」。請移到 with/for 的上方。" },
+    { test: (c) => /open\s*\([^)]*["']w/.test(c), msg: "你用寫入模式 \"w\" 開檔！\"w\" 會先把檔案「清空」再寫入，原本內容全部消失。讀檔請用 mode=\"rt\"。" },
+    { test: (c) => /open\s*\(/.test(c) && !/encoding\s*=/.test(c), msg: "open() 沒有指定 encoding。學校電腦預設 cp950，讀 UTF-8 中文檔可能出現 UnicodeDecodeError: 'cp950' codec can't decode…。加上 encoding=\"utf-8\"。" },
+    { test: (c) => /=\s*open\s*\(/.test(c) && !/\.close\s*\(\s*\)/.test(c) && !/with\s+open/.test(c), msg: "用 變數 = open(...) 的傳統寫法時，最後要記得 變數.close()（老師的【方法一】）。或改用 with open(...) as inpf : 自動關檔。" },
+    { test: (c) => /\.readlines\s*\(\s*\)\s*\.\s*strip/.test(c), msg: "readlines() 回傳的是 list，list 沒有 strip() 方法 → AttributeError: 'list' object has no attribute 'strip'。要在 for 迴圈裡對「每一列」strip。" }
+  ],
+  mockResult: { console: R`第 1 列 : Python好好玩_001
+第 2 列 : Python好好玩_001
+第 3 列 : Python好好玩_001
+第 4 列 : Python好好玩_004
+第 5 列 : Python好好玩_004
+第 6 列 : Python好好玩_004
+共 6 列` }
+});
+
+/* ===================== 第 7 題 ===================== */
+QUESTIONS.push({
+  id: 7, lessonTag: "第七堂", difficulty: "進階", outputType: "file",
+  title: "寫檔 wt 與附加 at：建立 C:\\Data\\outf.txt",
+  prompt: "（Unit04 open/write）請先用 <b>寫入模式</b> 在 <code>C:\\Data\\outf.txt</code> 寫入 3 列 <code>Python好好玩_001</code>，關檔後再用 <b>附加模式</b> 寫入 3 列 <code>Python好好玩_002</code>（每列都要換行，encoding=\"utf-8\"）。最後檔案應有 6 列。",
+  virtualEnv: { path: R`C:\Data`, fileName: "outf.txt（執行前可能不存在／或有舊資料）", filePreview: R`# mode 對照（Unit04 講義）
+'r'  open for reading (default)
+'w'  open for writing, truncating the file first   ← 先清空！
+'a'  open for writing, appending to the end of the file if it exists
+'t'  text mode (default)    'b'  binary mode`, outputFilePath: R`C:\Data\outf.txt` },
+  teacherPreferredVars: ["outf", "msg_list"],
+  teacherSolution: R`outf = open(r"C:\Data\outf.txt", mode="wt", encoding="utf-8")
+outf.write("Python好好玩_001\n")
+outf.write("Python好好玩_001\n")
+outf.write("Python好好玩_001\n")
+outf.flush()
+outf.close()
+
+with open(r"C:\Data\outf.txt", mode="at", encoding="utf-8") as outf :
+    outf.write("Python好好玩_002\n")
+    outf.write("Python好好玩_002\n")
+    outf.write("Python好好玩_002\n")`,
+  lineByLine: [
+    ["outf = open(r\"C:\\Data\\outf.txt\", mode=\"wt\", encoding=\"utf-8\")", "【方法一】傳統寫法：wt = 寫入文字（檔案不存在會建立，存在會清空）。"],
+    ["outf.write(\"Python好好玩_001\\n\")", "write() 寫入一個 str，不會自動換行，所以結尾要加 \\n。"],
+    ["outf.flush()", "把緩衝區內容推進磁碟。"],
+    ["outf.close()", "關檔，傳統寫法一定要。"],
+    ["with open(..., mode=\"at\", encoding=\"utf-8\") as outf :", "【方法二】with 寫法；at = 附加到檔案尾端，不會清掉前面 3 列。"],
+    ["    outf.write(\"Python好好玩_002\\n\")", "在 with 區塊內寫入；離開區塊自動 close。"]
+  ],
+  hints: [
+    { t: "SOP 5：寫檔三件事 → ① 模式 w 或 a ② 每列加 \\n ③ close（或用 with）。" },
+    { t: "骨架：", code: R`outf = open(路徑, mode="wt", encoding="utf-8")
+outf.write(... + 換行) × 3
+outf.close()
+with open(路徑, mode="at", encoding="utf-8") as outf :
+    outf.write(...) × 3` },
+    { t: "填空版：", code: R`outf = open(r"C:\Data\outf.txt", mode="___", encoding="utf-8")
+outf.write("Python好好玩_001___")
+outf.write("Python好好玩_001___")
+outf.write("Python好好玩_001___")
+outf.______()
+with open(r"C:\Data\outf.txt", mode="___", encoding="utf-8") as outf :
+    outf.writelines(["Python好好玩_002\n"] * 3)` }
+  ],
+  validation: {
+    paths: [R`C:\Data\outf.txt`],
+    rules: [
+      { check: "openFile", mode: "w", msg: "第一段要用寫入模式 mode=\"wt\"（或 \"w\"）開檔。" },
+      { check: "openFile", mode: "a", msg: "第二段要用附加模式 mode=\"at\"（或 \"a\"），才不會把前 3 列清掉。" },
+      { any: [/\.write\s*\(/, /\.writelines\s*\(/, /print\s*\([^)]*file\s*=/], msg: "要用 .write() 或 .writelines() 把文字寫進檔案。" },
+      { re: /Python好好玩_001/, msg: "要寫入 Python好好玩_001。" },
+      { re: /Python好好玩_002/, msg: "要寫入 Python好好玩_002。" },
+      { any: [/\\n/, /print\s*\([^)]*file\s*=/], msg: "write() 不會自動換行，每列結尾要加 \\n。" },
+      { anyOf: [{ re: /with\s+open\s*\(/ }, { re: /\.close\s*\(\s*\)/ }], msg: "傳統 open() 寫完要 .close()，否則內容可能還留在緩衝區沒寫進檔案；或改用 with open。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => (c.match(/open\s*\([^)]*["']w[tb]?["']/g) || []).length >= 2 && !/open\s*\([^)]*["']a[tb]?["']/.test(c), msg: "兩次都用 \"w\" 模式：第二次開檔時會先把檔案清空，結果只剩 3 列 _002。第二段請改用 mode=\"at\"。" },
+    { test: (c) => /\.write\s*\(/.test(c) && !/\\n/.test(c), msg: "write() 不會幫你換行，目前 6 段文字會黏成一整列：Python好好玩_001Python好好玩_001…。每段字串結尾加上 \\n。" },
+    { test: (c) => /=\s*open\s*\(/.test(c) && !/\.close\s*\(\s*\)/.test(c) && !/with\s+open/.test(c), msg: "傳統寫法沒有 close()。寫入的資料先放在記憶體緩衝區，沒關檔可能看不到內容。補上 outf.close()（老師還會先 outf.flush()）。" },
+    { test: (c) => /\.write\s*\(\s*\[/.test(c), msg: "write() 只能寫入 str，傳入 list 會出現 TypeError: write() argument must be str, not list。list 請用 writelines()。" },
+    { test: (c) => /open\s*\(/.test(c) && !/encoding\s*=/.test(c), msg: "沒有指定 encoding，學校電腦會用 cp950 寫入中文，之後用 utf-8 讀會亂碼。請加 encoding=\"utf-8\"。" }
+  ],
+  mockResult: { file: { path: R`C:\Data\outf.txt`, content: R`Python好好玩_001
+Python好好玩_001
+Python好好玩_001
+Python好好玩_002
+Python好好玩_002
+Python好好玩_002
+` } }
+});
+
+/* ===================== 第 8 題 ===================== */
+QUESTIONS.push({
+  id: 8, lessonTag: "第七堂", difficulty: "進階", outputType: "console",
+  title: "glob 單層搜尋：列出 AirQty(201604) 下所有 csv",
+  prompt: "（Unit04 glob 模組）請用 glob 找出 <code>C:\\Data\\PyData\\AirQty(201604)</code> 資料夾下所有 <code>.csv</code> 檔，依序印出：回傳物件的型態、檔案數量、第一個檔案的完整路徑。",
+  virtualEnv: { path: R`C:\Data\PyData\AirQty(201604)`, fileName: "*.csv（30 個檔）", filePreview: R`C:\Data\PyData\AirQty(201604)\
+├─ AirQty2016-04-01.csv
+├─ AirQty2016-04-02.csv
+├─ AirQty2016-04-03.csv
+├─ ...
+└─ AirQty2016-04-30.csv     (每檔 76 列 × 17 欄，encoding="cp950")`, outputFilePath: "" },
+  teacherPreferredVars: ["path", "fnames"],
+  teacherSolution: R`import glob
+
+path = r"C:\Data\PyData\AirQty(201604)"
+fnames = glob.glob(path + r"\*.csv", recursive=False)
+print(type(fnames))
+print(len(fnames))
+print(fnames[0])`,
+  lineByLine: [
+    ["import glob", "使用 glob 模組做萬用字元檔名搜尋。"],
+    ["path = r\"C:\\Data\\PyData\\AirQty(201604)\"", "資料夾路徑，老師一律用 r 字串。"],
+    ["fnames = glob.glob(path + r\"\\*.csv\", recursive=False)", "資料夾 + 「\\*.csv」= 該層所有 csv；回傳 list。注意中間的反斜線不能少。"],
+    ["print(type(fnames))", "<class 'list'>"],
+    ["print(len(fnames))", "30 個檔案。"],
+    ["print(fnames[0])", "索引從 0 開始，第一個檔案。"]
+  ],
+  hints: [
+    { t: "SOP 3：路徑字串 + 萬用字元樣式；SOP 5：三個 print。" },
+    { t: "骨架：", code: R`import glob
+path = r"資料夾"
+fnames = glob.glob(path + r"\樣式")
+print(型態) / print(數量) / print(第一個)` },
+    { t: "填空版：", code: R`import glob
+path = r"C:\Data\PyData\AirQty(201604)"
+fnames = glob.glob(path + r"\___.csv")
+print(______(fnames))
+print(______(fnames))
+print(fnames[___])` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty(201604)`],
+    rules: [
+      { any: [/^\s*import\s+glob\b/m, /^\s*from\s+glob\s+import/m, /^\s*import\s+[\w\s,]*\bglob\b/m], msg: "要先 import glob。" },
+      { any: [/glob\s*\(/, /os\.listdir\s*\(/, /\.glob\s*\(/], msg: "請用 glob.glob(...) 搜尋檔案。" },
+      { re: /\*\.csv/, msg: "搜尋樣式要寫 \\*.csv（所有 csv 檔）。" },
+      { re: /type\s*\(/, msg: "要印出回傳物件的型態 type(...)。" },
+      { re: /len\s*\(/, msg: "要印出檔案數量 len(...)。" },
+      { re: /\[\s*0\s*\]/, msg: "要印出第一個檔案：索引 [0]。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\+\s*r?["']\*\.csv/.test(c), msg: "path + r\"*.csv\" 少了中間的反斜線，會變成搜尋「AirQty(201604)*.csv」這種檔名，結果是 0 個檔案。要寫 path + r\"\\*.csv\"。" },
+    { test: (c) => /glob\s*\.\s*glob\s*\(\s*\w+\s*\)/.test(c), msg: "glob.glob(path) 沒有加樣式，只會回傳資料夾本身 ['C:\\\\Data\\\\PyData\\\\AirQty(201604)']（1 個）。要加 + r\"\\*.csv\"。" },
+    { test: (c) => /glob\s*\.\s*glob/.test(c) && !/^\s*(import\s+[\w\s,]*\bglob\b|from\s+glob)/m.test(c), msg: "用了 glob.glob 但沒有 import glob → NameError: name 'glob' is not defined。" },
+    { test: (c) => /\[\s*1\s*\]/.test(c) && !/\[\s*0\s*\]/.test(c), msg: "Python 索引從 0 開始，fnames[1] 是「第二個」檔案（04-02）。第一個是 fnames[0]。" },
+    { test: (c) => /["'][Cc]:[\\/][^"']*["']/.test(c) && /\bfnames\s*=\s*["']/.test(c), msg: "fnames 應該是 glob 搜尋回來的 list，不是自己打的字串。" }
+  ],
+  mockResult: { console: R`<class 'list'>
+30
+C:\Data\PyData\AirQty(201604)\AirQty2016-04-01.csv` }
+});
+
+/* ===================== 第 9 題 ===================== */
+QUESTIONS.push({
+  id: 9, lessonTag: "第八堂", difficulty: "進階", outputType: "console",
+  title: "期中考題03 重現：countFruits(path, topN) 遞迴搜尋 + 路徑切割 + 計數",
+  prompt: "（期中考題03，20%）<code>C:\\Data\\PyFruits-360\\Training</code> 底下每個子資料夾是一種水果（資料夾名＝水果名），裡面放該水果的 .jpg。請寫 <code>countFruits(path, topN)</code>：搜尋所有子資料夾的 jpg，統計每種水果的圖片數，依數量<b>由大到小</b>回傳前 topN 名的 list of tuple。<pre># 此處是執行驗證處，不得變更\npath = r'C:\\Data\\PyFruits-360\\Training'\npprint(countFruits(path, topN=20))</pre>",
+  virtualEnv: { path: R`C:\Data\PyFruits-360\Training`, fileName: "**\\*.jpg（學校電腦 28736 張；筆電版 129 張）", filePreview: R`C:\Data\PyFruits-360\Training\
+├─ Apple Braeburn\
+│   ├─ ....jpg
+│   └─ ....jpg        ← 子資料夾名稱 = 水果名稱
+├─ (其他水果資料夾)\
+│   └─ ....jpg
+└─ ...
+# glob 回傳的每個元素長這樣：
+# 'C:\\Data\\PyFruits-360\\Training\\Apple Braeburn\\xxx.jpg'
+#   split("\\") → [..., 'Training', 'Apple Braeburn', 'xxx.jpg']
+#                                    ↑ [-2]            ↑ [-1]`, outputFilePath: "" },
+  teacherPreferredVars: ["fnames", "fn", "d"],
+  teacherSolution: R`import glob
+from pprint import pprint
+
+def countFruits(path=r"C:\Data\PyFruits-360\Training", topN=20) :
+    fnames = glob.glob(path + r"\**\*.jpg", recursive=True)
+    d = dict()
+    for fn in fnames :
+        fruit = fn.split("\\")[-2]
+        if fruit in d :
+            d[fruit] += 1
+        else :
+            d[fruit] = 1
+    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]`,
+  lineByLine: [
+    ["def countFruits(path=r\"C:\\Data\\PyFruits-360\\Training\", topN=20) :", "參數給預設值；驗證 Cell 會傳入 path 與 topN=20。"],
+    ["    fnames = glob.glob(path + r\"\\**\\*.jpg\", recursive=True)", "** + recursive=True：往下搜尋所有層的 jpg。"],
+    ["    d = dict()", "迴圈外建空字典。"],
+    ["    for fn in fnames :", "逐一處理每個檔案完整路徑。"],
+    ["        fruit = fn.split(\"\\\\\")[-2]", "用反斜線切開（Python 字串中要寫 \"\\\\\"），倒數第 2 段就是水果資料夾名。"],
+    ["        if fruit in d : / d[fruit] += 1", "出現過就 +1。"],
+    ["        else : / d[fruit] = 1", "第一次出現設為 1。"],
+    ["    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:topN]", "依數量排序取前 topN 名。"]
+  ],
+  hints: [
+    { t: "SOP 1 拆題：輸入＝資料夾（要遞迴）、邏輯＝依水果分組計數、容器＝dict、輸出＝return 排序後前 topN。" },
+    { t: "骨架：", code: R`def countFruits(path, topN) :
+    fnames = glob.glob(path + r"\**\*.jpg", recursive=True)
+    d = dict()
+    for fn in fnames :
+        fruit = 從路徑取出上一層資料夾名
+        字典計數
+    return 排序取前 topN` },
+    { t: "填空版：", code: R`def countFruits(path=r"C:\Data\PyFruits-360\Training", topN=20) :
+    fnames = glob.glob(path + r"\___\*.jpg", recursive=______)
+    d = dict()
+    for fn in fnames :
+        fruit = fn.split("___")[___]
+        d[fruit] = d.get(fruit, 0) + 1
+    return sorted(d.items(), key=lambda x : x[1], reverse=True)[:______]` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { check: "def", name: "countFruits", minParams: 2, msg: "請定義 def countFruits(path, topN) :（名稱與參數個數依題目）。" },
+      { any: [/glob\s*\(/, /os\.walk\s*\(/, /\.rglob\s*\(/], msg: "要用 glob.glob(...)（或 os.walk）找出所有 jpg 檔。" },
+      { any: [/\*\*/, /os\.walk/, /rglob/], msg: "水果圖片在「子資料夾」裡：樣式要用 \\**\\*.jpg 搭配 recursive=True。" },
+      { any: [/recursive\s*=\s*True/, /os\.walk/, /rglob/], msg: "使用 ** 時一定要加 recursive=True，否則不會往下層搜尋。" },
+      { any: [/split\s*\(\s*(["']\\\\["']|os\.sep|r?["']\/["'])\s*\)\s*\[\s*-2\s*\]/, /os\.path\.basename\s*\(\s*os\.path\.dirname/, /os\.path\.dirname/, /\.parent\.name/, /os\.walk/], msg: "要從完整路徑取出「上一層資料夾名稱」：fn.split(\"\\\\\")[-2]。" },
+      { check: "dictCount", msg: "要依水果名稱做字典計數（if/else、d.get(k, 0) + 1、或 Counter 皆可）。" },
+      { check: "sortedDesc", msg: "要依數量由大到小排序：sorted(d.items(), key=lambda x : x[1], reverse=True)。" },
+      { any: [/\[\s*:\s*\w+\s*\]/, /most_common\s*\(\s*\w+\s*\)/], msg: "只取前 topN 名：結果加上 [:topN]。" },
+      { re: /^\s+return\b/m, msg: "函數要 return 結果（驗證 Cell 用 pprint 印出）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /split\s*\(\s*["']\\["']\s*\)/.test(c), msg: "fn.split(\"\\\") 的反斜線把結尾引號「跳脫」掉了，字串沒有結束 → SyntaxError: unterminated string literal。反斜線本身要寫成 \"\\\\\"。" },
+    { test: (c) => /split\s*\([^)]*\)\s*\[\s*-1\s*\]/.test(c) && !/\[\s*-2\s*\]/.test(c), msg: "[-1] 取到的是「檔名」（例如 xxx.jpg），每張圖都不同，計數全是 1。水果名稱是上一層資料夾 → [-2]。" },
+    { test: (c) => /\*\*/.test(c) && !/recursive\s*=\s*True/.test(c), msg: "寫了 ** 但沒加 recursive=True，glob 不會進入子資料夾，結果是空 list []。" },
+    { test: (c) => H.accumInLoop(c, "dict").length > 0, msg: "d = dict() 寫在 for 裡面，每張圖都把字典清空，最後只剩 1 種水果、1 張。請移到 for 上方。" },
+    { test: (c) => /^\s+return\s+\w+\s*$/m.test(c) && !/sorted|most_common/.test(c), msg: "直接 return d 會回傳未排序的 dict，題目要的是「由大到小排序後的前 topN 名 list of tuple」。" }
+  ],
+  mockResult: { console: R`[('Apple Braeburn', 129)]
+# 註：以上為筆電版資料夾（只有 Apple Braeburn 129 張）的實際執行結果；
+#     學校電腦完整版共有 28736 張，會列出前 20 種水果。` }
+});
+
+/* ===================== 第 10 題 ===================== */
+QUESTIONS.push({
+  id: 10, lessonTag: "第七堂", difficulty: "進階", outputType: "file",
+  title: "讀入全部新聞 → 存成 pickle 序列檔",
+  prompt: "（Unit04【綜合練習】＋ pickle）請將 <code>C:\\Data\\news</code>（含子資料夾）下所有 <code>.csv</code> 新聞檔逐一讀入（encoding=\"utf-8\", errors=\"ignore\"），每篇全文為 list 的一個元素，印出篇數；再用 pickle 把這個 list 寫出到 <code>C:\\Data\\news_list.pickle</code>。",
+  virtualEnv: { path: R`C:\Data\news`, fileName: "**\\*.csv（170 篇）", filePreview: R`C:\Data\news\
+├─ airlines.csv
+├─ ...
+└─ AirQty(201604)\AirQty2016-04-01.csv ...
+# 第一篇內容（news_list[0]）開頭：
+全球領袖視訊氣候峰會在22日「世界地球日」登場；美國總統拜登重申2050年碳中和，在解決氣候變遷問題上「美國不會遲疑」。...`, outputFilePath: R`C:\Data\news_list.pickle` },
+  teacherPreferredVars: ["fnames", "news_list", "outf"],
+  teacherSolution: R`import glob, pickle
+
+path = r"C:\Data\news"
+
+# step 1 : 抓出所有的檔案名稱
+fnames = glob.glob(path + r"\**\*.csv", recursive=True)
+
+# step 2 : 逐一讀取新聞檔案，並置入 list 裡面
+news_list = list()
+for fn in fnames :
+    news_list.append(open(fn, mode="rt", encoding="utf-8", errors="ignore").read())
+print(len(news_list))
+
+# step 3 : pickle 的 dump : 將物件寫出至檔案
+with open(r"C:\Data\news_list.pickle", mode="bw") as outf :
+    pickle.dump(obj=news_list, file=outf)`,
+  lineByLine: [
+    ["import glob, pickle", "一行匯入兩個模組（老師習慣）。"],
+    ["fnames = glob.glob(path + r\"\\**\\*.csv\", recursive=True)", "遞迴找出所有 csv。"],
+    ["news_list = list()", "迴圈外建空串列。"],
+    ["    news_list.append(open(fn, ..., errors=\"ignore\").read())", "匿名物件寫法：開檔 → read() 整篇成 str → append。errors=\"ignore\" 跳過無法解碼的字元。"],
+    ["print(len(news_list))", "170 篇。"],
+    ["with open(r\"C:\\Data\\news_list.pickle\", mode=\"bw\") as outf :", "pickle 是二進位檔：mode=\"bw\"（binary write）。"],
+    ["    pickle.dump(obj=news_list, file=outf)", "把整個 list 物件序列化寫出；之後用 pickle.load 可原封不動讀回。"]
+  ],
+  hints: [
+    { t: "老師的三步驟註解：step 1 抓檔名 → step 2 逐一讀取放進 list → step 3 dump。注意 pickle 要用二進位模式。" },
+    { t: "骨架：", code: R`fnames = glob.glob(路徑 + r"\**\*.csv", recursive=True)
+news_list = list()
+for fn in fnames :
+    news_list.append( 讀整篇 )
+print(len(news_list))
+with open(r"C:\Data\news_list.pickle", mode="??") as outf :
+    pickle.dump(...)` },
+    { t: "填空版：", code: R`import glob, ______
+fnames = glob.glob(r"C:\Data\news" + r"\**\*.csv", recursive=True)
+news_list = list()
+for fn in fnames :
+    news_list.append(open(fn, mode="rt", encoding="utf-8", errors="______").______())
+print(len(news_list))
+with open(r"C:\Data\news_list.pickle", mode="___") as outf :
+    pickle.______(obj=news_list, file=outf)` }
+  ],
+  validation: {
+    paths: [R`C:\Data\news`, R`C:\Data\news_list.pickle`],
+    rules: [
+      { re: /\*\*/, msg: "新聞在多層資料夾中：樣式用 \\**\\*.csv。" },
+      { re: /recursive\s*=\s*True/, msg: "** 要搭配 recursive=True。" },
+      { re: /\.read\s*\(\s*\)/, msg: "每篇要用 .read() 讀成一個完整字串。" },
+      { check: "containerOutsideLoop", kinds: ["list"], allowComp: true, msg: "需要迴圈外建立 news_list = list() 並 append，或用串列生成式 [open(fn, ...).read() for fn in fnames]。" },
+      { re: /pickle\s*\.\s*dump\s*\(/, msg: "要用 pickle.dump(...) 寫出物件。" },
+      { any: [/open\s*\([^)]*["'](bw|wb)["']/], msg: "pickle 是二進位檔，open 要用 mode=\"bw\"（或 \"wb\"）。" },
+      { re: /len\s*\(/, msg: "要 print(len(...)) 印出篇數。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /pickle/.test(c) && /open\s*\([^)]*pickle[^)]*["']w[t]?["']/.test(c), msg: "用文字模式 \"w\"/\"wt\" 開 pickle 檔，dump 時會出現 TypeError: write() argument must be str, not bytes。改成 mode=\"bw\"。" },
+    { test: (c) => H.accumInLoop(c, "list").length > 0, msg: "news_list = list() 寫在 for 裡面，每讀一篇就清空，最後只剩 1 篇。請移到 for 上方。" },
+    { test: (c) => /append\s*\(\s*open\s*\([^()]*(\([^()]*\)[^()]*)*\)\s*\)/.test(c) && !/\.read\s*\(/.test(c), msg: "append(open(...)) 放進去的是「檔案物件」而不是內容。要接 .read()：open(...).read()。" },
+    { test: (c) => /open\s*\(\s*fn/.test(c) && !/errors\s*=\s*["']ignore["']/.test(c), msg: "（提醒）部分新聞檔含無法以 utf-8 解碼的位元組，老師加了 errors=\"ignore\" 避免 UnicodeDecodeError 中斷整個迴圈。" },
+    { test: (c) => /\*\*/.test(c) && !/recursive\s*=\s*True/.test(c), msg: "有 ** 卻沒有 recursive=True，子資料夾的新聞不會被找到，篇數會變少。" }
+  ],
+  mockResult: { console: R`170`, file: { path: R`C:\Data\news_list.pickle`, binary: true, content: R`(二進位序列檔，無法以記事本閱讀)
+物件型態 : <class 'list'>
+元素個數 : 170
+news_list[0][:40] → 全球領袖視訊氣候峰會在22日「世界地球日」登場；美國總統拜登重申2050年碳中和
+# 讀回方式：
+# with open(r"C:\Data\news_list.pickle", mode="br") as inpf :
+#     news_list_2 = pickle.load(file=inpf)` } }
+});
+</script>
+<!-- CHECKPOINT: QUESTIONS_1_TO_10_DONE -->
+<script>
+"use strict";
+/* 共用：AirQty2016-06-01_UTF8.csv 的檔案預覽（依教材 head() 輸出重建） */
+const AIRQTY_PREVIEW = R`SiteName,County,PSI,MajorPollutant,Status,SO2,CO,O3,PM10,PM2.5,NO2,WindSpeed,WindDirec,FPMI,NOx,NO,PublishTime
+麥寮,雲林縣,36,,良好,1.2,0.11,10,35,7,4.5,2.2,182,1,6.78,2.3,2016/6/1 02:00
+關山,臺東縣,23,,良好,1.2,,5.1,21,7,3.6,0.7,232,1,4.89,1.32,2016/6/1 02:00
+馬公,澎湖縣,16,,良好,0.8,0.09,20,5,2,1.7,2.5,173,1,3.26,1.53,2016/6/1 02:00
+金門,金門縣,32,,良好,1.4,0.08,20,25,2,3.8,4.9,220,1,4.23,0.48,2016/6/1 02:00
+馬祖,連江縣,39,,良好,2.8,0.08,17,29,11,6.2,6.5,200,2,7.74,1.55,2016/6/1 02:00
+埔里,南投縣,28,,良好,2.0,...
+...（共 76 列資料 × 17 欄，encoding="utf-8"）`;
+
+/* ===================== 第 11 題 ===================== */
+QUESTIONS.push({
+  id: 11, lessonTag: "第九堂", difficulty: "進階", outputType: "console",
+  title: "Pandas 入門：read_csv 讀入空氣品質資料並選取欄位",
+  prompt: "（Unit05）請用 pandas 讀入學校電腦的 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>（UTF-8 編碼），印出資料的 shape（列, 行），再印出 <code>SiteName</code>、<code>County</code>、<code>PSI</code> 三個欄位的前 3 列。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW, outputFilePath: "" },
+  teacherPreferredVars: ["fname", "airQty"],
+  teacherSolution: R`import pandas as pd
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+print(airQty.shape)
+print(airQty[["SiteName", "County", "PSI"]].head(3))`,
+  lineByLine: [
+    ["import pandas as pd", "慣例別名 pd。"],
+    ["fname = r\"C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv\"", "單一檔案路徑用 fname（老師習慣）。"],
+    ["airQty = pd.read_csv(fname, sep=\",\", encoding=\"utf-8\", engine=\"python\")", "讀成 DataFrame；UTF8 檔用 utf-8（CP950 檔用 cp950、UTF8_BOM 檔用 utf-8-sig）。"],
+    ["print(airQty.shape)", "shape 是屬性（不加括號），回傳 tuple (76, 17)。"],
+    ["print(airQty[[\"SiteName\", \"County\", \"PSI\"]].head(3))", "多個欄位要用「雙層中括號」：外層是取欄位，內層是欄名 list。head(3) 取前 3 列。"]
+  ],
+  hints: [
+    { t: "SOP 3：路徑 + encoding；SOP 5：兩個 print。記得 shape 沒有括號、多欄位要雙層 [[ ]]。" },
+    { t: "骨架：", code: R`import pandas as pd
+fname = r"..."
+airQty = pd.read_csv(fname, encoding=?)
+print(airQty.?)
+print(airQty[[欄位們]].head(?))` },
+    { t: "填空版：", code: R`import pandas as ___
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.________(fname, sep=",", encoding="______", engine="python")
+print(airQty._____)
+print(airQty[___"SiteName", "County", "PSI"___].head(___))` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`],
+    rules: [
+      { re: /^\s*import\s+pandas(\s+as\s+\w+)?/m, msg: "要先 import pandas as pd。" },
+      { re: /read_csv\s*\(/, msg: "請用 pd.read_csv(...) 讀入 csv。" },
+      { any: [/encoding\s*=\s*["']utf[-_]?8(-sig)?["']/i, /read_csv\s*\(\s*\w+\s*\)/, /read_csv\s*\(\s*r?["'][^"']+["']\s*\)/], msg: "UTF8 檔請用 encoding=\"utf-8\"。" },
+      { re: /\.shape\b(?!\s*\()/, msg: "要印出 .shape（屬性，不加括號）。" },
+      { re: /\[\s*\[\s*["']SiteName["']\s*,\s*["']County["']\s*,\s*["']PSI["']\s*\]\s*\]/, msg: "選多個欄位要用雙層中括號：airQty[[\"SiteName\", \"County\", \"PSI\"]]（欄名大小寫要和檔案一致）。" },
+      { any: [/\.head\s*\(\s*3\s*\)/, /\.iloc\s*\[\s*:\s*3/, /\[\s*:\s*3\s*\]/], msg: "只要前 3 列：.head(3)。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /encoding\s*=\s*["'](cp950|big5|ms950)["']/i.test(c), msg: "這個檔是 UTF8 版，用 cp950 讀會出現 UnicodeDecodeError: 'cp950' codec can't decode byte…。檔名有 _UTF8 就用 encoding=\"utf-8\"。" },
+    { test: (c) => /\[\s*["']SiteName["']\s*,\s*["']County["']/.test(c) && !/\[\s*\[\s*["']SiteName/.test(c), msg: "airQty[\"SiteName\", \"County\", \"PSI\"] 只有一層中括號，pandas 會把它當成一個叫 ('SiteName','County','PSI') 的欄名 → KeyError。要寫成雙層 [[ ... ]]。" },
+    { test: (c) => /\.shape\s*\(\s*\)/.test(c), msg: "shape 是屬性不是方法，加括號會出現 TypeError: 'tuple' object is not callable。寫 airQty.shape 就好。" },
+    { test: (c) => /\bpd\./.test(c) && !/import\s+pandas\s+as\s+pd/.test(c), msg: "用了 pd. 卻沒有 import pandas as pd → NameError: name 'pd' is not defined。" },
+    { test: (c) => /["'](sitename|county|psi)["']/.test(c), msg: "欄名大小寫要和檔案完全一致：SiteName、County、PSI，否則 KeyError。" }
+  ],
+  mockResult: { console: R`(76, 17)
+  SiteName County  PSI
+0       麥寮    雲林縣   36
+1       關山    臺東縣   23
+2       馬公    澎湖縣   16` }
+});
+
+/* ===================== 第 12 題 ===================== */
+QUESTIONS.push({
+  id: 12, lessonTag: "第九堂", difficulty: "進階", outputType: "console",
+  title: "DataFrame 多條件篩選：SO2 ≤ 1.2 且 O3 ≥ 10 的測站",
+  prompt: "（Unit05 row 操作）讀入 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>，篩選出 <b>SO2 小於等於 1.2</b> 且 <b>O3 大於等於 10</b> 的測站，只印出 <code>SiteName</code>、<code>County</code>、<code>SO2</code>、<code>O3</code> 四欄。布林索引或 query() 皆可。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW, outputFilePath: "" },
+  teacherPreferredVars: ["fname", "airQty"],
+  teacherSolution: R`import pandas as pd
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+result = airQty[(airQty["SO2"] <= 1.2) & (airQty["O3"] >= 10)]
+print(result[["SiteName", "County", "SO2", "O3"]])`,
+  lineByLine: [
+    ["airQty = pd.read_csv(...)", "讀入資料。"],
+    ["airQty[\"SO2\"] <= 1.2", "對整欄比較，回傳 bool Series（每列 True/False）。"],
+    ["(條件1) & (條件2)", "老師紅字：多個條件「每個條件前後要加上 ( )」，且要用 & 而不是 and。"],
+    ["airQty[ bool Series ]", "把 True 的列留下來。"],
+    ["print(result[[\"SiteName\", \"County\", \"SO2\", \"O3\"]])", "再選出 4 個欄位印出。"],
+    ["# 另解：airQty.query(\"SO2 <= 1.2 and O3 >= 10\")", "query 字串內可以用 and；欄名有特殊字元（如 PM2.5）要加倒引號。"]
+  ],
+  hints: [
+    { t: "SOP 4 的 Pandas 版：布林條件 → 用 & 串接 → 每個條件包括號 → 放進 df[ ] 裡。" },
+    { t: "骨架：", code: R`airQty = pd.read_csv(...)
+result = airQty[ (條件1) & (條件2) ]
+print(result[[四個欄位]])` },
+    { t: "填空版：", code: R`import pandas as pd
+airQty = pd.read_csv(r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv", encoding="utf-8")
+result = airQty[___airQty["SO2"] ___ 1.2___ ___ ___airQty["O3"] ___ 10___]
+print(result[["SiteName", "County", "SO2", "O3"]])` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`],
+    rules: [
+      { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
+      { any: [/["']SO2["']\s*\]\s*<=\s*1\.2\b/, /SO2\s*<=\s*1\.2\b/, /1\.2\s*>=\s*\w+\s*\[\s*["']SO2/], msg: "條件一：SO2 小於等於 1.2（注意是 <=，麥寮剛好 1.2）。" },
+      { any: [/["']O3["']\s*\]\s*>=\s*10\b/, /O3\s*>=\s*10\b/, /10(\.0)?\s*<=\s*\w+\s*\[\s*["']O3/], msg: "條件二：O3 大於等於 10（注意是 >=，麥寮剛好 10）。" },
+      { any: [/\)\s*&\s*\(/, /\.query\s*\(\s*["'][^"']*\b(and|&)\b/, /\.query\s*\(\s*["'][^"']*&/], msg: "兩個條件要用 & 連接，且每個條件前後加 ( )；或用 query(\"... and ...\")。" },
+      { re: /\[\s*\[\s*["']SiteName["']\s*,\s*["']County["']\s*,\s*["']SO2["']\s*,\s*["']O3["']\s*\]\s*\]/, msg: "最後只印出 4 欄：[[\"SiteName\", \"County\", \"SO2\", \"O3\"]]。" },
+      { re: /print\s*\(/, msg: "要 print() 出篩選結果。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\]\s*(<=|>=|<|>)\s*[\d.]+\s+and\s+\w+\s*\[/.test(c) || /\)\s+and\s+\(/.test(c), msg: "兩個 Series 之間用 and 會出現 ValueError: The truth value of a Series is ambiguous。在 DataFrame 篩選中要用 &（且）、|（或）。" },
+    { test: (c) => /\]\s*<=\s*1\.2\s*&\s*\w+\s*\[/.test(c), msg: "沒有加括號：& 的優先權比 <= 高，Python 會先算 1.2 & airQty[\"O3\"] → TypeError。老師紅字：每個條件前後都要加上 ( )。" },
+    { test: (c) => /["']SO2["']\s*\]\s*<\s*1\.2/.test(c) || /["']O3["']\s*\]\s*>\s*10\b/.test(c), msg: "用了 < 或 > 會把「剛好等於」的麥寮（SO2=1.2、O3=10.0）排除。題目是「小於等於／大於等於」→ <=、>=。" },
+    { test: (c) => /=>|=</.test(c), msg: "Python 沒有 => 或 =< 運算子，會出現 SyntaxError。正確是 >= 與 <=（等號在後）。" },
+    { test: (c) => /\]\s*(<=|>=)\s*[\d.]+\s*\|\s*\(/.test(c) || /\)\s*\|\s*\(/.test(c), msg: "| 是「或」，會把只滿足一個條件的測站也選進來。題目是「且」→ 用 &。" }
+  ],
+  mockResult: { console: R`   SiteName County  SO2    O3
+0        麥寮    雲林縣  1.2  10.0
+2        馬公    澎湖縣  0.8  20.0
+14       花蓮    花蓮縣  1.1  11.0` }
+});
+
+/* ===================== 第 13 題 ===================== */
+QUESTIONS.push({
+  id: 13, lessonTag: "第九堂", difficulty: "進階", outputType: "console",
+  title: "Series 基本統計量：CO 的平均數、中位數、最大值、最小值",
+  prompt: "（Unit05 pd.Series 的基本統計量）讀入 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>，針對 <code>CO</code> 欄位（有 1 筆遺漏值）依序印出【平均數】、【中位數】、【最大值】、【最小值】，每個統計量前先印標題。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW + R`
+
+# airQty.isna().sum(axis=0) 節錄：CO 1、O3 2、PM10 1、WindSpeed 4、WindDirec 4、MajorPollutant 75`, outputFilePath: "" },
+  teacherPreferredVars: ["airQty"],
+  teacherSolution: R`import pandas as pd
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+
+print("【平均數】")
+print(airQty["CO"].mean(skipna = True))
+
+print("\n【中位數】")
+print(airQty["CO"].median(skipna = True))
+
+print("\n【最大值】")
+print(airQty["CO"].max(skipna = True))
+
+print("\n【最小值】")
+print(airQty["CO"].min(skipna = True))`,
+  lineByLine: [
+    ["airQty[\"CO\"]", "取出單一欄 → pd.Series。"],
+    [".mean(skipna = True)", "平均數；skipna=True（預設）會略過 NaN，所以分母是 75 不是 76。"],
+    ["print(\"\\n【中位數】\")", "老師習慣用【】當標題，\\n 先空一行。"],
+    [".median() / .max() / .min()", "中位數、最大值、最小值，都要加括號呼叫。"]
+  ],
+  hints: [
+    { t: "SOP 5 輸出題：一個統計量 = 一行標題 print + 一行數值 print。" },
+    { t: "骨架：", code: R`airQty = pd.read_csv(...)
+print("【平均數】")
+print(airQty["CO"].統計方法())
+...重複 3 次` },
+    { t: "填空版：", code: R`print("【平均數】")
+print(airQty["CO"].______(skipna = True))
+print("\n【中位數】")
+print(airQty["CO"].______(skipna = True))
+print("\n【最大值】")
+print(airQty["CO"].___())
+print("\n【最小值】")
+print(airQty["CO"].___())` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`],
+    rules: [
+      { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
+      { any: [/\[\s*["']CO["']\s*\]/, /\.CO\b/], msg: "要針對 CO 欄位：airQty[\"CO\"]。" },
+      { re: /\.mean\s*\(/, msg: "平均數：.mean()。" },
+      { re: /\.median\s*\(/, msg: "中位數：.median()。" },
+      { re: /\.max\s*\(/, msg: "最大值：.max()。" },
+      { re: /\.min\s*\(/, msg: "最小值：.min()。" },
+      { re: /print\s*\(/, msg: "結果要 print 出來（Jupyter 只會自動顯示最後一行）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\.(mean|median|max|min)\b(?!\s*\()/.test(c), msg: "方法後面忘了加括號（例如 .mean），印出來會是 <bound method Series.mean of …> 而不是數字。要寫 .mean()。" },
+    { test: (c) => /["']co["']/.test(c), msg: "欄名大小寫錯了：檔案中是大寫 \"CO\"，寫 \"co\" 會 KeyError: 'co'。" },
+    { test: (c) => /airQty\s*\.\s*mean\s*\(\s*\)|\w+\s*\.\s*mean\s*\(\s*\)/.test(c) && !/\[\s*["']CO["']\s*\]\s*\.\s*mean|\.CO\s*\.\s*mean/.test(c), msg: "直接對整個 DataFrame 呼叫 .mean() 會嘗試計算每一欄（含 SiteName 等文字欄）→ TypeError。要先選 CO 欄：airQty[\"CO\"].mean()。" },
+    { test: (c) => /\.mode\s*\(/.test(c) && !/\.median\s*\(/.test(c), msg: "mode() 是「眾數」，中位數是 median()。" }
+  ],
+  mockResult: { console: R`【平均數】
+0.2258666666666667
+
+【中位數】
+0.17
+
+【最大值】
+1.18
+
+【最小值】
+0.02` }
+});
+
+/* ===================== 第 14 題 ===================== */
+QUESTIONS.push({
+  id: 14, lessonTag: "第九堂", difficulty: "進階", outputType: "console",
+  title: "【非常重要的練習】30 個檔案讀入並 concat 合併成一個 DataFrame",
+  prompt: "（Unit05 老師紅字【非常重要的練習】）請將 <code>C:\\Data\\PyData\\AirQty(201604)</code> 下所有 csv 檔（<b>cp950 編碼</b>）讀入，並<b>上下合併</b>成一個 DataFrame，index 不可重複。印出 <code>檔案數 : N</code> 與合併後的 shape。",
+  virtualEnv: { path: R`C:\Data\PyData\AirQty(201604)`, fileName: "AirQty2016-04-01.csv ～ AirQty2016-04-30.csv（cp950）", filePreview: R`# AirQty2016-04-01.csv（每檔 76 列 × 17 欄）
+SiteName,County,PSI,MajorPollutant,Status,SO2,CO,O3,PM10,PM2.5,NO2,WindSpeed,WindDirec,FPMI,NOx,NO,PublishTime
+麥寮,雲林縣,70,懸浮微粒,普通,2.9,0.42,66,83,47,8.4,2,31,6,9.92,1.48,2016/4/1 20:00
+關山,臺東縣,36,,良好,1,,30,46,22,9.7,1.1,62,2,10.83,1.15,2016/4/1 20:00
+馬公,澎湖縣,54,臭氧,普通,2.4,0.46,64,63,44,7.2,1.2,326,4,9,1.78,2016/4/1 20:00
+金門,金門縣,59,懸浮微粒,普通,2.2,0.47,54,76,45,17,1.3,34,5,17.42,0.68,2016/4/1 20:00
+...`, outputFilePath: "" },
+  teacherPreferredVars: ["path", "fnames", "df_list", "df_all"],
+  teacherSolution: R`import glob
+import pandas as pd
+
+path = r"C:\Data\PyData\AirQty(201604)"
+
+# step 1 : 找出所有的檔案名稱
+fnames = glob.glob(path + r"\*.csv", recursive=False)
+print("檔案數 :", len(fnames))
+
+# step 2 : 檔案逐筆讀入，置放於 list 物件內
+df_list = [pd.read_csv(fn, sep=",", encoding="cp950", engine="python") for fn in fnames]
+
+# step 3 : 使用 pd.concat() 將 step 2 的 list 物件進行 上、下合併
+df_all = pd.concat(df_list, axis=0, verify_integrity=True, ignore_index=True)
+print(df_all.shape)`,
+  lineByLine: [
+    ["fnames = glob.glob(path + r\"\\*.csv\", recursive=False)", "step 1：單層搜尋 30 個 csv。"],
+    ["df_list = [pd.read_csv(fn, ..., encoding=\"cp950\", ...) for fn in fnames]", "step 2：串列生成式，每個檔讀成一個 DataFrame 放進 list。這批檔是 cp950！"],
+    ["pd.concat(df_list, axis=0, ...)", "step 3：axis=0 上下合併（axis=1 是左右）。傳入的是 list。"],
+    ["verify_integrity=True, ignore_index=True", "每個檔的 index 都是 0～75 會重複；ignore_index=True 重新編號 0～2279，否則 verify_integrity 會報 ValueError: Indexes have overlapping values。"],
+    ["print(df_all.shape)", "30 × 76 = 2280 列，17 欄。"]
+  ],
+  hints: [
+    { t: "老師的三步驟：step 1 glob 抓檔名 → step 2 逐筆 read_csv 放進 list → step 3 pd.concat。" },
+    { t: "骨架：", code: R`fnames = glob.glob(路徑 + r"\*.csv")
+print("檔案數 :", len(fnames))
+df_list = [ pd.read_csv(fn, encoding=?) for fn in fnames ]
+df_all = pd.concat(df_list, axis=?, ignore_index=?)
+print(df_all.shape)` },
+    { t: "填空版：", code: R`path = r"C:\Data\PyData\AirQty(201604)"
+fnames = glob.glob(path + r"\*.csv")
+print("檔案數 :", len(fnames))
+df_list = [pd.read_csv(fn, sep=",", encoding="______", engine="python") for fn in ______]
+df_all = pd.______(df_list, axis=___, ignore_index=______)
+print(df_all.shape)` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty(201604)`],
+    rules: [
+      { any: [/glob\s*\(/, /os\.listdir\s*\(/], msg: "要先用 glob.glob 找出所有檔案名稱（step 1）。" },
+      { re: /\*\.csv|\*["']/, msg: "搜尋樣式：path + r\"\\*.csv\"。" },
+      { re: /read_csv\s*\(/, msg: "要用 pd.read_csv 逐一讀入每個檔（step 2）。" },
+      { any: [/encoding\s*=\s*["'](cp950|big5|ms950|950)["']/i], msg: "AirQty(201604) 這批檔是 cp950 編碼：encoding=\"cp950\"。" },
+      { check: "containerOutsideLoop", kinds: ["list"], allowComp: true, msg: "要把每個 DataFrame 收集到 list（迴圈外 df_list = list() + append，或串列生成式）。" },
+      { re: /concat\s*\(/, msg: "要用 pd.concat(df_list, axis=0, ...) 上下合併（step 3）。" },
+      { any: [/ignore_index\s*=\s*True/, /\.reset_index\s*\(/], msg: "合併後 index 會重複（每檔都是 0～75），加上 ignore_index=True。" },
+      { re: /\.shape\b/, msg: "最後印出合併後的 .shape。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /verify_integrity\s*=\s*True/.test(c) && !/ignore_index\s*=\s*True/.test(c), msg: "只寫 verify_integrity=True 而沒有 ignore_index=True，會出現老師課堂上示範的錯誤：ValueError: Indexes have overlapping values: Index([0, 1, 2, 3, ...])。補上 ignore_index=True。" },
+    { test: (c) => /encoding\s*=\s*["']utf[-_]?8/i.test(c), msg: "這批 AirQty(201604) 是 cp950 編碼，用 utf-8 讀會 UnicodeDecodeError: 'utf-8' codec can't decode byte…。改 encoding=\"cp950\"。" },
+    { test: (c) => H.accumInLoop(c, "list").length > 0, msg: "df_list = [] 寫在 for 裡面，最後只剩最後一個檔 → shape 只有 (76, 17)。請移到 for 上方。" },
+    { test: (c) => /concat\s*\(\s*\w+\s*,\s*\w+\s*[,)]/.test(c) && !/concat\s*\(\s*\[/.test(c) && !/concat\s*\(\s*\w+\s*,\s*axis/.test(c), msg: "pd.concat 的第一個參數要是「一個 list」：pd.concat([df1, df2]) 或 pd.concat(df_list)。寫成 pd.concat(df1, df2) 會 TypeError。" },
+    { test: (c) => /axis\s*=\s*1/.test(c) && /concat/.test(c), msg: "axis=1 是「左右」合併，會變成 76 列 × 510 欄。上下合併請用 axis=0。" }
+  ],
+  mockResult: { console: R`檔案數 : 30
+(2280, 17)` }
+});
+
+/* ===================== 第 15 題 ===================== */
+QUESTIONS.push({
+  id: 15, lessonTag: "第九堂", difficulty: "期末高機率", outputType: "file",
+  title: "篩選雙北與高雄測站 → 匯出 Excel 到 C:\\Data\\airQty.xlsx",
+  prompt: "（Unit05 isin ＋ Unit04 匯出）讀入 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>，用 <code>isin()</code> 篩選 County 為「臺北市、新北市、高雄市」的測站，再匯出成 <code>C:\\Data\\airQty.xlsx</code>，工作表名稱 <code>空氣汙染指標</code>，<b>不要寫出 row index</b>。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW, outputFilePath: R`C:\Data\airQty.xlsx` },
+  teacherPreferredVars: ["fname", "airQty"],
+  teacherSolution: R`import pandas as pd
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+airQty = airQty[airQty["County"].isin(["臺北市", "新北市", "高雄市"])]
+
+airQty.to_excel(r"C:\Data\airQty.xlsx",
+                sheet_name="空氣汙染指標",
+                index=False )            # 不要將 row 的 index 寫出`,
+  lineByLine: [
+    ["airQty[\"County\"].isin([\"臺北市\", \"新北市\", \"高雄市\"])", "isin 傳入 list，回傳 bool Series（County 屬於清單就 True）。"],
+    ["airQty = airQty[ ... ]", "篩選結果要「接回」變數，否則匯出的還是全部 76 列。"],
+    ["airQty.to_excel(r\"C:\\Data\\airQty.xlsx\", ...)", "匯出 Excel；老師提醒匯出比較耗時。"],
+    ["sheet_name=\"空氣汙染指標\"", "工作表名稱。"],
+    ["index=False", "不寫出 0,1,2… 的 row index 欄。"]
+  ],
+  hints: [
+    { t: "SOP 4（isin 篩選）＋ SOP 5（to_excel 寫檔）。另解：airQty.query('County in [\"臺北市\", \"新北市\", \"高雄市\"]')。" },
+    { t: "骨架：", code: R`airQty = pd.read_csv(...)
+airQty = airQty[ airQty["County"].isin([...]) ]
+airQty.to_excel(輸出路徑, sheet_name=..., index=...)` },
+    { t: "填空版：", code: R`airQty = pd.read_csv(r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv", encoding="utf-8")
+airQty = airQty[airQty["County"].____(["臺北市", "新北市", "高雄市"])]
+airQty.________(r"C:\Data\airQty.xlsx", sheet_name="__________", index=______)` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`, R`C:\Data\airQty.xlsx`],
+    rules: [
+      { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
+      { any: [/\.isin\s*\(\s*\[/, /\.query\s*\([^)]*\bin\s*\[/], msg: "請用 isin([...]) 篩選（傳入 list），或 query('County in [...]')。" },
+      { re: /臺北市/, msg: "篩選清單需包含「臺北市」（注意是「臺」不是「台」，要與資料一致）。" },
+      { re: /新北市/, msg: "篩選清單需包含「新北市」。" },
+      { re: /高雄市/, msg: "篩選清單需包含「高雄市」。" },
+      { re: /\.to_excel\s*\(/, msg: "要用 .to_excel(...) 匯出 Excel。" },
+      { re: /sheet_name\s*=\s*["']空氣汙染指標["']/, msg: "工作表名稱：sheet_name=\"空氣汙染指標\"。" },
+      { re: /index\s*=\s*False/, msg: "不要寫出 row index：index=False。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\.to_excel\s*\(/.test(c) && !/index\s*=\s*False/.test(c), msg: "沒寫 index=False，Excel 最左邊會多出一欄 6、7、10、13… 的舊 index。" },
+    { test: (c) => /\.isin\s*\(\s*["']/.test(c), msg: "isin() 要傳入 list：isin([\"臺北市\", \"新北市\", \"高雄市\"])。傳字串會 TypeError: only list-like objects are allowed to be passed to isin()。" },
+    { test: (c) => /台北市/.test(c), msg: "資料裡寫的是「臺北市」（臺），用「台北市」會一筆都篩不到。" },
+    { test: (c) => /==\s*\[\s*["']臺北市/.test(c), msg: "County == [\"臺北市\", …] 是拿整欄和一個 list 逐一比較，長度不同會 ValueError。多值比對要用 .isin([...])。" },
+    { test: (c) => /^\s*\w+\s*\[\s*\w+\s*\[\s*["']County["']\s*\]\s*\.isin[^\n]*\]\s*$/m.test(c), msg: "篩選結果沒有存起來（沒有 airQty = ...），下一行匯出的仍是完整 76 列。請寫 airQty = airQty[...] 或 result = airQty[...] 再匯出 result。" }
+  ],
+  mockResult: { file: { path: R`C:\Data\airQty.xlsx`, content: R`[工作表：空氣汙染指標]   （Excel 檔，以下為前 5 列預覽）
+SiteName  County  PSI  MajorPollutant  Status  SO2  CO    O3   PM10  PM2.5 ...
+復興      高雄市  20                   良好    3.6  0.12  15   15    1     ...
+永和      新北市  37                   良好    1.3  0.36  9.7  43    11    ...
+三重      新北市  52   懸浮微粒        普通    5.0  0.93       51    18    ...
+陽明      臺北市  17                   良好    1.4  0.18  20   16    10    ...
+小港      高雄市  22                   良好    6.8  0.08  14   25    0     ...
+...（其餘符合條件的測站）` } }
+});
+</script>
+<script>
+"use strict";
+const TOP10_PREVIEW = R`top10 = [('風', 21), ('北', 14), ('颱', 14), ('上', 12), ('的', 12),
+         ('部', 11), ('海', 10), ('區', 10), ('東', 9), ('雨', 9)]
+# 由第 4 題 countN(news, topN=10) 計算而得（Unit03 颱風新聞）`;
+
+/* ===================== 第 16 題 ===================== */
+QUESTIONS.push({
+  id: 16, lessonTag: "第七堂", difficulty: "期末高機率", outputType: "file",
+  title: "綜合魔王：新聞字頻統計 → 排序 → 寫成報表檔 C:\\Data\\outf.txt",
+  prompt: "（Unit03 字頻 ＋ Unit04 寫檔）記憶體中已有颱風新聞字串 <code>news</code>。請排除停用字（中文標點 + <code>string.printable</code>）後統計每個字的次數，取出現最多的<b>前 10 名</b>，以「<code>字,次數</code>」一列一筆的格式寫入 <code>C:\\Data\\outf.txt</code>（UTF-8）。",
+  virtualEnv: { path: "", fileName: "news（Unit03 薔琵颱風新聞，已存在記憶體）", filePreview: R`news = """
+薔琵颱風已經減弱為中度颱風，但還是不容小覷。氣象署傍晚將陸上警戒範圍擴大為台灣本島19縣市，
+暴風圈預估明（23）日上午籠罩全台，10級暴風半徑可能掃到宜蘭東北角。...
+"""
+stop_words = ["，", "「", "。", "」", "（", "）", "、"] + list(string.printable)`, outputFilePath: R`C:\Data\outf.txt` },
+  teacherPreferredVars: ["d", "stop_words", "outf"],
+  teacherSolution: R`import string
+
+stop_words = ["，", "「", "。", "」", "（", "）", "、"] + list(string.printable)
+d = dict()
+for w in news :
+    if w not in stop_words :
+        d[w] = d.get(w, 0) + 1
+
+top10 = sorted(d.items(), key=lambda x : x[1], reverse=True)[:10]
+
+with open(r"C:\Data\outf.txt", mode="wt", encoding="utf-8") as outf :
+    for w, n in top10 :
+        outf.write(f"{w},{n}\n")`,
+  lineByLine: [
+    ["stop_words = [...] + list(string.printable)", "停用字清單。"],
+    ["d = dict() / for w in news : / d[w] = d.get(w, 0) + 1", "迴圈外建字典，迴圈內計數（第 4 題的套路）。"],
+    ["top10 = sorted(d.items(), key=lambda x : x[1], reverse=True)[:10]", "依次數由大到小，取前 10 筆 (字, 次數)。"],
+    ["with open(r\"C:\\Data\\outf.txt\", mode=\"wt\", encoding=\"utf-8\") as outf :", "開檔要在 for 迴圈「外面」只開一次（wt 會清空）。"],
+    ["    for w, n in top10 :", "tuple 拆包：w=字、n=次數。"],
+    ["        outf.write(f\"{w},{n}\\n\")", "write 只收 str：用 f-string 把數字轉成文字，並加上換行。"]
+  ],
+  hints: [
+    { t: "這題把 SOP 跑兩輪：第一輪（計數 → 排序）、第二輪（開檔 → for 寫入 → 自動關檔）。關鍵：open 只能開一次，放在 for 外面。" },
+    { t: "骨架：", code: R`d = dict()
+for w in news : 計數
+top10 = 排序取前 10
+with open(輸出路徑, mode="wt", encoding="utf-8") as outf :
+    for w, n in top10 :
+        outf.write( 字,次數 換行 )` },
+    { t: "填空版：", code: R`d = dict()
+for w in news :
+    if w not in stop_words :
+        d[w] = d.get(w, 0) + 1
+top10 = sorted(d.items(), key=lambda x : x[1], reverse=True)[:___]
+with open(r"C:\Data\outf.txt", mode="___", encoding="utf-8") as outf :
+    for w, n in top10 :
+        outf.write(f"{___},{___}___")` }
+  ],
+  validation: {
+    paths: [R`C:\Data\outf.txt`],
+    rules: [
+      { any: [/string\.printable/, /not\s+in\s+\w+/, /isalpha|isdigit|isascii/], msg: "要排除停用字：if w not in stop_words :。" },
+      { check: "dictCount", msg: "需要字典計數（if/else、d.get(w, 0) + 1、news.count(w) 或 Counter）。" },
+      { check: "sortedDesc", msg: "要依次數由大到小排序：sorted(d.items(), key=lambda x : x[1], reverse=True)。" },
+      { any: [/\[\s*:\s*10\s*\]/, /most_common\s*\(\s*10\s*\)/], msg: "只取前 10 名：[:10]。" },
+      { check: "openFile", mode: "w", msg: "要用寫入模式 mode=\"wt\" 開啟輸出檔。" },
+      { any: [/\.write\s*\(/, /\.writelines\s*\(/, /print\s*\([^)]*file\s*=/], msg: "要用 .write() 把每一筆寫入檔案。" },
+      { any: [/\\n/, /print\s*\([^)]*file\s*=/], msg: "每筆資料一列：結尾加 \\n。" },
+      { anyOf: [{ re: /with\s+open\s*\(/ }, { re: /\.close\s*\(\s*\)/ }], msg: "寫完要關檔：用 with open 或最後 outf.close()。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.stmtInLoop(c, /open\s*\([^)]*["']w/), msg: "open(..., \"wt\") 寫在 for 迴圈裡面：每寫一筆就重新開檔，而 \"w\" 每次都會先清空檔案 → 最後檔案只剩最後一筆「雨,9」。把 with open 移到 for 的外面（上一層）。" },
+    { test: (c) => /\.write\s*\(\s*\w+\s*\)/.test(c) && !/\.write\s*\(\s*(f["']|str\(|["'])/.test(c) && !/\.write\s*\(\s*\w+\s*\+/.test(c), msg: "write() 只能寫入字串。如果直接 write(n) 或 write(tuple) 會出現 TypeError: write() argument must be str, not int / tuple。請用 f\"{w},{n}\\n\" 組成字串。" },
+    { test: (c) => H.accumInLoop(c, "dict").length > 0, msg: "d = dict() 寫在 for 迴圈裡面，計數會一直被清空。請移到 for 上方。" },
+    { test: (c) => /open\s*\([^)]*["']a[t]?["']/.test(c) && !/open\s*\([^)]*["']w/.test(c), msg: "（提醒）用 \"at\" 附加模式，每次重新執行 Cell 都會在檔尾再多 10 列。報表題建議用 \"wt\"。" },
+    { test: (c) => /\.write\s*\(/.test(c) && !/\\n/.test(c), msg: "沒有換行字元，10 筆會黏成一列：風,21北,14颱,14…。在每筆字串結尾加 \\n。" }
+  ],
+  mockResult: { file: { path: R`C:\Data\outf.txt`, content: R`風,21
+北,14
+颱,14
+上,12
+的,12
+部,11
+海,10
+區,10
+東,9
+雨,9
+` } }
+});
+
+/* ===================== 第 17 題 ===================== */
+QUESTIONS.push({
+  id: 17, lessonTag: "第十堂", difficulty: "期末高機率", outputType: "console",
+  title: "NumPy 影像陣列：RedBall.jpg 的 shape、縮圖與灰階",
+  prompt: "（Unit06）請用 matplotlib 讀入 <code>C:\\Data\\PyImages\\RedBall.jpg</code>：① 印出原圖 shape；② 利用 slice 的 step 做「每 4 個像素取 1 個」的縮圖並印出 shape；③ 用公式 <code>Gray = 0.299*R + 0.587*G + 0.114*B</code> 轉成灰階並印出 shape。",
+  virtualEnv: { path: R`C:\Data\PyImages`, fileName: "RedBall.jpg", filePreview: R`# img = plt.imread(r"C:\Data\PyImages\RedBall.jpg")
+type(img)  → <class 'numpy.ndarray'>
+img.shape  → (高, 寬, 3)        3 = RGB 三個通道
+img[:5, :5, 0]  (index=0, Red)
+[[250 255 255 249 247]
+ [251 255 255 248 247]
+ [254 255 255 250 251]
+ [252 255 254 252 254]
+ [246 250 251 252 254]]`, outputFilePath: "" },
+  teacherPreferredVars: ["fname", "img", "img_small", "img_gray"],
+  teacherSolution: R`import matplotlib.pyplot as plt
+
+fname = r"C:\Data\PyImages\RedBall.jpg"
+img = plt.imread(fname)
+img_small = img[::4, ::4, :]
+img_gray = img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114
+
+print("原圖 :", img.shape)
+print("縮圖 :", img_small.shape)
+print("灰階 :", img_gray.shape)`,
+  lineByLine: [
+    ["img = plt.imread(fname)", "讀取影像檔，置入 numpy.ndarray（高 × 寬 × RGB）。"],
+    ["img_small = img[::4, ::4, :]", "三個維度分別是 列(高)、行(寬)、通道；::4 代表每 4 個取 1 個 → 縮成約 1/4。通道 : 全取。"],
+    ["img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114", "0=Red、1=Green、2=Blue；陣列與純量相乘、陣列相加都是「逐元素」運算 → 二維灰階圖。"],
+    ["print(\"原圖 :\", img.shape)", "(2364, 1774, 3)"],
+    ["print(\"縮圖 :\", img_small.shape)", "(591, 444, 3)"],
+    ["print(\"灰階 :\", img_gray.shape)", "(2364, 1774)：少了通道維度。顯示時用 plt.imshow(img_gray, cmap=\"gray\")。"]
+  ],
+  hints: [
+    { t: "記住 ndarray 影像的三個維度順序：[列(高), 行(寬), 通道]。切片 start:stop:step 的 step 就是縮圖倍率。" },
+    { t: "骨架：", code: R`img = plt.imread(路徑)
+img_small = img[每4列, 每4行, 全部通道]
+img_gray = R*0.299 + G*0.587 + B*0.114
+print 三個 shape` },
+    { t: "填空版：", code: R`import matplotlib.pyplot as plt
+fname = r"C:\Data\PyImages\RedBall.jpg"
+img = plt.______(fname)
+img_small = img[___, ___, :]
+img_gray = img[:, :, ___]*0.299 + img[:, :, ___]*0.587 + img[:, :, ___]*0.114
+print("原圖 :", img.______)
+print("縮圖 :", img_small.shape)
+print("灰階 :", img_gray.shape)` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyImages\RedBall.jpg`],
+    rules: [
+      { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
+      { re: /imread\s*\(/, msg: "請用 plt.imread(fname) 讀入影像。" },
+      { re: /\.shape\b(?!\s*\()/, msg: "要印出 .shape（屬性，不加括號）。" },
+      { re: /\[\s*:{1,2}\s*4\s*,\s*:{1,2}\s*4\s*(,\s*:\s*)?\]/, msg: "縮圖：img[::4, ::4, :]（列與行都要每 4 個取 1）。" },
+      { re: /0\.299/, msg: "灰階公式要用 0.299 * R。" },
+      { re: /0\.587/, msg: "灰階公式要用 0.587 * G。" },
+      { re: /0\.114/, msg: "灰階公式要用 0.114 * B。" },
+      { re: /\[\s*:\s*,\s*:\s*,\s*0\s*\]/, msg: "取 Red 通道：img[:, :, 0]（Green 是 1、Blue 是 2）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\[\s*:{1,2}\s*4\s*\]/.test(c) && !/\[\s*:{1,2}\s*4\s*,\s*:{1,2}\s*4/.test(c), msg: "img[::4] 只對第一個維度（列）取樣，寬度沒變 → shape (591, 1774, 3)，圖會被壓扁。要寫 img[::4, ::4, :]。" },
+    { test: (c) => /\.shape\s*\(\s*\)/.test(c), msg: "shape 是屬性不是方法：img.shape()  → TypeError: 'tuple' object is not callable。" },
+    { test: (c) => /\[\s*:\s*,\s*:\s*,\s*3\s*\]/.test(c), msg: "通道索引只有 0、1、2（R、G、B），img[:, :, 3] 會 IndexError: index 3 is out of bounds for axis 2 with size 3。" },
+    { test: (c) => /,\s*0\s*\]\s*\*\s*0\.114|0\.114\s*\*\s*\w+\s*\[\s*:\s*,\s*:\s*,\s*0\s*\]/.test(c), msg: "權重對錯通道了：0.114 是給 Blue（索引 2），Red（索引 0）是 0.299。" },
+    { test: (c) => /imread\s*\(\s*["'][^"']*["']\s*\)/.test(c) && !/imread\s*\(\s*r["']/.test(c) && /imread\s*\(\s*["'][Cc]:\\/.test(c), msg: "路徑字串沒有加 r：\"C:\\Data\\PyImages\\RedBall.jpg\" 中的 \\R 雖然剛好不是跳脫字元，但很危險（換成 \\news、\\test 就壞了）。養成老師的習慣：r\"C:\\...\"。" }
+  ],
+  mockResult: { console: R`原圖 : (2364, 1774, 3)
+縮圖 : (591, 444, 3)
+灰階 : (2364, 1774)` }
+});
+
+/* ===================== 第 18 題 ===================== */
+QUESTIONS.push({
+  id: 18, lessonTag: "第十一堂", difficulty: "期末高機率", outputType: "chart",
+  title: "折線圖：兩條線 + 標題 + 座標軸 + 圖例",
+  prompt: "（Unit07「給定二個數列，會被分別當成 X, Y 數列」）已知 <pre>X = [11, 12, 13, 14, 15]\nY = [21, 22, 23, 24, 25]\nZ = [31, 32, 33, 34, 35]</pre>請在同一張圖上畫出 X-Y 與 X-Z 兩條折線（加上 marker），圖例標示 <code>Y</code>、<code>Z</code>，標題 <code>Line Chart</code>，X 軸標籤 <code>X</code>、Y 軸標籤 <code>Value</code>，加上格線後顯示。",
+  virtualEnv: { path: "", fileName: "（資料直接寫在 Cell 內：Unit07 Cell 28）", filePreview: R`X = [11, 12, 13, 14, 15]
+Y = [21, 22, 23, 24, 25]
+Z = [31, 32, 33, 34, 35]
+# plot 格式字串：marker 'o' 圓點、'^' 三角；linestyle '-' '--' ':'；color 'r' 'g' 'b'`, outputFilePath: "" },
+  teacherPreferredVars: ["X", "Y", "Z"],
+  teacherSolution: R`import matplotlib.pyplot as plt
+
+X = [11, 12, 13, 14, 15]
+Y = [21, 22, 23, 24, 25]
+Z = [31, 32, 33, 34, 35]
+
+plt.figure(figsize=[6, 4])
+plt.plot(X, Y, "o-", label="Y")
+plt.plot(X, Z, "^--", label="Z")
+plt.title("Line Chart")
+plt.xlabel("X")
+plt.ylabel("Value")
+plt.legend(loc="upper left")
+plt.grid(True)
+plt.show()`,
+  lineByLine: [
+    ["plt.figure(figsize=[6, 4])", "建立畫布，寬 6 高 4（英吋）。"],
+    ["plt.plot(X, Y, \"o-\", label=\"Y\")", "第一個參數是 X、第二個是 Y；\"o-\" = 圓點 + 實線；label 給圖例用。"],
+    ["plt.plot(X, Z, \"^--\", label=\"Z\")", "再呼叫一次 plot 就會疊在同一張圖。"],
+    ["plt.title / xlabel / ylabel", "標題與座標軸標籤（中文需加 fontproperties=fontset02）。"],
+    ["plt.legend(loc=\"upper left\")", "顯示圖例（讀取每條線的 label）；loc 可用 'best'、'upper right'…。"],
+    ["plt.grid(True)", "格線。"],
+    ["plt.show()", "一定放最後；show 之後再設定的東西不會出現在這張圖。"]
+  ],
+  hints: [
+    { t: "SOP 5 繪圖口訣：plot → title → xlabel → ylabel → legend → show（show 永遠最後）。" },
+    { t: "骨架：", code: R`plt.plot(X, Y, 格式, label=...)
+plt.plot(X, Z, 格式, label=...)
+plt.title(...); plt.xlabel(...); plt.ylabel(...)
+plt.legend(); plt.grid(True)
+plt.show()` },
+    { t: "填空版：", code: R`import matplotlib.pyplot as plt
+X = [11, 12, 13, 14, 15]
+Y = [21, 22, 23, 24, 25]
+Z = [31, 32, 33, 34, 35]
+plt.plot(___, ___, "o-", label="Y")
+plt.plot(___, ___, "^--", label="___")
+plt.______("Line Chart")
+plt.______("X")
+plt.______("Value")
+plt.______()
+plt.grid(True)
+plt.______()` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
+      { re: /\[\s*11\s*,\s*12\s*,\s*13\s*,\s*14\s*,\s*15\s*\]/, msg: "請建立題目給的 X = [11, 12, 13, 14, 15]。" },
+      { re: /\[\s*21\s*,\s*22\s*,\s*23\s*,\s*24\s*,\s*25\s*\]/, msg: "請建立題目給的 Y = [21, 22, 23, 24, 25]。" },
+      { re: /\[\s*31\s*,\s*32\s*,\s*33\s*,\s*34\s*,\s*35\s*\]/, msg: "請建立題目給的 Z = [31, 32, 33, 34, 35]。" },
+      { check: "countAtLeast", re: /\.plot\s*\(/g, n: 2, msg: "要畫兩條線：呼叫兩次 plt.plot(...)（或一次 plot 傳入兩組資料）。" },
+      { re: /label\s*=/, msg: "每條線要給 label=\"Y\" / label=\"Z\"，圖例才知道名稱。" },
+      { re: /\.title\s*\(/, msg: "要加標題 plt.title(\"Line Chart\")。" },
+      { re: /\.xlabel\s*\(/, msg: "要加 X 軸標籤 plt.xlabel(\"X\")。" },
+      { re: /\.ylabel\s*\(/, msg: "要加 Y 軸標籤 plt.ylabel(\"Value\")。" },
+      { re: /\.legend\s*\(/, msg: "要顯示圖例 plt.legend()。" },
+      { re: /\.show\s*\(\s*\)/, msg: "最後要 plt.show() 顯示圖表。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|legend|plot|grid)\s*\(/), msg: "plt.show() 寫在 title / legend 等設定的前面。show 之後這張圖就結束了，後面的設定會跑到一張新的空白圖上。把 plt.show() 移到最後一行。" },
+    { test: (c) => /plt\.(title|xlabel|ylabel)\s*=/.test(c), msg: "plt.title = \"...\" 是「賦值」，會把 title 函式蓋掉，之後呼叫 plt.title(...) 會 TypeError: 'str' object is not callable（要重啟 kernel）。正確是呼叫：plt.title(\"Line Chart\")。" },
+    { test: (c) => /\.legend\s*\(/.test(c) && !/label\s*=/.test(c) && !/\.legend\s*\(\s*\[/.test(c), msg: "呼叫了 legend() 但沒有任何線有 label，會出現警告 No artists with labels found to put in legend，圖例是空的。在 plot 裡加 label=\"Y\"。" },
+    { test: (c) => /\.show\b(?!\s*\()/.test(c), msg: "plt.show 沒有加括號，只是「提到」這個函式而沒有執行。要寫 plt.show()。" },
+    { test: (c) => /\.plot\s*\(\s*Y\s*,\s*X\b/.test(c), msg: "plot 的第一個參數是 X 軸、第二個是 Y 軸，寫成 plot(Y, X) 會把兩軸對調。" }
+  ],
+  mockResult: { chart: {
+    chartType: "line", title: "Line Chart", xLabel: "X", yLabel: "Value",
+    labels: ["11", "12", "13", "14", "15"],
+    datasets: [
+      { label: "Y", data: [21, 22, 23, 24, 25] },
+      { label: "Z", data: [31, 32, 33, 34, 35], dashed: true }
+    ]
+  } }
+});
+
+/* ===================== 第 19 題 ===================== */
+QUESTIONS.push({
+  id: 19, lessonTag: "第十一堂", difficulty: "期末高機率", outputType: "chart",
+  title: "長條圖：新聞字頻前 10 名（含中文字型設定）",
+  prompt: "（Unit07 bar ＋ Unit06 中文字型）已知第 4 題算出的 <code>top10</code>（list of tuple）。請拆成「字」與「次數」兩個串列，畫出長條圖：標題 <code>新聞字頻前10名</code>、X 軸 <code>字</code>、Y 軸 <code>次數</code>。<b>中文字要能正常顯示</b>（學校 Windows 電腦用 <code>c:\\windows\\fonts\\msjh.ttc</code>）。",
+  virtualEnv: { path: R`c:\windows\fonts`, fileName: "msjh.ttc（微軟正黑體）", filePreview: TOP10_PREVIEW + R`
+
+from matplotlib.font_manager import FontProperties
+fontset02 = FontProperties(fname=r"c:\windows\fonts\msjh.ttc", size=12)`, outputFilePath: "" },
+  teacherPreferredVars: ["fontset02", "top10"],
+  teacherSolution: R`import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
+fontset02 = FontProperties(fname=r"c:\windows\fonts\msjh.ttc", size=12)
+
+top10 = [('風', 21), ('北', 14), ('颱', 14), ('上', 12), ('的', 12),
+         ('部', 11), ('海', 10), ('區', 10), ('東', 9), ('雨', 9)]
+words = [w for w, n in top10]
+counts = [n for w, n in top10]
+
+plt.figure(figsize=[6, 4])
+plt.bar(words, counts)
+plt.xticks(fontproperties=fontset02)
+plt.title("新聞字頻前10名", fontproperties=fontset02)
+plt.xlabel("字", fontproperties=fontset02)
+plt.ylabel("次數", fontproperties=fontset02)
+plt.show()`,
+  lineByLine: [
+    ["fontset02 = FontProperties(fname=r\"c:\\windows\\fonts\\msjh.ttc\", size=12)", "老師解決「中文無法呈現」的寫法：指定字型檔。"],
+    ["words = [w for w, n in top10]", "串列生成式 + tuple 拆包，取出每個 tuple 的第 0 個（字）。"],
+    ["counts = [n for w, n in top10]", "取出第 1 個（次數）。也可以 words, counts = zip(*top10)。"],
+    ["plt.bar(words, counts)", "長條圖：x 是類別、height 是數值。"],
+    ["plt.xticks(fontproperties=fontset02)", "X 軸刻度上的中文字也要指定字型，否則是方塊 □。"],
+    ["plt.title(..., fontproperties=fontset02)", "標題、xlabel、ylabel 的中文都要帶 fontproperties。"],
+    ["plt.show()", "最後顯示。"]
+  ],
+  hints: [
+    { t: "兩件事：① 把 list of tuple 拆成兩個 list；② 每個出現中文的地方都加 fontproperties=fontset02。" },
+    { t: "骨架：", code: R`fontset02 = FontProperties(fname=字型路徑, size=12)
+words = [...];  counts = [...]
+plt.bar(words, counts)
+plt.xticks(fontproperties=fontset02)
+plt.title(..., fontproperties=fontset02)  # xlabel / ylabel 同理
+plt.show()` },
+    { t: "填空版：", code: R`from matplotlib.font_manager import ______________
+fontset02 = FontProperties(fname=r"c:\windows\fonts\msjh.ttc", size=12)
+words = [w for w, n in ______]
+counts = [___ for w, n in top10]
+plt.___(words, counts)
+plt.xticks(fontproperties=________)
+plt.title("新聞字頻前10名", fontproperties=fontset02)
+plt.xlabel("字", fontproperties=fontset02)
+plt.ylabel("次數", fontproperties=fontset02)
+plt.show()` }
+  ],
+  validation: {
+    paths: [],
+    rules: [
+      { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
+      { re: /\.bar\s*\(/, msg: "長條圖請用 plt.bar(x, height)。" },
+      { any: [/for\s+\w+\s*,\s*\w+\s+in\s+\w+/, /zip\s*\(\s*\*/, /\[\s*0\s*\]\s+for/, /\.keys\s*\(|\.values\s*\(/, /DataFrame\s*\(/], msg: "要把 top10 拆成「字」與「次數」兩個串列（[w for w, n in top10]、zip(*top10)…）。" },
+      { any: [/fontproperties\s*=/, /font_properties\s*=/, /prop\s*=/, /rcParams\s*\[\s*["']font\.(sans-serif|family)["']\s*\]/], msg: "中文會變成方塊 □：請用 FontProperties 建立字型，並在 title / xlabel / ylabel / xticks 加 fontproperties=fontset02（或設定 rcParams）。" },
+      { re: /\.title\s*\(/, msg: "要加標題 plt.title(\"新聞字頻前10名\", ...)。" },
+      { re: /\.xlabel\s*\(/, msg: "要加 X 軸標籤 \"字\"。" },
+      { re: /\.ylabel\s*\(/, msg: "要加 Y 軸標籤 \"次數\"。" },
+      { re: /\.show\s*\(\s*\)/, msg: "最後要 plt.show()。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => !/fontproperties|font_properties|prop\s*=|rcParams/.test(c), msg: "沒有設定中文字型：matplotlib 預設字型沒有中文，標題與刻度會顯示成 □□□ 並跳出 Glyph missing 警告。照老師寫法加 FontProperties(fname=r\"c:\\windows\\fonts\\msjh.ttc\", size=12)。" },
+    { test: (c) => /\.bar\s*\(\s*\w+\s*\)/.test(c), msg: "plt.bar 只傳一個參數會出現 TypeError: bar() missing 1 required positional argument: 'height'。要傳 (x, height)。" },
+    { test: (c) => /\.bar\s*\(\s*top10\s*\)/.test(c) || /\.bar\s*\(\s*\w+\.items\s*\(\s*\)\s*\)/.test(c), msg: "不能把 list of tuple 直接丟進 bar()。先拆成兩個串列：words = [w for w, n in top10]、counts = [n for w, n in top10]。" },
+    { test: (c) => /FontProperties\s*\(/.test(c) && !/from\s+matplotlib\.font_manager\s+import\s+FontProperties|import\s+matplotlib\.font_manager/.test(c), msg: "用了 FontProperties 卻沒有匯入：from matplotlib.font_manager import FontProperties，否則 NameError。" },
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|bar|xticks)\s*\(/), msg: "plt.show() 寫太早，後面的設定不會出現在這張圖上。show 放最後。" }
+  ],
+  mockResult: { chart: {
+    chartType: "bar", title: "新聞字頻前10名", xLabel: "字", yLabel: "次數",
+    labels: ["風", "北", "颱", "上", "的", "部", "海", "區", "東", "雨"],
+    datasets: [ { label: "次數", data: [21, 14, 14, 12, 12, 11, 10, 10, 9, 9] } ]
+  } }
+});
+
+/* ===================== 第 20 題 ===================== */
+QUESTIONS.push({
+  id: 20, lessonTag: "第十一堂", difficulty: "期末高機率", outputType: "chart",
+  title: "期末魔王：讀 C 槽 CSV → 散佈圖 SO2 vs O3",
+  prompt: "（Unit05 ＋ Unit07 綜合）讀入 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>，以 <code>SO2</code> 為 X、<code>O3</code> 為 Y 畫出散佈圖：標題 <code>SO2 vs O3</code>、X 軸 <code>SO2</code>、Y 軸 <code>O3</code>、加格線後顯示。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW, outputFilePath: "" },
+  teacherPreferredVars: ["fname", "airQty"],
+  teacherSolution: R`import pandas as pd
+import matplotlib.pyplot as plt
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+
+plt.figure(figsize=[6, 4])
+plt.scatter(airQty["SO2"], airQty["O3"], marker="o")
+plt.title("SO2 vs O3")
+plt.xlabel("SO2")
+plt.ylabel("O3")
+plt.grid(True)
+plt.show()`,
+  lineByLine: [
+    ["airQty = pd.read_csv(fname, ..., encoding=\"utf-8\", ...)", "SOP 3：讀入 C 槽資料。"],
+    ["plt.scatter(airQty[\"SO2\"], airQty[\"O3\"], marker=\"o\")", "散佈圖：x、y 都要給；直接傳兩個 Series 即可（NaN 會自動略過）。"],
+    ["plt.title / xlabel / ylabel", "標題與軸標籤。"],
+    ["plt.grid(True)", "格線。"],
+    ["plt.show()", "最後顯示。若要存檔，plt.savefig(...) 必須寫在 show 之前。"]
+  ],
+  hints: [
+    { t: "這題 = 第 11 題（讀檔）＋ 第 18 題（圖表四件套）。scatter 與 plot 的差別：scatter 只畫點不連線。" },
+    { t: "骨架：", code: R`airQty = pd.read_csv(路徑, encoding=...)
+plt.scatter(X 欄, Y 欄)
+plt.title(...); plt.xlabel(...); plt.ylabel(...)
+plt.grid(True)
+plt.show()` },
+    { t: "填空版：", code: R`import pandas as pd
+import matplotlib.pyplot as plt
+airQty = pd.read_csv(r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv", encoding="utf-8")
+plt.________(airQty["___"], airQty["___"])
+plt.title("SO2 vs O3")
+plt.xlabel("SO2")
+plt.ylabel("O3")
+plt.grid(______)
+plt.show()` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`],
+    rules: [
+      { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
+      { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
+      { any: [/\.scatter\s*\(/, /\.plot\s*\([^)]*["']o["']/, /kind\s*=\s*["']scatter["']/], msg: "散佈圖請用 plt.scatter(x, y)。" },
+      { any: [/\[\s*["']SO2["']\s*\][\s\S]*\[\s*["']O3["']\s*\]/, /x\s*=\s*["']SO2["'][\s\S]*y\s*=\s*["']O3["']/], msg: "X 是 SO2、Y 是 O3：plt.scatter(airQty[\"SO2\"], airQty[\"O3\"])。" },
+      { re: /\.title\s*\(/, msg: "要加標題 plt.title(\"SO2 vs O3\")。" },
+      { re: /\.xlabel\s*\(/, msg: "要加 X 軸標籤。" },
+      { re: /\.ylabel\s*\(/, msg: "要加 Y 軸標籤。" },
+      { re: /\.grid\s*\(/, msg: "要加格線 plt.grid(True)。" },
+      { re: /\.show\s*\(\s*\)/, msg: "最後要 plt.show()。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\.scatter\s*\(\s*[^,()]+(\([^()]*\))?\s*\)/.test(c) && !/\.scatter\s*\([^)]*,/.test(c), msg: "scatter 只給一個參數會 TypeError: scatter() missing 1 required positional argument: 'y'。要同時給 x 與 y。" },
+    { test: (c) => /\.plot\s*\(\s*\w+\s*\[\s*["']SO2["']\s*\]\s*,\s*\w+\s*\[\s*["']O3["']\s*\]\s*\)/.test(c), msg: "plt.plot 會把點依資料順序「連成線」，76 個測站會變成一團亂線。散佈圖請用 plt.scatter。" },
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.savefig\s*\(/), msg: "plt.savefig() 寫在 plt.show() 之後，存出來會是空白圖。老師筆記：savefig 必須在 show 之前，否則圖檔就會被清除。" },
+    { test: (c) => /["'](so2|o3|So2)["']/.test(c), msg: "欄名大小寫要與檔案一致：\"SO2\"、\"O3\"（O 是英文字母 O，不是數字 0），否則 KeyError。" },
+    { test: (c) => /["']03["']|["']S02["']/.test(c), msg: "看起來你打成了數字 0：\"03\" / \"S02\"。欄名是英文字母 O：\"O3\"、\"SO2\"，否則 KeyError。" }
+  ],
+  mockResult: { chart: {
+    chartType: "scatter", title: "SO2 vs O3", xLabel: "SO2", yLabel: "O3",
+    note: "示意：以教材輸出中可見的 11 個測站繪製（實際執行會畫出全部 76 站中 O3 非空值的點）",
+    labels: [],
+    datasets: [ { label: "測站", data: [
+      { x: 1.2, y: 10, name: "麥寮" }, { x: 1.2, y: 5.1, name: "關山" }, { x: 0.8, y: 20, name: "馬公" },
+      { x: 1.4, y: 20, name: "金門" }, { x: 2.8, y: 17, name: "馬祖" }, { x: 1.1, y: 11, name: "花蓮" },
+      { x: 1.0, y: 7.5, name: "臺東" }, { x: 3.6, y: 15, name: "復興" }, { x: 1.3, y: 9.7, name: "永和" },
+      { x: 1.4, y: 20, name: "陽明" }, { x: 6.8, y: 14, name: "小港" }
+    ] } ]
+  } }
+});
+</script>
+<!-- CHECKPOINT: QUESTIONS_11_TO_20_DONE -->
+<script>
+"use strict";
+/* ==========================================================================
+   一、Python 原始碼掃描器（不執行程式，只做結構分析）
+   產出：clean  = 移除 # 註解（字串保留）
+         masked = clean 再把字串內容換成 _（長度完全相同，方便定位）
+   ========================================================================== */
+const _analyzeCache = new Map();
+
+function scanPython(code) {
+  const n = code.length;
+  let clean = "", masked = "";
+  const strings = [], errors = [], contLines = new Set();
+  let i = 0, line = 1;
+  while (i < n) {
+    const ch = code[i];
+    if (ch === "#") { while (i < n && code[i] !== "\n") i++; continue; }
+    if (ch === '"' || ch === "'") {
+      let prefix = "";
+      const m = /([rRbBuUfF]{1,2})$/.exec(clean);
+      if (m) {
+        const before = clean.slice(0, clean.length - m[1].length);
+        if (!/\w$/.test(before)) prefix = m[1];
+      }
+      const raw = /r/i.test(prefix);
+      const triple = code.substr(i, 3) === ch + ch + ch;
+      const q = triple ? ch + ch + ch : ch;
+      const startLine = line;
+      clean += q; masked += q; i += q.length;
+      let body = "", closed = false;
+      while (i < n) {
+        const c = code[i];
+        if (c === "\\") {
+          const nx = i + 1 < n ? code[i + 1] : "";
+          body += c + nx; clean += c + nx;
+          masked += "_" + (nx === "\n" ? "\n" : (nx ? "_" : ""));
+          if (nx === "\n") { line++; contLines.add(line); }
+          i += nx ? 2 : 1; continue;
+        }
+        if (!triple && c === "\n") break;
+        if (code.substr(i, q.length) === q) { closed = true; break; }
+        if (c === "\n") { line++; contLines.add(line); }
+        body += c; clean += c; masked += (c === "\n" ? "\n" : "_"); i++;
+      }
+      if (closed) { clean += q; masked += q; i += q.length; }
+      else errors.push({ line: startLine, kind: "string", quote: q });
+      strings.push({ prefix, raw, quote: q, body, line: startLine, closed });
+      continue;
+    }
+    if (ch === "\n") line++;
+    clean += ch; masked += ch; i++;
+  }
+  return { clean, masked, strings, errors, contLines };
+}
+
+function analyze(code) {
+  if (_analyzeCache.has(code)) return _analyzeCache.get(code);
+  const sc = scanPython(code);
+  const mLines = sc.masked.split("\n");
+  const cLines = sc.clean.split("\n");
+  const oLines = code.split("\n");
+  const lines = [];
+  const brackets = [];          // 括號堆疊
+  const bracketErrors = [];
+  let depth = 0;
+  const pairs = { ")": "(", "]": "[", "}": "{" };
+  for (let li = 0; li < mLines.length; li++) {
+    const t = mLines[li];
+    const startDepth = depth;
+    for (let k = 0; k < t.length; k++) {
+      const c = t[k];
+      if (c === "(" || c === "[" || c === "{") { brackets.push({ c, line: li + 1 }); depth++; }
+      else if (c === ")" || c === "]" || c === "}") {
+        if (!brackets.length) { bracketErrors.push({ line: li + 1, msg: `多了一個右括號 '${c}'，前面沒有對應的左括號 → SyntaxError: unmatched '${c}'` }); }
+        else {
+          const top = brackets.pop();
+          if (top.c !== pairs[c]) bracketErrors.push({ line: li + 1, msg: `右括號 '${c}' 對不上第 ${top.line} 行的左括號 '${top.c}' → SyntaxError: closing parenthesis '${c}' does not match opening parenthesis '${top.c}'` });
+        }
+        depth = Math.max(0, depth - 1);
+      }
+    }
+    const lead = (oLines[li] || "").match(/^[ \t]*/)[0];
+    const indent = lead.replace(/\t/g, "    ").length;
+    const contBackslash = /\\\s*$/.test(t);
+    lines.push({ no: li + 1, masked: t, clean: cLines[li] || "", orig: oLines[li] || "", lead, indent,
+      blank: t.trim() === "", startDepth, contBackslash, inString: sc.contLines.has(li + 1) });
+  }
+  brackets.forEach(b => bracketErrors.push({ line: b.line, msg: `第 ${b.line} 行的 '${b.c}' 一直沒有關閉 → SyntaxError: '${b.c}' was never closed` }));
+
+  // 組成「邏輯行」statements
+  const stmts = [];
+  for (let li = 0; li < lines.length; li++) {
+    const L = lines[li];
+    if (L.blank) continue;
+    const prev = li > 0 ? lines[li - 1] : null;
+    const isCont = L.startDepth > 0 || L.inString || (prev && prev.contBackslash);
+    if (isCont && stmts.length) {
+      const s = stmts[stmts.length - 1];
+      s.endLine = L.no; s.masked += "\n" + L.masked; s.clean += "\n" + L.clean;
+      continue;
+    }
+    stmts.push({ startLine: L.no, endLine: L.no, indent: L.indent, masked: L.masked.trim(), clean: L.clean.trim(), lead: L.lead });
+  }
+  stmts.forEach(s => {
+    s.depth0 = depth0Text(s.masked);
+    s.kw = (s.masked.match(/^([A-Za-z_]\w*)/) || [, ""])[1];
+    s.compound = /^(if|elif|else|for|while|def|with|try|except|finally|class)$/.test(s.kw);
+    const ci = s.depth0.indexOf(":");
+    s.colonIdx = ci;
+    s.endsColon = /:\s*$/.test(s.depth0);
+    s.tail = (s.compound && ci >= 0 && !s.endsColon) ? s.clean.slice(ci + 1).trim() : "";
+  });
+
+  // 迴圈範圍
+  const loops = [];
+  stmts.forEach((s, idx) => {
+    if (s.kw === "for" || s.kw === "while") {
+      let end = s.endLine;
+      if (s.endsColon) {
+        for (let j = idx + 1; j < stmts.length; j++) {
+          if (stmts[j].indent > s.indent) end = stmts[j].endLine; else break;
+        }
+      }
+      loops.push({ start: s.startLine, headerEnd: s.endLine, end, indent: s.indent, oneLiner: !s.endsColon });
+    }
+  });
+  const res = { ...sc, lines, stmts, loops, bracketErrors };
+  if (_analyzeCache.size > 60) _analyzeCache.clear();
+  _analyzeCache.set(code, res);
+  return res;
+}
+
+function depth0Text(m) {
+  let d = 0, out = "";
+  for (const c of m) {
+    if (c === "(" || c === "[" || c === "{") { d++; out += " "; continue; }
+    if (c === ")" || c === "]" || c === "}") { d = Math.max(0, d - 1); out += " "; continue; }
+    out += d === 0 ? c : (c === "\n" ? "\n" : " ");
+  }
+  return out;
+}
+
+function enclosingLoops(A, lineNo) {
+  return A.loops.filter(L => (lineNo > L.headerEnd && lineNo <= L.end) || (L.oneLiner && lineNo === L.start))
+                .sort((a, b) => a.indent - b.indent);
+}
+
+/* ==========================================================================
+   二、結構分析小工具 H（給各題 diagnostics 與規則使用；全部不綁定變數名稱）
+   ========================================================================== */
+const ACCUM_RE = {
+  dict: (N) => [new RegExp("^" + N + "\\s*\\[[\\s\\S]*\\]\\s*[-+*]?=(?!=)"), new RegExp("^" + N + "\\s*\\.\\s*(update|setdefault)\\s*\\(")],
+  list: (N) => [new RegExp("^" + N + "\\s*\\.\\s*(append|extend|insert)\\s*\\("), new RegExp("^" + N + "\\s*\\+="), new RegExp("^" + N + "\\s*=\\s*" + N + "\\s*\\+")],
+  num:  (N) => [new RegExp("^" + N + "\\s*[-+*]=") , new RegExp("^" + N + "\\s*=\\s*" + N + "\\s*[-+*]"), new RegExp("^" + N + "\\s*=[^=][\\s\\S]*[-+*]\\s*" + N + "\\b")]
+};
+
+const H = {
+  containers(code) {
+    const A = analyze(code);
+    const out = [];
+    A.stmts.forEach(s => {
+      const m = /^([A-Za-z_]\w*)\s*=\s*([\s\S]+)$/.exec(s.masked);
+      if (!m || /^=/.test(m[2])) return;
+      const rhs = m[2].trim();
+      let kind = null;
+      if (/^(\{\s*\}|dict\s*\(\s*\)|Counter\s*\(\s*\)|collections\.Counter\s*\(\s*\)|defaultdict\s*\([\s\S]*\))$/.test(rhs)) kind = "dict";
+      else if (/^(\[\s*\]|list\s*\(\s*\))$/.test(rhs)) kind = "list";
+      else if (/^0(\.0*)?$/.test(rhs)) kind = "num";
+      if (!kind) return;
+      const loopsIn = enclosingLoops(A, s.startLine);
+      out.push({ name: m[1], kind, line: s.startLine, indent: s.indent, loopDepth: loopsIn.length });
+    });
+    return out;
+  },
+  accumLines(code, name, kind) {
+    const A = analyze(code);
+    const res = ACCUM_RE[kind](name);
+    return A.stmts.filter(s => res.some(r => r.test(s.clean) || (s.tail && r.test(s.tail)))).map(s => s.startLine);
+  },
+  /* 「容器建在累加它的那個迴圈裡面」→ 每圈被清空的經典錯誤 */
+  accumInLoop(code, kind) {
+    const A = analyze(code);
+    const bad = [];
+    H.containers(code).filter(c => c.kind === kind).forEach(c => {
+      H.accumLines(code, c.name, kind).forEach(ln => {
+        if (ln <= c.line) return;
+        const ls = enclosingLoops(A, ln);
+        if (!ls.length) return;
+        const inner = ls[ls.length - 1];
+        if (c.line > inner.headerEnd && c.line <= inner.end) bad.push({ name: c.name, line: c.line });
+      });
+    });
+    return bad;
+  },
+  containerOutsideOk(code, kind) {
+    const A = analyze(code);
+    return H.containers(code).filter(c => c.kind === kind).some(c =>
+      H.accumLines(code, c.name, kind).some(ln => {
+        if (ln <= c.line) return false;
+        const ls = enclosingLoops(A, ln);
+        if (!ls.length) return false;
+        const inner = ls[ls.length - 1];
+        return !(c.line > inner.headerEnd && c.line <= inner.end);
+      }));
+  },
+  stmtInLoop(code, re) {
+    const A = analyze(code);
+    return A.stmts.some(s => (re.test(s.clean) || (s.tail && re.test(s.tail))) && enclosingLoops(A, s.startLine).length > 0);
+  },
+  maxLoopDepth(code) {
+    const A = analyze(code);
+    let mx = 0;
+    A.loops.forEach(L => { mx = Math.max(mx, 1 + enclosingLoops(A, L.start).length); });
+    return mx;
+  },
+  orderWrong(code, reA, reB) {
+    const ga = new RegExp(reA.source, reA.flags.replace("g", "") + "g");
+    const gb = new RegExp(reB.source, reB.flags.replace("g", "") + "g");
+    const ma = ga.exec(code);
+    if (!ma) return false;
+    let mb;
+    while ((mb = gb.exec(code))) { if (mb.index > ma.index) return true; }
+    return false;
+  },
+  nospace(code) { return analyze(code).clean.replace(/\s+/g, ""); }
+};
+
+/* ==========================================================================
+   三、路徑工具：接受 r"C:\..."、"C:\\..."、"C:/..."，忽略大小寫
+   ========================================================================== */
+function unescapePy(body) {
+  let out = "";
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i];
+    if (c !== "\\") { out += c; continue; }
+    const nx = body[i + 1];
+    const map = { n: "\n", t: "\t", r: "\r", a: "\x07", b: "\b", f: "\f", v: "\v", "\\": "\\", "'": "'", '"': '"', "\n": "" };
+    if (nx in map) { out += map[nx]; i++; }
+    else if (/[0-7]/.test(nx)) { out += "\x00"; i++; }
+    else out += c;   // 非跳脫字元：Python 保留反斜線
+  }
+  return out;
+}
+function normPath(p) { return p.replace(/\//g, "\\").replace(/\\{2,}/g, "\\").replace(/\\$/, "").toLowerCase().trim(); }
+function stringValues(A) { return A.strings.map(s => s.raw ? s.body : unescapePy(s.body)); }
+function hasPath(A, target) {
+  const want = normPath(target);
+  const vals = stringValues(A).map(normPath);
+  if (vals.some(v => v === want || v.startsWith(want + "\\"))) return true;
+  const joined1 = normPath(vals.join("")), joined2 = normPath(vals.join("\\"));
+  return joined1.includes(want) || joined2.includes(want);
+}
+
+/* ==========================================================================
+   四、通用語法健檢（優先執行）
+   ========================================================================== */
+function syntaxCheck(code) {
+  const A = analyze(code);
+  const errs = [], warns = [];
+  const add = (line, title, msg) => errs.push({ line, title, msg });
+  const warn = (line, title, msg) => warns.push({ line, title, msg });
+
+  // 1) 未閉合字串
+  A.errors.forEach(e => add(e.line, "SyntaxError: unterminated string literal",
+    `第 ${e.line} 行的字串引號 ${e.quote} 沒有成對關閉。常見原因：少打結尾引號、單雙引號混用，或字串最後是反斜線（例如 "\\\\" 寫成 "\\"、r"C:\\Data\\" 結尾的 \\ 會吃掉引號）。`));
+  // 2) 括號
+  A.bracketErrors.forEach(e => add(e.line, "SyntaxError（括號不成對）", e.msg));
+  // 3) 全形符號（中文輸入法常見）
+  A.lines.forEach(L => {
+    const m = L.masked.match(/[（）：，＝“”‘’；【】]/);
+    if (m && !L.inString) add(L.no, `SyntaxError: invalid character '${m[0]}'`, `第 ${L.no} 行出現全形符號「${m[0]}」（中文輸入法打出來的）。程式碼裡的括號、冒號、逗號、等號、引號都必須是半形英文符號。`);
+    if (/\\[ \t]+$/.test(L.masked)) add(L.no, "SyntaxError: unexpected character after line continuation character", `第 ${L.no} 行的續行符號 \\ 後面還有空白。老師提醒：「\\ 後面不可以有任何的文字，空白也不可以」。`);
+  });
+  // 4) Tab / 空白混用
+  const tabLines = A.lines.filter(L => !L.blank && /\t/.test(L.lead)).length;
+  const spLines = A.lines.filter(L => !L.blank && / /.test(L.lead)).length;
+  if (tabLines && spLines) add(A.lines.find(L => !L.blank && /\t/.test(L.lead)).no, "TabError: inconsistent use of tabs and spaces in indentation", "同一份程式同時用了 Tab 與空白來縮排。請統一用 4 個空白（本編輯器按 Tab 會自動插入 4 個空白）。");
+
+  // 5) 逐邏輯行檢查
+  const stack = [0];
+  let prevColon = null, indentErr = false;
+  A.stmts.forEach(s => {
+    if (!indentErr) {
+      if (prevColon) {
+        if (s.indent <= stack[stack.length - 1]) { add(prevColon.startLine, "IndentationError: expected an indented block", `第 ${prevColon.startLine} 行以冒號 : 結尾，代表下面要開始一個區塊，但第 ${s.startLine} 行沒有往右縮排（建議 4 個空白）。`); indentErr = true; }
+        else stack.push(s.indent);
+      } else if (s.indent > stack[stack.length - 1]) {
+        add(s.startLine, "IndentationError: unexpected indent", `第 ${s.startLine} 行「不當內縮」：上一行沒有冒號 :，這行卻往右縮排了。把它對齊上一行（老師課堂上的錯誤示範就是這個）。`); indentErr = true;
+      } else if (s.indent < stack[stack.length - 1]) {
+        while (stack.length > 1 && stack[stack.length - 1] > s.indent) stack.pop();
+        if (stack[stack.length - 1] !== s.indent) { add(s.startLine, "IndentationError: unindent does not match any outer indentation level", `第 ${s.startLine} 行退縮排的位置對不上任何外層區塊（例如外層是 4 格，你退到 2 格）。請對齊到某一層的開頭。`); indentErr = true; }
+      }
+    }
+    prevColon = s.endsColon ? s : null;
+
+    const head = s.masked.split("\n")[0];
+    if (s.compound && s.colonIdx < 0) {
+      add(s.startLine, "SyntaxError: expected ':'", `第 ${s.startLine} 行的 ${s.kw} 敘述結尾少了冒號 :。${s.kw === "else" ? "老師提醒：else 也是一個區塊，也要加 :（不要忘記!!）" : "for / if / elif / else / def / with / while 這些區塊開頭都要用 : 結尾。"}`);
+    }
+    if (/^(if|elif|while)$/.test(s.kw)) {
+      const header = (s.colonIdx >= 0 ? s.depth0.slice(0, s.colonIdx) : s.depth0).replace(/==|!=|<=|>=|:=/g, "  ");
+      if (/=/.test(header.slice(s.kw.length))) add(s.startLine, "SyntaxError: invalid syntax（條件裡誤用 =）", `第 ${s.startLine} 行的 ${s.kw} 條件中用了單一個 =。= 是「賦值（放東西進櫃子）」，比較是否相等要用 ==。Python 會提示：Maybe you meant '==' or ':=' instead of '='?`);
+      if (/=>|=</.test(header)) add(s.startLine, "SyntaxError: invalid syntax", `第 ${s.startLine} 行寫了 => 或 =<，Python 只有 >= 與 <=（等號在後面）。`);
+    }
+    if (s.kw === "for" && !/^for\s+[\s\S]+?\s+in\b/.test(s.masked)) add(s.startLine, "SyntaxError: invalid syntax（for 少了 in）", `第 ${s.startLine} 行的 for 迴圈格式是 for 變數 in 可迭代物件 :，少了 in。`);
+    if (/^print\s+[^\s(=.]/.test(head)) add(s.startLine, "SyntaxError: Missing parentheses in call to 'print'", `第 ${s.startLine} 行：Python 3 的 print 是函式，要寫 print(...)。`);
+    const cap = head.match(/^(If|For|While|Def|Else|Elif|Print|Return|Import|With)\b/);
+    if (cap) add(s.startLine, cap[1] === "Print" ? "NameError: name 'Print' is not defined" : "SyntaxError: invalid syntax", `第 ${s.startLine} 行的 ${cap[1]} 開頭大寫了。Python 區分大小寫，關鍵字與函式要全部小寫：${cap[1].toLowerCase()}。`);
+  });
+  if (!indentErr && prevColon) add(prevColon.startLine, "IndentationError: expected an indented block", `第 ${prevColon.startLine} 行以冒號結尾，但後面沒有任何縮排的程式內容（SyntaxError: incomplete input）。`);
+
+  // 6) 小寫 true/false/none
+  A.lines.forEach(L => {
+    const m = L.masked.match(/(^|[^\w.])(true|false|none|null)\b/);
+    if (m && !L.inString) add(L.no, `NameError: name '${m[2]}' is not defined`, `第 ${L.no} 行的 ${m[2]}：Python 的布林值與空值是首字大寫的 True / False / None。`);
+  });
+
+  // 7) C 槽路徑跳脫字元檢查
+  A.strings.forEach(s => {
+    if (s.raw || /b/i.test(s.prefix)) return;
+    const body = s.body;
+    const pathy = /^[A-Za-z]:[\\/]/.test(body) || /\\(Data|Users|TempDir|windows)/i.test(body);
+    let danger = null, soft = null;
+    for (let i = 0; i < body.length; i++) {
+      if (body[i] !== "\\") continue;
+      const nx = body[i + 1] || "";
+      if (nx === "\\") { i++; continue; }
+      if (/[uUN]/.test(nx) && pathy) { danger = { seq: "\\" + nx, fatal: true }; break; }
+      if (/[abfnrtvx0-7]/.test(nx)) { danger = danger || { seq: "\\" + nx }; }
+      else if (nx && nx !== "'" && nx !== '"') soft = soft || ("\\" + nx);
+    }
+    if (danger && danger.fatal) add(s.line, "SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes", `第 ${s.line} 行的路徑 "${body}" 含有 ${danger.seq}，在一般字串中被當成 Unicode 跳脫碼而直接報錯。請在字串前加 r：r"${body}"，或改成 "C:\\\\..."、"C:/..."。`);
+    else if (danger && pathy) add(s.line, "路徑跳脫字元錯誤（會導致 FileNotFoundError / OSError）", `第 ${s.line} 行的路徑 "${body}" 沒有加 r 前綴，其中 ${danger.seq} 會被 Python 當成跳脫字元（例如 \\n 變成換行、\\t 變成 Tab），路徑就壞掉了。老師一律寫 r"C:\\..."；也可以寫成 "C:\\\\..." 或 "C:/..."。`);
+    else if (soft && pathy) warn(s.line, "SyntaxWarning: invalid escape sequence", `第 ${s.line} 行的路徑沒有加 r（含 ${soft}），這次剛好能跑，但換個資料夾名稱（如 \\news、\\test）就會出錯。建議養成老師的習慣：r"C:\\..."。`);
+  });
+  return { errs, warns };
+}
+
+/* ==========================================================================
+   五、彈性邏輯批改引擎 evaluateUserCode(rawCode, question)
+   ========================================================================== */
+function reTest(re, s) { re.lastIndex = 0; const ok = re.test(s); re.lastIndex = 0; return ok; }
+
+function checkRule(rule, A, q) {
+  const clean = A.clean;
+  if (rule.anyOf) return rule.anyOf.some(r => checkRule(r, A, q));
+  if (!rule.check) {
+    if (rule.re) return reTest(rule.re, clean);
+    if (rule.any) return rule.any.some(r => reTest(r, clean));
+    if (rule.not) return !reTest(rule.not, clean);
+    return true;
+  }
+  switch (rule.check) {
+    case "containerOutsideLoop": {
+      const kinds = rule.kinds || ["dict", "list", "num"];
+      if (kinds.some(k => H.containerOutsideOk(clean, k))) return true;
+      if (rule.allowComp) {
+        const m = A.masked;
+        if (kinds.includes("list") && /\[[^\]]*\bfor\s+[\w\s,]+?\s+in\b/.test(m)) return true;
+        if (kinds.includes("dict") && (/\{[^}]*:[^}]*\bfor\s+[\w\s,]+?\s+in\b/.test(m) || /Counter\s*\(/.test(m))) return true;
+        if (kinds.includes("num") && /sum\s*\([\s\S]*\bfor\s+\w+\s+in\b/.test(m)) return true;
+      }
+      return false;
+    }
+    case "def": {
+      const re = new RegExp("^\\s*def\\s+" + rule.name + "\\s*\\(([^)]*)\\)\\s*(->[^:]*)?:", "m");
+      const m = re.exec(A.masked);
+      if (!m) return false;
+      const params = m[1].split(",").map(x => x.trim()).filter(Boolean);
+      return params.length >= (rule.minParams || 0);
+    }
+    case "dictCount": {
+      const ns = H.nospace(clean);
+      return [/(\w+)\[([^\]]+)\]\+=1(?!\d)/, /(\w+)\[([^\]]+)\]=\1\[\2\]\+1(?!\d)/, /(\w+)\[([^\]]+)\]=1\+\1\[\2\]/,
+              /(\w+)\[([^\]]+)\]=\1\.get\(\2,0\)\+1/, /(\w+)\[([^\]]+)\]=1\+\1\.get\(\2,0\)/,
+              /\[([^\]]+)\]=[\w.]+\.count\(\1\)/, /\{(\w+):[\w.]+\.count\(\1\)for/, /Counter\(/, /value_counts\(/, /groupby\(/
+             ].some(r => r.test(ns));
+    }
+    case "sortedDesc": {
+      const ns = H.nospace(clean);
+      if (/most_common\(/.test(ns)) return true;
+      if (/sort_values\([^)]*ascending=False/.test(ns)) return true;
+      if (/sorted\(/.test(ns) && /key=/.test(ns) && /reverse=True/.test(ns)) return true;
+      if (/key=lambda(\w+):-\1\[1\]/.test(ns)) return true;
+      if (/\.sort\(/.test(ns) && /key=/.test(ns) && /reverse=True/.test(ns)) return true;
+      return false;
+    }
+    case "openFile": {
+      return openModes(A).some(md => {
+        if (rule.mode === "r") return !/[wax]/.test(md);
+        return md.includes(rule.mode);
+      });
+    }
+    case "countAtLeast": {
+      const g = new RegExp(rule.re.source, rule.re.flags.includes("g") ? rule.re.flags : rule.re.flags + "g");
+      return (clean.match(g) || []).length >= rule.n;
+    }
+  }
+  return true;
+}
+
+function openModes(A) {
+  const modes = [];
+  const m = A.masked, c = A.clean;
+  const re = /(^|[^\w.])open\s*\(/g;
+  let mt;
+  while ((mt = re.exec(m))) {
+    const start = mt.index + mt[0].length;
+    let d = 1, k = start;
+    for (; k < m.length && d > 0; k++) { if ("([{".includes(m[k])) d++; else if (")]}".includes(m[k])) d--; }
+    const argsM = m.slice(start, k - 1), argsC = c.slice(start, k - 1);
+    let mode = null;
+    const km = /mode\s*=\s*[rRbBuU]?["']([^"']*)["']/.exec(argsC);
+    if (km) mode = km[1];
+    else {
+      // 第二個位置參數
+      let dd = 0, commas = [];
+      for (let j = 0; j < argsM.length; j++) { const ch = argsM[j]; if ("([{".includes(ch)) dd++; else if (")]}".includes(ch)) dd--; else if (ch === "," && dd === 0) commas.push(j); }
+      if (commas.length) {
+        const seg = argsC.slice(commas[0] + 1, commas[1] !== undefined ? commas[1] : undefined).trim();
+        const sm = /^[rRbBuU]?["']([^"']*)["']$/.exec(seg);
+        if (sm) mode = sm[1];
+      }
+    }
+    modes.push(mode || "r");
+  }
+  return modes;
+}
+
+function evaluateUserCode(rawCode, question) {
+  const code = String(rawCode || "").replace(/\r\n?/g, "\n");
+  const result = { pass: false, empty: false, syntaxErrors: [], warnings: [], ruleFails: [], diagHits: [], egg: "" };
+  if (!code.trim()) { result.empty = true; return result; }
+  const A = analyze(code);
+  const syn = syntaxCheck(code);
+  result.syntaxErrors = syn.errs;
+  result.warnings = syn.warns;
+
+  const v = question.validation || {};
+  (v.paths || []).forEach(p => {
+    const alts = Array.isArray(p) ? p : [p];
+    if (!alts.some(a => hasPath(A, a))) {
+      result.ruleFails.push({ msg: `找不到正確的學校電腦路徑 <code>${escapeHtml(alts[0])}</code>。請確認資料夾與檔名一字不差（三種寫法都接受：<code>r"${escapeHtml(alts[0])}"</code>、<code>"${escapeHtml(alts[0].replace(/\\/g, "\\\\"))}"</code>、<code>"${escapeHtml(alts[0].replace(/\\/g, "/"))}"</code>）。` });
+    }
+  });
+  (v.rules || []).forEach(rule => {
+    let ok = true;
+    try { ok = checkRule(rule, A, question); } catch (e) { ok = true; }
+    if (!ok) result.ruleFails.push({ msg: rule.msg });
+  });
+
+  result.pass = result.syntaxErrors.length === 0 && result.ruleFails.length === 0;
+
+  if (!result.pass) {
+    (question.diagnostics || []).forEach(dg => {
+      let hit = false;
+      try { hit = !!dg.test(A.clean, code); } catch (e) { hit = false; }
+      if (hit) result.diagHits.push(dg.msg);
+    });
+  } else {
+    // 命名彩蛋：只提醒、不扣分
+    const missing = (question.teacherPreferredVars || []).filter(nm => !new RegExp("(^|[^\\w.])" + nm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\w)").test(A.masked));
+    if (missing.length) result.egg = `💡 邏輯完全正確！（小提醒：老師習慣命名為 ${missing.map(x => "<code>" + escapeHtml(x) + "</code>").join("、")} 喔，考試時用你順手的命名也完全沒問題！）`;
+  }
+  return result;
+}
+
+/* ==========================================================================
+   六、Canvas 繪圖引擎 renderChart(canvas, chartConfig)
+   ========================================================================== */
+const CHART_COLORS = ["#1976D2", "#E65100", "#2E7D32", "#8E24AA", "#C62828"];
+const CHART_FONT = '"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const _chartRegistry = new Set();
+
+function niceTicks(min, max, count) {
+  if (min === max) { min -= 1; max += 1; }
+  const span = max - min;
+  const raw = span / Math.max(1, count);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10) * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let v = lo; v <= hi + step * 1e-6; v += step) ticks.push(+v.toFixed(10));
+  return { lo, hi, step, ticks };
+}
+function fmtNum(v) { return Math.abs(v) >= 100 || Number.isInteger(v) ? String(Math.round(v * 100) / 100) : String(+v.toFixed(2)); }
+
+function renderChart(canvas, cfg) {
+  _chartRegistry.add(canvas);
+  canvas._cfg = cfg;
+  const dpr = window.devicePixelRatio || 1;
+  const parentW = (canvas.parentElement && canvas.parentElement.clientWidth) || 320;
+  const W = Math.max(260, Math.min(760, parentW - 12));
+  const Hh = Math.round(Math.max(230, Math.min(420, W * 0.62)));
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(Hh * dpr);
+  canvas.style.width = W + "px"; canvas.style.height = Hh + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, Hh);
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, Hh);
+
+  const small = W < 420;
+  const ds = cfg.datasets || [];
+  const showLegend = ds.length > 1 || cfg.chartType === "line";
+  const m = { l: small ? 46 : 56, r: 16, t: showLegend ? 58 : 40, b: small ? 46 : 52 };
+  const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
+
+  // 標題
+  ctx.fillStyle = "#1F2328"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.font = `bold ${small ? 14 : 16}px ${CHART_FONT}`;
+  ctx.fillText(cfg.title || "", W / 2, 8);
+
+  // 圖例
+  if (showLegend) {
+    ctx.font = `12px ${CHART_FONT}`; ctx.textBaseline = "middle";
+    const items = ds.map((d, i) => ({ label: d.label || ("series" + i), color: CHART_COLORS[i % CHART_COLORS.length] }));
+    const widths = items.map(it => ctx.measureText(it.label).width + 30);
+    let x = W / 2 - widths.reduce((a, b) => a + b, 0) / 2;
+    items.forEach((it, i) => {
+      ctx.strokeStyle = it.color; ctx.fillStyle = it.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, 36); ctx.lineTo(x + 18, 36); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + 9, 36, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#24292F"; ctx.textAlign = "left"; ctx.fillText(it.label, x + 22, 36);
+      x += widths[i];
+    });
+  }
+
+  // 數值範圍
+  let ys = [], xs = [];
+  ds.forEach(d => d.data.forEach(p => { if (typeof p === "object") { xs.push(p.x); ys.push(p.y); } else ys.push(p); }));
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  if (cfg.chartType === "bar") yMin = Math.min(0, yMin);
+  else { const pad = (yMax - yMin) * 0.08 || 1; yMin -= pad; yMax += pad; }
+  const yT = niceTicks(yMin, yMax, small ? 4 : 5);
+  const yPix = v => m.t + ph - (v - yT.lo) / (yT.hi - yT.lo) * ph;
+
+  let xPix, xT = null, cats = cfg.labels || [];
+  if (cfg.chartType === "scatter") {
+    let xMin = Math.min(...xs), xMax = Math.max(...xs);
+    const pad = (xMax - xMin) * 0.08 || 1; xMin = Math.max(0, xMin - pad); xMax += pad;
+    xT = niceTicks(xMin, xMax, small ? 4 : 6);
+    xPix = v => m.l + (v - xT.lo) / (xT.hi - xT.lo) * pw;
+  } else {
+    const nC = Math.max(1, cats.length);
+    xPix = i => m.l + (i + 0.5) * (pw / nC);
+  }
+
+  // 格線與刻度
+  ctx.font = `11.5px ${CHART_FONT}`; ctx.fillStyle = "#57606A"; ctx.strokeStyle = "#E6E9ED"; ctx.lineWidth = 1;
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  yT.ticks.forEach(v => {
+    const y = Math.round(yPix(v)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(m.l + pw, y); ctx.stroke();
+    ctx.fillText(fmtNum(v), m.l - 6, y);
+  });
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  if (xT) {
+    xT.ticks.forEach(v => {
+      const x = Math.round(xPix(v)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke();
+      ctx.fillText(fmtNum(v), x, m.t + ph + 6);
+    });
+  } else {
+    cats.forEach((c, i) => {
+      const x = Math.round(xPix(i)) + 0.5;
+      if (cfg.chartType === "line") { ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, m.t + ph); ctx.stroke(); }
+      ctx.font = `${cfg.chartType === "bar" ? 13 : 11.5}px ${CHART_FONT}`;
+      ctx.fillText(String(c), x, m.t + ph + 6);
+    });
+  }
+  // 座標軸
+  ctx.strokeStyle = "#57606A"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(m.l, m.t); ctx.lineTo(m.l, m.t + ph); ctx.lineTo(m.l + pw, m.t + ph); ctx.stroke();
+  // 軸標籤
+  ctx.fillStyle = "#1F2328"; ctx.font = `12.5px ${CHART_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  ctx.fillText(cfg.xLabel || "", m.l + pw / 2, Hh - 6);
+  ctx.save(); ctx.translate(14, m.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = "middle"; ctx.fillText(cfg.yLabel || "", 0, 0); ctx.restore();
+
+  // 資料
+  ds.forEach((d, di) => {
+    const color = CHART_COLORS[di % CHART_COLORS.length];
+    if (cfg.chartType === "line") {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.setLineDash(d.dashed ? [7, 5] : []);
+      ctx.beginPath(); d.data.forEach((v, i) => { const x = xPix(i), y = yPix(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = color;
+      d.data.forEach((v, i) => {
+        const x = xPix(i), y = yPix(v);
+        ctx.beginPath();
+        if (di % 2 === 1) { ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y + 4); ctx.lineTo(x - 5, y + 4); ctx.closePath(); }
+        else ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (cfg.chartType === "bar") {
+      const nC = Math.max(1, cats.length), slot = pw / nC, bw = Math.min(46, slot * 0.62);
+      d.data.forEach((v, i) => {
+        const x = xPix(i) - bw / 2, y = yPix(v), y0 = yPix(Math.max(0, yT.lo));
+        ctx.fillStyle = color; ctx.fillRect(x, Math.min(y, y0), bw, Math.abs(y0 - y));
+        ctx.fillStyle = "#24292F"; ctx.font = `11px ${CHART_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+        ctx.fillText(fmtNum(v), xPix(i), Math.min(y, y0) - 2);
+      });
+    } else if (cfg.chartType === "scatter") {
+      d.data.forEach(p => {
+        const x = xPix(p.x), y = yPix(p.y);
+        ctx.globalAlpha = 0.78; ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(x, y, small ? 4.5 : 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+        if (p.name && !small) { ctx.fillStyle = "#57606A"; ctx.font = `10.5px ${CHART_FONT}`; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(p.name, x + 7, y - 6); }
+      });
+    }
+  });
+}
+let _resizeT = null;
+window.addEventListener("resize", () => {
+  clearTimeout(_resizeT);
+  _resizeT = setTimeout(() => { _chartRegistry.forEach(cv => { if (document.body.contains(cv) && cv.offsetParent !== null) renderChart(cv, cv._cfg); else if (!document.body.contains(cv)) _chartRegistry.delete(cv); }); }, 180);
+});
+
+/* ==========================================================================
+   七、狀態與 localStorage
+   ========================================================================== */
+const LS_KEY = "py_ds_final_exam_v1";
+const defaultState = () => ({ v: 1, codes: {}, status: {}, attempts: {}, hints: {}, previewOpen: {}, lastQ: 1, reviewCollapsed: false, reviewTab: "pane1", filter: "all" });
+let state = (() => {
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); return s && s.v === 1 ? Object.assign(defaultState(), s) : defaultState(); }
+  catch (e) { return defaultState(); }
+})();
+let _saveT = null;
+function saveState(now) {
+  clearTimeout(_saveT);
+  const doSave = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* 隱私模式等無法儲存 */ } };
+  if (now) doSave(); else _saveT = setTimeout(doSave, 400);
+}
+
+/* ==========================================================================
+   八、介面渲染
+   ========================================================================== */
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2200); }
+
+const LV_CLASS = { "基礎": "lv-basic", "進階": "lv-adv", "期末高機率": "lv-final" };
+const OUT_TXT = { console: "🖥️ 終端輸出", file: "📄 建立檔案", chart: "📊 繪製圖表" };
+const SYMBOLS = [
+  { label: "Tab縮排", ins: "    ", caret: 4 },
+  { label: "C:\\", ins: "C:\\", caret: 3 },
+  { label: 'r""', ins: 'r""', caret: 2 },
+  { label: "()", ins: "()", caret: 1 },
+  { label: "{}", ins: "{}", caret: 1 },
+  { label: "[]", ins: "[]", caret: 1 },
+  { label: ":", ins: ":", caret: 1 },
+  { label: "=", ins: "=", caret: 1 },
+  { label: "\\", ins: "\\", caret: 1 },
+  { label: "/", ins: "/", caret: 1 }
+];
+
+function cardHtml(q) {
+  const env = q.virtualEnv || {};
+  const full = env.path ? (env.path.replace(/\\$/, "") + "\\" + env.fileName) : env.fileName;
+  const envTxt = env.path
+    ? `💻 目前模擬環境：學校電腦 | <code>${escapeHtml(full)}</code> 已就緒`
+    : `💻 目前模擬環境：學校電腦 | ${escapeHtml(env.fileName || "資料內嵌於 Cell")}`;
+  const outFile = env.outputFilePath ? `<div class="small muted" style="width:100%">📝 本題要建立／寫入：<code>${escapeHtml(env.outputFilePath)}</code></div>` : "";
+  return `
+  <article class="q-card" id="q-${q.id}" data-id="${q.id}">
+    <div class="q-head">
+      <span class="tag">第 ${q.id} 題</span><span class="tag">${escapeHtml(q.lessonTag)}</span><span class="tag ${LV_CLASS[q.difficulty] || ""}">${escapeHtml(q.difficulty)}</span><span class="tag out">${OUT_TXT[q.outputType] || q.outputType}</span>
+      <h3>${escapeHtml(q.title)}</h3>
+    </div>
+    <div class="q-prompt">${q.prompt}</div>
+    <div class="envbar"><span class="envtxt">${envTxt}</span><button type="button" class="btn js-preview">👁️ 檢視虛擬檔案內容</button>${outFile}</div>
+    <div class="filepreview"><pre>${escapeHtml(env.filePreview || "")}</pre></div>
+    <div class="cell">
+      <div class="prompt-col"><span class="inlbl">In [${q.id}]:</span><button type="button" class="btn run js-run" title="Shift+Enter / Ctrl+Enter">▶ Run 執行批改</button></div>
+      <div class="edit-col">
+        <div class="symbar">${SYMBOLS.map((s, i) => `<button type="button" data-sym="${i}" aria-label="插入 ${escapeHtml(s.label)}">${escapeHtml(s.label)}</button>`).join("")}</div>
+        <textarea class="code-in" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" placeholder="# 在這裡寫 Python 程式碼（Tab = 4 空白，Enter 自動縮排，Shift+Enter 執行）" aria-label="第 ${q.id} 題程式碼"></textarea>
+        <div class="cell-actions">
+          <button type="button" class="btn warn js-hint">💡 提示 1 / 3</button>
+          <button type="button" class="btn js-sol">📖 老師標準解答與逐行解析</button>
+          <button type="button" class="btn js-clear">🧹 清空</button>
+          <span class="attempts js-att"></span>
+        </div>
+      </div>
+    </div>
+    <div class="hintbox"></div>
+    <div class="solution" hidden>
+      <details class="fold" open><summary>老師風格標準解答</summary><div class="fold-body">
+        <div class="code">${escapeHtml(q.teacherSolution)}</div>
+        <h4 style="font-size:14px">逐行解析</h4>
+        <ul class="ll-list">${q.lineByLine.map(([c, e]) => `<li><code>${escapeHtml(c)}</code><span>${escapeHtml(e)}</span></li>`).join("")}</ul>
+      </div></details>
+    </div>
+    <div class="outwrap">
+      <div class="prompt-col"><span class="inlbl">Out [${q.id}]:</span></div>
+      <div class="out-col"><div class="out-empty">（尚未執行。寫好程式後按 ▶ Run 執行批改）</div></div>
+    </div>
+  </article>`;
+}
+
+function renderHints(card, q) {
+  const n = state.hints[q.id] || 0;
+  const box = $(".hintbox", card);
+  box.innerHTML = q.hints.slice(0, n).map((h, i) => `<div class="hint"><b>提示 ${i + 1}${["（思維方向）", "（結構骨架）", "（填空級）"][i] || ""}：</b>${escapeHtml(h.t)}${h.code ? `<pre>${escapeHtml(h.code)}</pre>` : ""}</div>`).join("");
+  const btn = $(".js-hint", card);
+  if (n >= q.hints.length) { btn.textContent = "💡 提示已全部解鎖"; btn.disabled = true; }
+  else { btn.textContent = `💡 提示 ${n + 1} / ${q.hints.length}`; btn.disabled = false; }
+}
+
+function fileBytes(s) { try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; } }
+
+function renderOutput(card, q, res) {
+  const out = $(".out-col", card);
+  let h = "";
+  if (res.empty) {
+    out.innerHTML = `<div class="badge ng">⚠️ 尚未輸入程式碼</div><div class="diag warn"><div class="dt">🧑‍🏫 家教提醒</div>空白的 Cell 不知道從哪開始？打開上方「🚑 考前急救總複習面板 → 萬用 5 步驟 SOP」，或按「💡 提示」一步一步來。</div>`;
+    return;
+  }
+  if (res.pass) {
+    h += `<div class="badge ok">✅ 執行成功並過關！</div>`;
+    if (res.egg) h += `<div class="egg">${res.egg}</div>`;
+    const mr = q.mockResult || {};
+    if (mr.console) h += `<div class="term">${escapeHtml(mr.console)}</div>`;
+    if (mr.file) {
+      const f = mr.file;
+      const size = f.binary ? "二進位檔" : `${fileBytes(f.content)} bytes（UTF-8）`;
+      h += `<div class="filecard"><div class="fc-top"><span class="fc-icon">${f.binary ? "🗃️" : "📄"}</span><div><div class="fc-name">📄 已於學校電腦成功建立檔案：${escapeHtml(f.path)}</div><div class="fc-meta">模擬檔案大小：${size}</div></div></div>
+        <details open><summary class="small" style="padding:4px 10px;cursor:pointer">展開／收合檔案內容預覽</summary><pre>${escapeHtml(f.content)}</pre></details></div>`;
+    }
+    if (mr.chart) h += `<div class="chartbox"><canvas></canvas>${mr.chart.note ? `<div class="small muted" style="padding:4px 6px">${escapeHtml(mr.chart.note)}</div>` : ""}</div>`;
+    res.warnings.forEach(w => { h += `<div class="diag warn"><div class="dt">${escapeHtml(w.title)}</div>${escapeHtml(w.msg)}</div>`; });
+    out.innerHTML = h;
+    if (mr.chart) renderChart($("canvas", out), mr.chart);
+    return;
+  }
+  // ---- 未過關：家教診斷 ----
+  h += `<div class="badge ng">❌ 還差一點，先別急著看答案</div>`;
+  h += `<div class="small muted" style="margin:2px 0 6px">🧑‍🏫 家教診斷：先看看你的程式「現在會怎麼跑」，再一起修正想法。</div>`;
+  res.diagHits.forEach(msg => { h += `<div class="diag"><div class="dt">🎯 這題常見陷阱</div>${escapeHtml(msg)}</div>`; });
+  if (res.syntaxErrors.length) {
+    h += `<div class="diag"><div class="dt">⛔ Python 在執行前就會停下來（期中考規則：compile error 一律 0 分）</div>`;
+    const A = analyze(String($("textarea", card).value).replace(/\r\n?/g, "\n"));
+    res.syntaxErrors.slice(0, 6).forEach(e => {
+      const src = A.lines[e.line - 1] ? A.lines[e.line - 1].orig : "";
+      h += `<div style="margin-top:6px"><span class="ln">第 ${e.line} 行</span><b>${escapeHtml(e.title)}</b><br>${escapeHtml(e.msg)}${src.trim() ? `<pre>${escapeHtml(src)}</pre>` : ""}</div>`;
+    });
+    h += `</div>`;
+  }
+  if (res.ruleFails.length) {
+    h += `<div class="diag warn"><div class="dt">🧩 邏輯檢查：還缺這些步驟</div><ul style="margin:4px 0 0;padding-left:20px">${res.ruleFails.map(f => `<li>${f.msg.includes("<code>") ? f.msg : escapeHtml(f.msg)}</li>`).join("")}</ul></div>`;
+  }
+  res.warnings.forEach(w => { h += `<div class="diag warn"><div class="dt">${escapeHtml(w.title)}</div>${escapeHtml(w.msg)}</div>`; });
+  h += `<div class="small muted">卡住了？試試「💡 提示」逐步解鎖，或對照上方的「萬用 5 步驟 SOP」。</div>`;
+  out.innerHTML = h;
+}
+
+function runQuestion(q, card, silent) {
+  const ta = $("textarea", card);
+  const res = evaluateUserCode(ta.value, q);
+  if (!silent) {
+    state.attempts[q.id] = (state.attempts[q.id] || 0) + 1;
+    if (!res.empty) state.status[q.id] = res.pass ? "pass" : "fail";
+    state.codes[q.id] = ta.value;
+    saveState(true);
+  }
+  renderOutput(card, q, res);
+  updateAttempts(card, q);
+  updateProgress();
+  if (!silent) toast(res.pass ? `第 ${q.id} 題過關 🎉` : res.empty ? "請先輸入程式碼" : `第 ${q.id} 題還需要修正`);
+}
+
+function updateAttempts(card, q) {
+  const n = state.attempts[q.id] || 0;
+  const st = state.status[q.id];
+  $(".js-att", card).textContent = n ? `作答 ${n} 次｜${st === "pass" ? "✅ 已過關" : st === "fail" ? "🔴 待修正" : "未批改"}` : "";
+}
+
+function updateProgress() {
+  const done = QUESTIONS.filter(q => state.status[q.id] === "pass").length;
+  $("#progFill").style.width = (done / QUESTIONS.length * 100) + "%";
+  $("#progText").textContent = `已完成 ${done} / ${QUESTIONS.length} 題`;
+  $$("#capsules .cap").forEach(b => {
+    const id = +b.dataset.id;
+    b.classList.toggle("pass", state.status[id] === "pass");
+    b.classList.toggle("fail", state.status[id] === "fail");
+    b.classList.toggle("cur", id === state.lastQ);
+  });
+  const sel = $("#jumpSel");
+  Array.from(sel.options).forEach(o => {
+    const id = +o.value; if (!id) return;
+    const q = QUESTIONS.find(x => x.id === id);
+    o.textContent = `${state.status[id] === "pass" ? "✅" : state.status[id] === "fail" ? "🔴" : "⚪"} 第 ${id} 題｜${q.title.slice(0, 18)}`;
+  });
+  applyFilter();
+}
+
+function applyFilter() {
+  const wrongOnly = state.filter === "wrong";
+  $("#fltAll").classList.toggle("on", !wrongOnly);
+  $("#fltWrong").classList.toggle("on", wrongOnly);
+  let shown = 0;
+  QUESTIONS.forEach(q => {
+    const card = $("#q-" + q.id);
+    const hide = wrongOnly && state.status[q.id] !== "fail";
+    card.classList.toggle("hidden", hide);
+    if (!hide) shown++;
+  });
+  let note = $("#filterNote");
+  if (wrongOnly && !shown) {
+    if (!note) { note = document.createElement("div"); note.id = "filterNote"; note.className = "callout green"; $("#questions").prepend(note); }
+    note.textContent = "🎉 目前沒有待修正的錯題！切回「全部題目」繼續挑戰吧。";
+  } else if (note) note.remove();
+}
+
+function jumpTo(id) {
+  const card = $("#q-" + id);
+  if (!card) return;
+  if (card.classList.contains("hidden")) { state.filter = "all"; applyFilter(); }
+  const top = card.getBoundingClientRect().top + window.scrollY - ($("#topbar").offsetHeight + 8);
+  window.scrollTo({ top, behavior: "smooth" });
+  state.lastQ = id; saveState(); updateProgress();
+}
+
+/* ==========================================================================
+   九、編輯器：快捷鍵與手機符號列
+   ========================================================================== */
+function insertAtCursor(ta, text, caret) {
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  if (typeof ta.setRangeText === "function") ta.setRangeText(text, s, e, "end");
+  else ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+  const pos = s + (caret === undefined ? text.length : caret);
+  ta.selectionStart = ta.selectionEnd = pos;
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function bindEditor(ta, q, card) {
+  ta.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" && (ev.shiftKey || ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); runQuestion(q, card); return; }
+    if (ev.key === "Tab" && !ev.altKey && !ev.ctrlKey) {
+      ev.preventDefault();
+      if (ev.shiftKey) {
+        const s = ta.selectionStart, ls = ta.value.lastIndexOf("\n", s - 1) + 1;
+        const lead = ta.value.slice(ls).match(/^ {1,4}/);
+        if (lead) { ta.setSelectionRange(ls, ls + lead[0].length); insertAtCursor(ta, "", 0); ta.selectionStart = ta.selectionEnd = Math.max(ls, s - lead[0].length); }
+      } else insertAtCursor(ta, "    ");
+      return;
+    }
+    if (ev.key === "Enter" && !ev.isComposing && ev.keyCode !== 229) {
+      ev.preventDefault();
+      const s = ta.selectionStart, ls = ta.value.lastIndexOf("\n", s - 1) + 1;
+      const cur = ta.value.slice(ls, s);
+      let ind = (cur.match(/^[ \t]*/) || [""])[0];
+      const codePart = cur.replace(/#.*$/, "").trimEnd();
+      if (/:$/.test(codePart)) ind += "    ";
+      insertAtCursor(ta, "\n" + ind);
+    }
+  });
+  ta.addEventListener("input", () => { state.codes[q.id] = ta.value; saveState(); });
+  ta.addEventListener("focus", () => { $(".cell", card).classList.add("focus"); state.lastQ = q.id; saveState(); updateProgress(); });
+  ta.addEventListener("blur", () => $(".cell", card).classList.remove("focus"));
+  $$(".symbar button", card).forEach(b => {
+    b.addEventListener("pointerdown", e => e.preventDefault());   // 保持鍵盤不收起
+    b.addEventListener("mousedown", e => e.preventDefault());
+    b.addEventListener("click", () => { const s = SYMBOLS[+b.dataset.sym]; ta.focus(); insertAtCursor(ta, s.ins, s.caret); });
+  });
+}
+
+/* ==========================================================================
+   十、初始化
+   ========================================================================== */
+function init() {
+  // 題號膠囊與跳題選單
+  $("#capsules").innerHTML = QUESTIONS.map(q => `<button type="button" class="cap" data-id="${q.id}" title="${escapeHtml(q.title)}">${q.id}</button>`).join("");
+  $("#jumpSel").innerHTML = `<option value="">🔎 快速跳題…</option>` + QUESTIONS.map(q => `<option value="${q.id}"></option>`).join("");
+  $$("#capsules .cap").forEach(b => b.addEventListener("click", () => jumpTo(+b.dataset.id)));
+  $("#jumpSel").addEventListener("change", e => { if (e.target.value) jumpTo(+e.target.value); e.target.value = ""; });
+
+  // 題目卡片
+  $("#questions").innerHTML = QUESTIONS.map(cardHtml).join("");
+  QUESTIONS.forEach(q => {
+    const card = $("#q-" + q.id);
+    const ta = $("textarea", card);
+    ta.value = state.codes[q.id] || "";
+    bindEditor(ta, q, card);
+    $(".js-run", card).addEventListener("click", () => runQuestion(q, card));
+    $(".js-hint", card).addEventListener("click", () => { state.hints[q.id] = Math.min(q.hints.length, (state.hints[q.id] || 0) + 1); saveState(); renderHints(card, q); });
+    $(".js-sol", card).addEventListener("click", () => { const s = $(".solution", card); s.hidden = !s.hidden; });
+    $(".js-clear", card).addEventListener("click", () => { if (!ta.value || confirm(`確定清空第 ${q.id} 題的程式碼？`)) { ta.value = ""; state.codes[q.id] = ""; saveState(); ta.focus(); } });
+    const pv = $(".filepreview", card), pb = $(".js-preview", card);
+    const setPv = (on) => { pv.classList.toggle("on", on); pb.textContent = on ? "🙈 收合虛擬檔案內容" : "👁️ 檢視虛擬檔案內容"; };
+    setPv(!!state.previewOpen[q.id]);
+    pb.addEventListener("click", () => { state.previewOpen[q.id] = !pv.classList.contains("on"); setPv(state.previewOpen[q.id]); saveState(); });
+    renderHints(card, q);
+    updateAttempts(card, q);
+    if (state.status[q.id] && ta.value.trim()) runQuestion(q, card, true);   // 重新顯示上次的批改結果（不加作答次數）
+  });
+
+  // 總複習面板：收合與分頁
+  const rv = $("#review");
+  const setRv = (c) => { rv.classList.toggle("collapsed", c); $("#rvToggleTxt").textContent = c ? "點我展開 ▼" : "點我收合 ▲"; $("#rvHead").setAttribute("aria-expanded", String(!c)); };
+  setRv(!!state.reviewCollapsed);
+  const toggleRv = () => { state.reviewCollapsed = !rv.classList.contains("collapsed"); setRv(state.reviewCollapsed); saveState(); };
+  $("#rvHead").addEventListener("click", toggleRv);
+  $("#rvHead").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRv(); } });
+  const setTab = (id) => { $$(".rv-tabs button").forEach(b => b.classList.toggle("on", b.dataset.pane === id)); $$(".rv-pane").forEach(p => p.classList.toggle("on", p.id === id)); };
+  setTab(state.reviewTab || "pane1");
+  $$(".rv-tabs button").forEach(b => b.addEventListener("click", () => { state.reviewTab = b.dataset.pane; setTab(b.dataset.pane); saveState(); }));
+
+  // 逐符號顯微鏡互動
+  $$("#anatomy span").forEach(sp => {
+    const show = () => { $$("#anatomy span").forEach(x => x.classList.remove("on")); sp.classList.add("on"); $("#anatomyExplain").textContent = "🔬 " + sp.dataset.exp; };
+    sp.addEventListener("click", show); sp.addEventListener("mouseenter", show);
+  });
+
+  // 篩選
+  $("#fltAll").addEventListener("click", () => { state.filter = "all"; saveState(); applyFilter(); });
+  $("#fltWrong").addEventListener("click", () => { state.filter = "wrong"; saveState(); applyFilter(); });
+
+  // 匯出／重設
+  $("#btnExport").addEventListener("click", () => {
+    const data = { exportedAt: new Date().toISOString(), key: LS_KEY, summary: QUESTIONS.map(q => ({ id: q.id, title: q.title, status: state.status[q.id] || "未作答", attempts: state.attempts[q.id] || 0 })), state };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "py_ds_final_exam_progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast("已匯出學習進度 JSON");
+  });
+  $("#btnReset").addEventListener("click", () => {
+    if (!confirm("確定要重設全部學習進度嗎？\n（所有程式碼草稿、過關紀錄、作答次數都會清除，無法復原）")) return;
+    if (!confirm("再次確認：真的要全部清除？")) return;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    state = defaultState();
+    location.reload();
+  });
+
+  // 記住目前停留的題目
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { const id = +en.target.dataset.id; if (id !== state.lastQ) { state.lastQ = id; saveState(); updateProgress(); } } });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    $$(".q-card").forEach(c => io.observe(c));
+  }
+
+  updateProgress();
+  if (state.lastQ && state.lastQ > 1) setTimeout(() => jumpTo(state.lastQ), 120);
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+/* ==========================================================================
+   十一、行動端 UX 升級模組（獨立 IIFE）
+   Sticky 導覽列整合／講義⇄刷題雙模式／快速跳題與上下題／浮動小抄抽屜
+   ※ 不改動題庫與批改引擎；僅以「掛鉤」包裝 updateProgress / jumpTo。
+   ========================================================================== */
+(function initMobileUXUpgrade() {
+  const MODE_KEY = "py_ds_ux_mode";
+  const qs = (s, r) => (r || document).querySelector(s);
+  const qsa = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const topbar = qs("#topbar"), review = qs("#review"), questions = qs("#questions");
+  const row1 = topbar && qs(".row1", topbar), tbBtns = topbar && qs(".tb-btns", topbar);
+  if (!topbar || !review || !questions || !row1 || !tbBtns || typeof QUESTIONS === "undefined") return;
+
+  /* ---------- 1. Sticky Top Bar 整合（沿用既有 #topbar，不新增第二條） ---------- */
+  topbar.classList.add("ux-topbar");
+  const modeSw = document.createElement("div");
+  modeSw.className = "ux-modesw";
+  modeSw.setAttribute("role", "group");
+  modeSw.setAttribute("aria-label", "閱讀模式切換");
+  modeSw.innerHTML = `<button type="button" class="ux-mode-btn" data-mode="review" aria-pressed="false">📖 總複習講義</button>`
+    + `<button type="button" class="ux-mode-btn" data-mode="practice" aria-pressed="false">⌨️ 實戰刷題 (${QUESTIONS.length}題)</button>`;
+  const brand = qs(".brand", row1);
+  if (brand && brand.nextSibling) row1.insertBefore(modeSw, brand.nextSibling); else row1.insertBefore(modeSw, row1.firstChild);
+  const brk = document.createElement("div");
+  brk.className = "ux-break";
+  brk.setAttribute("aria-hidden", "true");
+  tbBtns.appendChild(brk);
+
+  /* ---------- 4. 小抄抽屜 DOM（先建立，供模式切換控制 FAB 顯示） ---------- */
+  const fab = document.createElement("button");
+  fab.type = "button";
+  fab.className = "ux-fab";
+  fab.setAttribute("aria-label", "開啟考場小抄");
+  fab.setAttribute("aria-haspopup", "dialog");
+  fab.setAttribute("aria-expanded", "false");
+  fab.innerHTML = `<span class="ux-fab-ico" aria-hidden="true">💡</span><span class="ux-fab-txt">小抄</span>`;
+  const scrim = document.createElement("div");
+  scrim.className = "ux-scrim";
+  scrim.setAttribute("aria-hidden", "true");
+  const sheet = document.createElement("section");
+  sheet.className = "ux-sheet";
+  sheet.setAttribute("role", "dialog");
+  sheet.setAttribute("aria-modal", "true");
+  sheet.setAttribute("aria-label", "考場快速小抄");
+  sheet.setAttribute("aria-hidden", "true");
+  sheet.innerHTML = `<div class="ux-sheet-grip" aria-hidden="true"></div>
+    <div class="ux-sheet-head">
+      <div class="ux-sheet-top"><span class="ux-sheet-title">💡 考場快速小抄</span><button type="button" class="ux-sheet-close">✕ 回到寫程式</button></div>
+      <div class="ux-sheet-tabs" role="tablist">
+        <button type="button" class="ux-sheet-tab" role="tab" data-tab="steps" aria-selected="true">🧭 1-2-3-4-5 解題步驟</button>
+        <button type="button" class="ux-sheet-tab" role="tab" data-tab="paths" aria-selected="false">📂 C 槽路徑規則</button>
+      </div>
+    </div>
+    <div class="ux-sheet-body"><div class="ux-sheet-pane" data-pane="steps" role="tabpanel"></div><div class="ux-sheet-pane" data-pane="paths" role="tabpanel" hidden></div></div>`;
+  sheet.inert = true;
+  document.body.appendChild(fab);
+  document.body.appendChild(scrim);
+  document.body.appendChild(sheet);
+  const closeBtn = qs(".ux-sheet-close", sheet), sheetBody = qs(".ux-sheet-body", sheet);
+
+  // 資料單一來源：直接深層複製原講義節點，並清除所有 id 避免重複
+  const stripIds = (node) => { node.removeAttribute("id"); qsa("[id]", node).forEach(el => el.removeAttribute("id")); return node; };
+  const stepsSrc = qs("#pane2");
+  const pathSrc = qsa("#pane1 details.fold").find(d => { const s = qs("summary", d); return s && /C\s*槽路徑/.test(s.textContent); });
+  const stepsPane = qs('[data-pane="steps"]', sheet), pathsPane = qs('[data-pane="paths"]', sheet);
+  if (stepsSrc) { const c = stripIds(stepsSrc.cloneNode(true)); c.className = "ux-sheet-clone"; stepsPane.appendChild(c); }
+  else stepsPane.innerHTML = `<p class="small muted">（找不到原講義的「萬用 5 步驟 SOP」區塊）</p>`;
+  if (pathSrc) { const c = stripIds(pathSrc.cloneNode(true)); c.open = true; pathsPane.appendChild(c); }
+  else pathsPane.innerHTML = `<p class="small muted">（找不到原講義的「C 槽路徑清冊」區塊）</p>`;
+
+  /* ---------- 2. 雙模式切換（只切換 CSS 類別，不重建 DOM） ---------- */
+  const practiceEls = () => [questions, qs("#jumpSel"), qs("#capsules"), qs(".filter-sw", topbar), brk, fab];
+  const hasProgress = Object.keys(state.status || {}).length > 0 || (state.lastQ || 1) > 1;
+  let storedMode = null;
+  try { storedMode = localStorage.getItem(MODE_KEY); } catch (e) {}
+  let mode = (storedMode === "review" || storedMode === "practice") ? storedMode : (hasProgress ? "practice" : "review");
+  const scrollMem = { review: null, practice: null };
+  let ready = false, sheetOpen = false;
+
+  function expandReview() {
+    if (review.classList.contains("collapsed")) { const h = qs("#rvHead"); if (h) h.click(); }
+  }
+  function applyMode(next, opts) {
+    opts = opts || {};
+    if (!opts.initial && next !== mode) scrollMem[mode] = window.scrollY;
+    mode = next;
+    const isP = next === "practice";
+    review.classList.toggle("ux-mode-hidden", isP);
+    practiceEls().forEach(el => { if (el) el.classList.toggle("ux-mode-hidden", !isP); });
+    qsa(".ux-mode-btn", modeSw).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === next)));
+    try { localStorage.setItem(MODE_KEY, next); } catch (e) {}
+    if (!isP && sheetOpen) closeSheet(false);
+    if (ready && !isP) expandReview();
+    if (!opts.initial) {
+      const y = scrollMem[next];
+      window.scrollTo({ top: y == null ? 0 : y, behavior: "auto" });
+      if (isP) setTimeout(() => window.dispatchEvent(new Event("resize")), 30);   // 讓 Canvas 圖表依可見寬度重繪
+    }
+  }
+  modeSw.addEventListener("click", e => {
+    const b = e.target.closest(".ux-mode-btn");
+    if (b && b.dataset.mode !== mode) applyMode(b.dataset.mode);
+  });
+  applyMode(mode, { initial: true });
+
+  /* ---------- 3. 快速跳題與上一題／下一題 ---------- */
+  let lockId = 0, lockUntil = 0;
+  function goTo(id) {
+    id = +id;
+    const card = document.getElementById("q-" + id);
+    if (!card) return;
+    if (mode !== "practice") applyMode("practice");
+    if (card.classList.contains("hidden")) { state.filter = "all"; saveState(); applyFilter(); }   // 受錯題篩選隱藏 → 先展開
+    lockId = id; lockUntil = Date.now() + 1200;
+    state.lastQ = id; saveState();
+    updateProgress();
+    card.style.scrollMarginTop = (topbar.offsetHeight + 12) + "px";
+    try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { card.scrollIntoView(true); }
+  }
+  function uxSync() {
+    const sel = qs("#jumpSel");
+    if (!sel) return;
+    Array.prototype.forEach.call(sel.options, o => {
+      const id = +o.value; if (!id) return;
+      const q = QUESTIONS.find(x => x.id === id); if (!q) return;
+      const t = String(q.title);
+      o.textContent = `${state.status[id] === "pass" ? "✅" : "⬜"} 第 ${id} 題：${t.length > 18 ? t.slice(0, 18) + "…" : t}`;
+    });
+    const cur = Date.now() < lockUntil ? lockId : state.lastQ;
+    if (cur && qs(`option[value="${cur}"]`, sel)) sel.value = String(cur);
+  }
+  // 掛鉤：既有 updateProgress（批改過關／載入時呼叫）結束後同步 ✅⬜ 與選中值
+  const _uxOrigUpdateProgress = updateProgress;
+  updateProgress = function () { const r = _uxOrigUpdateProgress.apply(this, arguments); try { uxSync(); } catch (e) {} return r; };
+  // 掛鉤：既有 jumpTo（題號膠囊、載入還原）改走統一跳題函式；講義模式下只記錄不捲動
+  jumpTo = function (id) {
+    if (mode !== "practice") { if (state.lastQ !== +id) { state.lastQ = +id; saveState(); } return; }
+    goTo(id);
+  };
+  // 攔截 #jumpSel 的 change（捕獲階段），保留選中值並走統一跳題函式
+  document.addEventListener("change", e => {
+    if (!e.target || e.target.id !== "jumpSel") return;
+    e.stopImmediatePropagation();
+    if (e.target.value) goTo(+e.target.value);
+  }, true);
+  function buildQNav() {
+    const ids = QUESTIONS.map(q => q.id), n = ids.length;
+    ids.forEach((id, i) => {
+      const card = document.getElementById("q-" + id);
+      if (!card || qs(".ux-qnav", card)) return;
+      const nav = document.createElement("nav");
+      nav.className = "ux-qnav";
+      nav.setAttribute("aria-label", `第 ${id} 題導覽`);
+      nav.innerHTML = `<button type="button" class="ux-qnav-btn" data-go="${i > 0 ? ids[i - 1] : ""}"${i === 0 ? " disabled" : ""}>⬅️ 上一題</button>`
+        + `<span class="ux-qnav-pos">第 ${i + 1} / ${n} 題</span>`
+        + `<button type="button" class="ux-qnav-btn" data-go="${i < n - 1 ? ids[i + 1] : ""}"${i === n - 1 ? " disabled" : ""}>下一題 ➡️</button>`;
+      card.appendChild(nav);
+    });
+    questions.addEventListener("click", e => {
+      const b = e.target.closest(".ux-qnav-btn");
+      if (b && !b.disabled && b.dataset.go) goTo(+b.dataset.go);
+    });
+  }
+
+  /* ---------- 4. 小抄抽屜：開關、分頁、焦點與游標還原 ---------- */
+  let savedFocus = null, pendingFocus = null, lastTA = null;
+  const isTextField = el => el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && /^(text|search|url|tel|password|email|number)$/i.test(el.type)));
+  function snap(el) {
+    if (!el) return null;
+    const s = { el, t: Date.now() };
+    if (isTextField(el)) {
+      try { s.start = el.selectionStart; s.end = el.selectionEnd; s.dir = el.selectionDirection; } catch (e) {}
+      s.scrollTop = el.scrollTop; s.scrollLeft = el.scrollLeft; s.isText = true;
+    }
+    return s;
+  }
+  const useful = s => !!(s && s.el && s.el !== document.body && s.el !== document.documentElement && s.el !== fab && !sheet.contains(s.el) && document.contains(s.el));
+  document.addEventListener("focusout", e => { const t = e.target; if (t && t.matches && t.matches("textarea.code-in")) lastTA = snap(t); }, true);
+  fab.addEventListener("pointerdown", () => { pendingFocus = snap(document.activeElement); });
+  function setSheetTab(name) {
+    qsa(".ux-sheet-tab", sheet).forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    qsa(".ux-sheet-pane", sheet).forEach(p => { p.hidden = p.dataset.pane !== name; });
+    sheetBody.scrollTop = 0;
+  }
+  function openSheet() {
+    if (sheetOpen) return;
+    let s = (useful(pendingFocus) && Date.now() - pendingFocus.t < 3000) ? pendingFocus : snap(document.activeElement);
+    if (!useful(s) && lastTA && Date.now() - lastTA.t < 1500) s = lastTA;
+    savedFocus = useful(s) ? s : snap(fab);
+    pendingFocus = null;
+    sheetOpen = true;
+    sheet.inert = false;
+    sheet.setAttribute("aria-hidden", "false");
+    scrim.classList.add("ux-open");
+    sheet.classList.add("ux-open");
+    fab.setAttribute("aria-expanded", "true");
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
+  function closeSheet(restore) {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    scrim.classList.remove("ux-open");
+    sheet.classList.remove("ux-open");
+    sheet.setAttribute("aria-hidden", "true");
+    fab.setAttribute("aria-expanded", "false");
+    const s = savedFocus; savedFocus = null;
+    if (restore !== false && s && s.el && document.contains(s.el) && s.el.offsetParent !== null) {
+      const y = window.scrollY;
+      try { s.el.focus({ preventScroll: true }); } catch (e) { s.el.focus(); }
+      if (s.isText && s.start != null) {
+        try { s.el.setSelectionRange(s.start, s.end, s.dir || "none"); } catch (e) {}
+        s.el.scrollTop = s.scrollTop || 0; s.el.scrollLeft = s.scrollLeft || 0;
+      }
+      if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+    } else if (sheet.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+    sheet.inert = true;
+  }
+  fab.addEventListener("click", openSheet);
+  scrim.addEventListener("click", () => closeSheet());
+  closeBtn.addEventListener("click", () => closeSheet());
+  qsa(".ux-sheet-tab", sheet).forEach(b => b.addEventListener("click", () => setSheetTab(b.dataset.tab)));
+  document.addEventListener("keydown", e => {
+    if (!sheetOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSheet(); return; }
+    if (e.key === "Tab") {   // 焦點留在抽屜內
+      const f = qsa('button:not([disabled]), summary, a[href], [tabindex]:not([tabindex="-1"])', sheet).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // 手機虛擬鍵盤：以 visualViewport 偵測，將 FAB 縮小並貼在鍵盤上緣右側角落
+  const vv = window.visualViewport;
+  if (vv) {
+    const onVV = () => {
+      const ae = document.activeElement;
+      const editing = ae && /^(TEXTAREA|INPUT|SELECT)$/.test(ae.tagName);
+      const kb = window.innerHeight - vv.height - vv.offsetTop;
+      if (editing && kb > 120 && (vv.scale || 1) < 1.05) { fab.classList.add("ux-fab-kb"); fab.style.bottom = Math.round(kb + 10) + "px"; }
+      else { fab.classList.remove("ux-fab-kb"); fab.style.bottom = ""; }
+    };
+    vv.addEventListener("resize", onVV);
+    vv.addEventListener("scroll", onVV);
+    document.addEventListener("focusin", () => setTimeout(onVV, 60));
+    document.addEventListener("focusout", () => setTimeout(onVV, 60));
+  }
+
+  /* ---------- 既有 init() 之後：注入每題導覽、展開講義、首次同步 ---------- */
+  document.addEventListener("DOMContentLoaded", () => {
+    buildQNav();
+    ready = true;
+    if (mode === "review") expandReview();
+    uxSync();
+  });
+})();
+</script>
+<!-- CHECKPOINT: ENGINES_AND_UI_DONE -->
+</body>
+</html>
