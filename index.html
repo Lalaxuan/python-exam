@@ -250,7 +250,7 @@ textarea.code-in:focus{border-color:#1976D2;background:#FBFBFB}
   <div class="wrap">
     <div class="row1">
       <div class="brand">🐍 Python資料科學導論・期末衝刺 Notebook</div>
-      <div class="prog"><div class="progbar"><i id="progFill"></i></div><span id="progText">已完成 0 / 20 題</span></div>
+      <div class="prog"><div class="progbar"><i id="progFill"></i></div><span id="progText">已完成 0 / 23 題</span></div>
       <div class="tb-btns">
         <span class="filter-sw" role="group" aria-label="篩選">
           <button type="button" id="fltAll" class="on">全部題目</button>
@@ -526,7 +526,7 @@ plt.show()                                         <span class="c"># 最後一�
 <!-- CHECKPOINT: REVIEW_PANEL_DONE -->
 
 <!-- ================= 實戰題庫（由 JS 渲染） ================= -->
-<section id="questions" aria-label="20 題考場實戰題庫"></section>
+<section id="questions" aria-label="23 題考場實戰題庫"></section>
 <div class="footer">資料來源：parsed_docs/ 課程轉檔教材（陳祥輝老師 1151 Python資料科學導論）｜本頁完全離線運作，進度儲存在瀏覽器 localStorage（py_ds_final_exam_v1）</div>
 </main>
 <div class="toast" id="toast"></div>
@@ -634,7 +634,15 @@ print(result)` }
     paths: [],
     rules: [
       { re: /\[\s*0\s*,\s*0\s*,\s*1\s*,\s*0\s*,\s*1\s*,\s*1\s*,\s*0\s*,\s*2\s*,\s*3\s*,\s*0\s*,\s*1\s*,\s*1\s*\]/, msg: "請先把題目給的資料 [0, 0, 1, 0, 1, 1, 0, 2, 3, 0, 1, 1] 建立成串列。" },
-      { any: [/in\s*[\[\(\{]\s*0\s*,\s*1\s*[\]\)\}]/, /in\s*[\[\(\{]\s*1\s*,\s*0\s*[\]\)\}]/, /==\s*0[\s\S]*?(elif|or)[\s\S]*?==\s*1/, /<\s*2\b|<=\s*1\b/, /in\s+range\s*\(\s*2\s*\)/], msg: "還沒有把 2、3 這種「非 0、1」的資料去除。可以用 if x in [0, 1] : 先篩選。" },
+      { test: (c) => {
+          // ① x in [0, 1] / (1, 0) / {0, 1}、range(2)、x < 2、0 <= x <= 1
+          if ([/in\s*[\[\(\{]\s*0\s*,\s*1\s*[\]\)\}]/, /in\s*[\[\(\{]\s*1\s*,\s*0\s*[\]\)\}]/, /<\s*2\b|<=\s*1\b/, /in\s+range\s*\(\s*2\s*\)/].some(r => r.test(c))) return true;
+          // ②③④ 0、1 都各自有明確的 == 判斷（if/elif 先後不拘、或兩個獨立 if、或 x == 0 or x == 1）
+          if (/(^|[^=!<>])==\s*0(?![\d.])/.test(c) && /(^|[^=!<>])==\s*1(?![\d.])/.test(c)) return true;
+          // ⑤ 字典對照表 {0: "女生", 1: "男生"} 搭配 if x in 對照表 / .keys()
+          if (/\{\s*[01]\s*:[^{}]*,\s*[01]\s*:[^{}]*\}/.test(c) && /\bif\s+\w+\s+in\s+\w+(\s*\.\s*keys\s*\(\s*\))?/.test(c)) return true;
+          return false;
+        }, msg: "還沒有把 2、3 這種「非 0、1」的資料去除。可以用 if x in [0, 1] :、或 if x == 0 : … elif x == 1 : …、或對照表 {0: \"女生\", 1: \"男生\"} 搭配 if x in 對照表 :。" },
       { re: /["']女生["']/, msg: "結果中需要出現字串 \"女生\"。" },
       { re: /["']男生["']/, msg: "結果中需要出現字串 \"男生\"。" },
       { check: "containerOutsideLoop", kinds: ["list"], allowComp: true, msg: "需要一個在迴圈外建立的空串列並在迴圈內 .append()，或直接用串列生成式 [ ... for x in lst if ... ]。" },
@@ -906,7 +914,7 @@ print(f"共 {n} 列")` }
     { test: (c) => H.accumInLoop(c, "num").length > 0, msg: "計數器 n = 0 寫在 for 迴圈裡面，每讀一列就歸零，最後永遠印「共 1 列」。請移到 with/for 的上方。" },
     { test: (c) => /open\s*\([^)]*["']w/.test(c), msg: "你用寫入模式 \"w\" 開檔！\"w\" 會先把檔案「清空」再寫入，原本內容全部消失。讀檔請用 mode=\"rt\"。" },
     { test: (c) => /open\s*\(/.test(c) && !/encoding\s*=/.test(c), msg: "open() 沒有指定 encoding。學校電腦預設 cp950，讀 UTF-8 中文檔可能出現 UnicodeDecodeError: 'cp950' codec can't decode…。加上 encoding=\"utf-8\"。" },
-    { test: (c) => /=\s*open\s*\(/.test(c) && !/\.close\s*\(\s*\)/.test(c) && !/with\s+open/.test(c), msg: "用 變數 = open(...) 的傳統寫法時，最後要記得 變數.close()（老師的【方法一】）。或改用 with open(...) as inpf : 自動關檔。" },
+    { fatal: false, test: (c) => /=\s*open\s*\(/.test(c) && !/\.close\s*\(\s*\)/.test(c) && !/with\s+open/.test(c), msg: "用 變數 = open(...) 的傳統寫法時，最後要記得 變數.close()（老師的【方法一】）。或改用 with open(...) as inpf : 自動關檔。" },
     { test: (c) => /\.readlines\s*\(\s*\)\s*\.\s*strip/.test(c), msg: "readlines() 回傳的是 list，list 沒有 strip() 方法 → AttributeError: 'list' object has no attribute 'strip'。要在 for 迴圈裡對「每一列」strip。" }
   ],
   mockResult: { console: R`第 1 列 : Python好好玩_001
@@ -1044,7 +1052,7 @@ print(fnames[___])` }
   },
   diagnostics: [
     { test: (c) => /\+\s*r?["']\*\.csv/.test(c), msg: "path + r\"*.csv\" 少了中間的反斜線，會變成搜尋「AirQty(201604)*.csv」這種檔名，結果是 0 個檔案。要寫 path + r\"\\*.csv\"。" },
-    { test: (c) => /glob\s*\.\s*glob\s*\(\s*\w+\s*\)/.test(c), msg: "glob.glob(path) 沒有加樣式，只會回傳資料夾本身 ['C:\\\\Data\\\\PyData\\\\AirQty(201604)']（1 個）。要加 + r\"\\*.csv\"。" },
+    { test: (c) => [...c.matchAll(/glob\s*\.\s*glob\s*\(\s*(\w+)\s*\)/g)].some(m => !new RegExp("^[ \\t]*" + m[1] + "\\s*=[^\\n]*\\*", "m").test(c)), msg: "glob.glob(path) 沒有加樣式，只會回傳資料夾本身 ['C:\\\\Data\\\\PyData\\\\AirQty(201604)']（1 個）。要加 + r\"\\*.csv\"。" },
     { test: (c) => /glob\s*\.\s*glob/.test(c) && !/^\s*(import\s+[\w\s,]*\bglob\b|from\s+glob)/m.test(c), msg: "用了 glob.glob 但沒有 import glob → NameError: name 'glob' is not defined。" },
     { test: (c) => /\[\s*1\s*\]/.test(c) && !/\[\s*0\s*\]/.test(c), msg: "Python 索引從 0 開始，fnames[1] 是「第二個」檔案（04-02）。第一個是 fnames[0]。" },
     { test: (c) => /["'][Cc]:[\\/][^"']*["']/.test(c) && /\bfnames\s*=\s*["']/.test(c), msg: "fnames 應該是 glob 搜尋回來的 list，不是自己打的字串。" }
@@ -1208,7 +1216,7 @@ with open(r"C:\Data\news_list.pickle", mode="___") as outf :
     { test: (c) => /pickle/.test(c) && /open\s*\([^)]*pickle[^)]*["']w[t]?["']/.test(c), msg: "用文字模式 \"w\"/\"wt\" 開 pickle 檔，dump 時會出現 TypeError: write() argument must be str, not bytes。改成 mode=\"bw\"。" },
     { test: (c) => H.accumInLoop(c, "list").length > 0, msg: "news_list = list() 寫在 for 裡面，每讀一篇就清空，最後只剩 1 篇。請移到 for 上方。" },
     { test: (c) => /append\s*\(\s*open\s*\([^()]*(\([^()]*\)[^()]*)*\)\s*\)/.test(c) && !/\.read\s*\(/.test(c), msg: "append(open(...)) 放進去的是「檔案物件」而不是內容。要接 .read()：open(...).read()。" },
-    { test: (c) => /open\s*\(\s*fn/.test(c) && !/errors\s*=\s*["']ignore["']/.test(c), msg: "（提醒）部分新聞檔含無法以 utf-8 解碼的位元組，老師加了 errors=\"ignore\" 避免 UnicodeDecodeError 中斷整個迴圈。" },
+    { fatal: false, test: (c) => /open\s*\(\s*fn/.test(c) && !/errors\s*=\s*["']ignore["']/.test(c), msg: "（提醒）部分新聞檔含無法以 utf-8 解碼的位元組，老師加了 errors=\"ignore\" 避免 UnicodeDecodeError 中斷整個迴圈。" },
     { test: (c) => /\*\*/.test(c) && !/recursive\s*=\s*True/.test(c), msg: "有 ** 卻沒有 recursive=True，子資料夾的新聞不會被找到，篇數會變少。" }
   ],
   mockResult: { console: R`170`, file: { path: R`C:\Data\news_list.pickle`, binary: true, content: R`(二進位序列檔，無法以記事本閱讀)
@@ -1273,13 +1281,13 @@ print(airQty[___"SiteName", "County", "PSI"___].head(___))` }
       { re: /read_csv\s*\(/, msg: "請用 pd.read_csv(...) 讀入 csv。" },
       { any: [/encoding\s*=\s*["']utf[-_]?8(-sig)?["']/i, /read_csv\s*\(\s*\w+\s*\)/, /read_csv\s*\(\s*r?["'][^"']+["']\s*\)/], msg: "UTF8 檔請用 encoding=\"utf-8\"。" },
       { re: /\.shape\b(?!\s*\()/, msg: "要印出 .shape（屬性，不加括號）。" },
-      { re: /\[\s*\[\s*["']SiteName["']\s*,\s*["']County["']\s*,\s*["']PSI["']\s*\]\s*\]/, msg: "選多個欄位要用雙層中括號：airQty[[\"SiteName\", \"County\", \"PSI\"]]（欄名大小寫要和檔案一致）。" },
+      { test: (c) => H.hasMultiCol(c, ["SiteName", "County", "PSI"]), msg: "選多個欄位要用雙層中括號：airQty[[\"SiteName\", \"County\", \"PSI\"]]（三個欄名都要有、大小寫要和檔案一致，順序不拘；也可用 airQty.loc[:, [...]] 或先 cols = [...] 再 airQty[cols]）。" },
       { any: [/\.head\s*\(\s*3\s*\)/, /\.iloc\s*\[\s*:\s*3/, /\[\s*:\s*3\s*\]/], msg: "只要前 3 列：.head(3)。" }
     ]
   },
   diagnostics: [
     { test: (c) => /encoding\s*=\s*["'](cp950|big5|ms950)["']/i.test(c), msg: "這個檔是 UTF8 版，用 cp950 讀會出現 UnicodeDecodeError: 'cp950' codec can't decode byte…。檔名有 _UTF8 就用 encoding=\"utf-8\"。" },
-    { test: (c) => /\[\s*["']SiteName["']\s*,\s*["']County["']/.test(c) && !/\[\s*\[\s*["']SiteName/.test(c), msg: "airQty[\"SiteName\", \"County\", \"PSI\"] 只有一層中括號，pandas 會把它當成一個叫 ('SiteName','County','PSI') 的欄名 → KeyError。要寫成雙層 [[ ... ]]。" },
+    { test: (c) => H.singleBracketMulti(c, ["SiteName", "County", "PSI"]), msg: "airQty[\"SiteName\", \"County\", \"PSI\"] 只有一層中括號，pandas 會把它當成一個叫 ('SiteName','County','PSI') 的欄名 → KeyError。要寫成雙層 [[ ... ]]。" },
     { test: (c) => /\.shape\s*\(\s*\)/.test(c), msg: "shape 是屬性不是方法，加括號會出現 TypeError: 'tuple' object is not callable。寫 airQty.shape 就好。" },
     { test: (c) => /\bpd\./.test(c) && !/import\s+pandas\s+as\s+pd/.test(c), msg: "用了 pd. 卻沒有 import pandas as pd → NameError: name 'pd' is not defined。" },
     { test: (c) => /["'](sitename|county|psi)["']/.test(c), msg: "欄名大小寫要和檔案完全一致：SiteName、County、PSI，否則 KeyError。" }
@@ -1328,17 +1336,18 @@ print(result[["SiteName", "County", "SO2", "O3"]])` }
       { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
       { any: [/["']SO2["']\s*\]\s*<=\s*1\.2\b/, /SO2\s*<=\s*1\.2\b/, /1\.2\s*>=\s*\w+\s*\[\s*["']SO2/], msg: "條件一：SO2 小於等於 1.2（注意是 <=，麥寮剛好 1.2）。" },
       { any: [/["']O3["']\s*\]\s*>=\s*10\b/, /O3\s*>=\s*10\b/, /10(\.0)?\s*<=\s*\w+\s*\[\s*["']O3/], msg: "條件二：O3 大於等於 10（注意是 >=，麥寮剛好 10）。" },
-      { any: [/\)\s*&\s*\(/, /\.query\s*\(\s*["'][^"']*\b(and|&)\b/, /\.query\s*\(\s*["'][^"']*&/], msg: "兩個條件要用 & 連接，且每個條件前後加 ( )；或用 query(\"... and ...\")。" },
-      { re: /\[\s*\[\s*["']SiteName["']\s*,\s*["']County["']\s*,\s*["']SO2["']\s*,\s*["']O3["']\s*\]\s*\]/, msg: "最後只印出 4 欄：[[\"SiteName\", \"County\", \"SO2\", \"O3\"]]。" },
+      { any: [/\)\s*&\s*\(/, /\.query\s*\(\s*["'][^"']*\b(and|&)\b/, /\.query\s*\(\s*["'][^"']*&/, /(^|[^\w.])[A-Za-z_]\w*\s*&\s*[A-Za-z_]\w*(?![\w\[(.])/], msg: "兩個條件要用 & 連接，且每個條件前後加 ( )；或先存成變數 c1、c2 再寫 airQty[c1 & c2]；或用 query(\"... and ...\")。" },
+      { test: (c) => H.hasMultiCol(c, ["SiteName", "County", "SO2", "O3"]), msg: "最後只印出 4 欄：[[\"SiteName\", \"County\", \"SO2\", \"O3\"]]（四個欄名都要有、順序不拘；也可用 .loc[:, [...]] 或 cols = [...] 再 df[cols]）。" },
       { re: /print\s*\(/, msg: "要 print() 出篩選結果。" }
     ]
   },
   diagnostics: [
-    { test: (c) => /\]\s*(<=|>=|<|>)\s*[\d.]+\s+and\s+\w+\s*\[/.test(c) || /\)\s+and\s+\(/.test(c), msg: "兩個 Series 之間用 and 會出現 ValueError: The truth value of a Series is ambiguous。在 DataFrame 篩選中要用 &（且）、|（或）。" },
+    { test: (c) => /\]\s*(<=|>=|<|>)\s*[\d.]+\s+and\s+\w+\s*\[/.test(c) || /\)\s+and\s+\(/.test(c) || /\[\s*[A-Za-z_]\w*\s+(and|or)\s+[A-Za-z_]\w*\s*\]/.test(c), msg: "兩個 Series 之間用 and 會出現 ValueError: The truth value of a Series is ambiguous。在 DataFrame 篩選中要用 &（且）、|（或）。" },
     { test: (c) => /\]\s*<=\s*1\.2\s*&\s*\w+\s*\[/.test(c), msg: "沒有加括號：& 的優先權比 <= 高，Python 會先算 1.2 & airQty[\"O3\"] → TypeError。老師紅字：每個條件前後都要加上 ( )。" },
     { test: (c) => /["']SO2["']\s*\]\s*<\s*1\.2/.test(c) || /["']O3["']\s*\]\s*>\s*10\b/.test(c), msg: "用了 < 或 > 會把「剛好等於」的麥寮（SO2=1.2、O3=10.0）排除。題目是「小於等於／大於等於」→ <=、>=。" },
     { test: (c) => /=>|=</.test(c), msg: "Python 沒有 => 或 =< 運算子，會出現 SyntaxError。正確是 >= 與 <=（等號在後）。" },
-    { test: (c) => /\]\s*(<=|>=)\s*[\d.]+\s*\|\s*\(/.test(c) || /\)\s*\|\s*\(/.test(c), msg: "| 是「或」，會把只滿足一個條件的測站也選進來。題目是「且」→ 用 &。" }
+    { test: (c) => /\]\s*(<=|>=)\s*[\d.]+\s*\|\s*\(/.test(c) || /\)\s*\|\s*\(/.test(c), msg: "| 是「或」，會把只滿足一個條件的測站也選進來。題目是「且」→ 用 &。" },
+    { test: (c) => H.singleBracketMulti(c, ["SiteName", "County", "SO2", "O3"]), msg: "result[\"SiteName\", \"County\", \"SO2\", \"O3\"] 只有一層中括號，pandas 會把它當成一個叫 ('SiteName', 'County', 'SO2', 'O3') 的欄名 → KeyError。選多欄要寫雙層 [[ ... ]]。" }
   ],
   mockResult: { console: R`   SiteName County  SO2    O3
 0        麥寮    雲林縣  1.2  10.0
@@ -1407,7 +1416,7 @@ print(airQty["CO"].___())` }
   diagnostics: [
     { test: (c) => /\.(mean|median|max|min)\b(?!\s*\()/.test(c), msg: "方法後面忘了加括號（例如 .mean），印出來會是 <bound method Series.mean of …> 而不是數字。要寫 .mean()。" },
     { test: (c) => /["']co["']/.test(c), msg: "欄名大小寫錯了：檔案中是大寫 \"CO\"，寫 \"co\" 會 KeyError: 'co'。" },
-    { test: (c) => /airQty\s*\.\s*mean\s*\(\s*\)|\w+\s*\.\s*mean\s*\(\s*\)/.test(c) && !/\[\s*["']CO["']\s*\]\s*\.\s*mean|\.CO\s*\.\s*mean/.test(c), msg: "直接對整個 DataFrame 呼叫 .mean() 會嘗試計算每一欄（含 SiteName 等文字欄）→ TypeError。要先選 CO 欄：airQty[\"CO\"].mean()。" },
+    { test: (c) => H.readCsvVars(c).filter(v => !H.assignments(c, v).some(rhs => /^\w+\s*(\[\s*["']|\.CO\b)/.test(rhs))).some(v => new RegExp("(^|[^\\w.])" + v + "\\s*\\.\\s*(mean|median)\\s*\\(\\s*(skipna\\s*=\\s*True\\s*)?\\)").test(c)), msg: "直接對整個 DataFrame 呼叫 .mean() 會嘗試計算每一欄（含 SiteName 等文字欄）→ TypeError。要先選 CO 欄：airQty[\"CO\"].mean()。" },
     { test: (c) => /\.mode\s*\(/.test(c) && !/\.median\s*\(/.test(c), msg: "mode() 是「眾數」，中位數是 median()。" }
   ],
   mockResult: { console: R`【平均數】
@@ -1546,7 +1555,28 @@ airQty.________(r"C:\Data\airQty.xlsx", sheet_name="__________", index=______)` 
     { test: (c) => /\.isin\s*\(\s*["']/.test(c), msg: "isin() 要傳入 list：isin([\"臺北市\", \"新北市\", \"高雄市\"])。傳字串會 TypeError: only list-like objects are allowed to be passed to isin()。" },
     { test: (c) => /台北市/.test(c), msg: "資料裡寫的是「臺北市」（臺），用「台北市」會一筆都篩不到。" },
     { test: (c) => /==\s*\[\s*["']臺北市/.test(c), msg: "County == [\"臺北市\", …] 是拿整欄和一個 list 逐一比較，長度不同會 ValueError。多值比對要用 .isin([...])。" },
-    { test: (c) => /^\s*\w+\s*\[\s*\w+\s*\[\s*["']County["']\s*\]\s*\.isin[^\n]*\]\s*$/m.test(c), msg: "篩選結果沒有存起來（沒有 airQty = ...），下一行匯出的仍是完整 76 列。請寫 airQty = airQty[...] 或 result = airQty[...] 再匯出 result。" }
+    { test: (c) => {
+        if (!/\.to_excel\s*\(/.test(c)) return false;
+        // ① 篩選運算式單獨一行、沒有接回任何變數
+        if (/^\s*\w+\s*\[[^\n=]*\.(isin|query)\s*\([^\n]*\]\s*$/m.test(c)) return true;
+        // ② 呼叫 to_excel 的變數，必須是「篩選過」的變數（可經由遮罩變數 cond 間接傳遞）
+        const callers = [...c.matchAll(/([A-Za-z_]\w*)\s*\.\s*to_excel\s*\(/g)].map(m => m[1]);
+        if (!callers.length) return false;                       // 鏈式寫法 airQty[...].to_excel(...) 直接匯出篩選結果
+        const asg = [...c.matchAll(/^[ \t]*([A-Za-z_]\w*)\s*=(?!=)\s*([^\n]*)$/gm)].map(m => ({ v: m[1], rhs: m[2] }));
+        const filtered = new Set();
+        let grew = true;
+        while (grew) {
+          grew = false;
+          asg.forEach(a => {
+            if (filtered.has(a.v)) return;
+            const viaMask = [...filtered].some(f => new RegExp("\\[\\s*" + f + "\\s*\\]|\\b" + f + "\\s*\\.\\s*(copy|reset_index)\\b|^" + f + "\\s*$").test(a.rhs));
+            if (/\.(isin|query)\s*\(/.test(a.rhs) || viaMask) { filtered.add(a.v); grew = true; }
+          });
+        }
+        // 最後一次賦值決定變數內容：若該變數最後被重新指定成未篩選的資料，也算錯
+        const lastOk = v => { const rs = asg.filter(a => a.v === v); return rs.length > 0 && filtered.has(v) && (/\.(isin|query)\s*\(/.test(rs[rs.length - 1].rhs) || [...filtered].some(f => new RegExp("\\b" + f + "\\b").test(rs[rs.length - 1].rhs))); };
+        return !callers.some(lastOk);
+      }, msg: "篩選結果沒有存到「要匯出的那個變數」：例如只寫 airQty[airQty[\"County\"].isin([...])] 而沒有 airQty = ...，或存成 result 卻匯出 airQty.to_excel(...)，匯出的仍是完整 76 列。請寫 airQty = airQty[...] 再 airQty.to_excel(...)，或 result = airQty[...] 再 result.to_excel(...)。" }
   ],
   mockResult: { file: { path: R`C:\Data\airQty.xlsx`, content: R`[工作表：空氣汙染指標]   （Excel 檔，以下為前 5 列預覽）
 SiteName  County  PSI  MajorPollutant  Status  SO2  CO    O3   PM10  PM2.5 ...
@@ -1628,9 +1658,15 @@ with open(r"C:\Data\outf.txt", mode="___", encoding="utf-8") as outf :
   },
   diagnostics: [
     { test: (c) => H.stmtInLoop(c, /open\s*\([^)]*["']w/), msg: "open(..., \"wt\") 寫在 for 迴圈裡面：每寫一筆就重新開檔，而 \"w\" 每次都會先清空檔案 → 最後檔案只剩最後一筆「雨,9」。把 with open 移到 for 的外面（上一層）。" },
-    { test: (c) => /\.write\s*\(\s*\w+\s*\)/.test(c) && !/\.write\s*\(\s*(f["']|str\(|["'])/.test(c) && !/\.write\s*\(\s*\w+\s*\+/.test(c), msg: "write() 只能寫入字串。如果直接 write(n) 或 write(tuple) 會出現 TypeError: write() argument must be str, not int / tuple。請用 f\"{w},{n}\\n\" 組成字串。" },
+    { test: (c) => [...c.matchAll(/\.write\s*\(\s*([A-Za-z_]\w*)\s*\)/g)].some(m => {
+        const v = m[1];
+        const fm = new RegExp("\\bfor\\s+[^\\n:]*\\b" + v + "\\b[^\\n:]*\\s+in\\s+([A-Za-z_]\\w*)").exec(c);
+        const isLoopVar = !!fm && !new RegExp("^[ \\t]*" + fm[1] + "\\s*=(?!=)\\s*\\[\\s*(f?[\"']|str\\s*\\()", "m").test(c);   // 迭代的是「已組好的字串 list」就合法
+        const isStrAssigned = new RegExp("^[ \\t]*" + v + "\\s*=(?!=)\\s*(f?[\"']|str\\s*\\(|[^\\n]*(\\+|\\.join\\s*\\(|\\.format\\s*\\())", "m").test(c);
+        return isLoopVar && !isStrAssigned;
+      }), msg: "write() 只能寫入字串。如果直接 write(n) 或 write(tuple) 會出現 TypeError: write() argument must be str, not int / tuple。請用 f\"{w},{n}\\n\" 組成字串。" },
     { test: (c) => H.accumInLoop(c, "dict").length > 0, msg: "d = dict() 寫在 for 迴圈裡面，計數會一直被清空。請移到 for 上方。" },
-    { test: (c) => /open\s*\([^)]*["']a[t]?["']/.test(c) && !/open\s*\([^)]*["']w/.test(c), msg: "（提醒）用 \"at\" 附加模式，每次重新執行 Cell 都會在檔尾再多 10 列。報表題建議用 \"wt\"。" },
+    { fatal: false, test: (c) => /open\s*\([^)]*["']a[t]?["']/.test(c) && !/open\s*\([^)]*["']w/.test(c), msg: "（提醒）用 \"at\" 附加模式，每次重新執行 Cell 都會在檔尾再多 10 列。報表題建議用 \"wt\"。" },
     { test: (c) => /\.write\s*\(/.test(c) && !/\\n/.test(c), msg: "沒有換行字元，10 筆會黏成一列：風,21北,14颱,14…。在每筆字串結尾加 \\n。" }
   ],
   mockResult: { file: { path: R`C:\Data\outf.txt`, content: R`風,21
@@ -1700,7 +1736,7 @@ print("灰階 :", img_gray.shape)` }
       { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
       { re: /imread\s*\(/, msg: "請用 plt.imread(fname) 讀入影像。" },
       { re: /\.shape\b(?!\s*\()/, msg: "要印出 .shape（屬性，不加括號）。" },
-      { re: /\[\s*:{1,2}\s*4\s*,\s*:{1,2}\s*4\s*(,\s*:\s*)?\]/, msg: "縮圖：img[::4, ::4, :]（列與行都要每 4 個取 1）。" },
+      { re: /\[\s*(0\s*)?::\s*4\s*,\s*(0\s*)?::\s*4\s*(,\s*:\s*)?\]/, msg: "縮圖：img[::4, ::4, :]（列與行都要每 4 個取 1）。" },
       { re: /0\.299/, msg: "灰階公式要用 0.299 * R。" },
       { re: /0\.587/, msg: "灰階公式要用 0.587 * G。" },
       { re: /0\.114/, msg: "灰階公式要用 0.114 * B。" },
@@ -1708,11 +1744,12 @@ print("灰階 :", img_gray.shape)` }
     ]
   },
   diagnostics: [
-    { test: (c) => /\[\s*:{1,2}\s*4\s*\]/.test(c) && !/\[\s*:{1,2}\s*4\s*,\s*:{1,2}\s*4/.test(c), msg: "img[::4] 只對第一個維度（列）取樣，寬度沒變 → shape (591, 1774, 3)，圖會被壓扁。要寫 img[::4, ::4, :]。" },
+    { test: (c) => /\[\s*::\s*4\s*\]/.test(c) && !/\[\s*::\s*4\s*,\s*::\s*4/.test(c), msg: "img[::4] 只對第一個維度（列）取樣，寬度沒變 → shape (591, 1774, 3)，圖會被壓扁。要寫 img[::4, ::4, :]。" },
+    { test: (c) => /\[\s*:\s*4\s*(,|\])/.test(c), msg: "單冒號 :4 是「裁切」前 4 個像素（img[:4, :4, :] 的 shape 是 (4, 4, 3)，只剩左上角一小塊），不是縮圖！每 4 個取 1 個必須用雙冒號 step：img[::4, ::4, :]。" },
     { test: (c) => /\.shape\s*\(\s*\)/.test(c), msg: "shape 是屬性不是方法：img.shape()  → TypeError: 'tuple' object is not callable。" },
     { test: (c) => /\[\s*:\s*,\s*:\s*,\s*3\s*\]/.test(c), msg: "通道索引只有 0、1、2（R、G、B），img[:, :, 3] 會 IndexError: index 3 is out of bounds for axis 2 with size 3。" },
     { test: (c) => /,\s*0\s*\]\s*\*\s*0\.114|0\.114\s*\*\s*\w+\s*\[\s*:\s*,\s*:\s*,\s*0\s*\]/.test(c), msg: "權重對錯通道了：0.114 是給 Blue（索引 2），Red（索引 0）是 0.299。" },
-    { test: (c) => /imread\s*\(\s*["'][^"']*["']\s*\)/.test(c) && !/imread\s*\(\s*r["']/.test(c) && /imread\s*\(\s*["'][Cc]:\\/.test(c), msg: "路徑字串沒有加 r：\"C:\\Data\\PyImages\\RedBall.jpg\" 中的 \\R 雖然剛好不是跳脫字元，但很危險（換成 \\news、\\test 就壞了）。養成老師的習慣：r\"C:\\...\"。" }
+    { fatal: false, test: (c) => /imread\s*\(\s*["'][^"']*["']\s*\)/.test(c) && !/imread\s*\(\s*r["']/.test(c) && /imread\s*\(\s*["'][Cc]:\\/.test(c), msg: "路徑字串沒有加 r：\"C:\\Data\\PyImages\\RedBall.jpg\" 中的 \\R 雖然剛好不是跳脫字元，但很危險（換成 \\news、\\test 就壞了）。養成老師的習慣：r\"C:\\...\"。" }
   ],
   mockResult: { console: R`原圖 : (2364, 1774, 3)
 縮圖 : (591, 444, 3)
@@ -1790,7 +1827,7 @@ plt.______()` }
     ]
   },
   diagnostics: [
-    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|legend|plot|grid)\s*\(/), msg: "plt.show() 寫在 title / legend 等設定的前面。show 之後這張圖就結束了，後面的設定會跑到一張新的空白圖上。把 plt.show() 移到最後一行。" },
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|legend|plot|bar|xticks|grid|savefig)\s*\(/), msg: "plt.show() 寫在 title / legend 等設定的前面。show 之後這張圖就結束了，後面的設定會跑到一張新的空白圖上。把 plt.show() 移到最後一行。" },
     { test: (c) => /plt\.(title|xlabel|ylabel)\s*=/.test(c), msg: "plt.title = \"...\" 是「賦值」，會把 title 函式蓋掉，之後呼叫 plt.title(...) 會 TypeError: 'str' object is not callable（要重啟 kernel）。正確是呼叫：plt.title(\"Line Chart\")。" },
     { test: (c) => /\.legend\s*\(/.test(c) && !/label\s*=/.test(c) && !/\.legend\s*\(\s*\[/.test(c), msg: "呼叫了 legend() 但沒有任何線有 label，會出現警告 No artists with labels found to put in legend，圖例是空的。在 plot 裡加 label=\"Y\"。" },
     { test: (c) => /\.show\b(?!\s*\()/.test(c), msg: "plt.show 沒有加括號，只是「提到」這個函式而沒有執行。要寫 plt.show()。" },
@@ -1878,7 +1915,8 @@ plt.show()` }
     { test: (c) => /\.bar\s*\(\s*\w+\s*\)/.test(c), msg: "plt.bar 只傳一個參數會出現 TypeError: bar() missing 1 required positional argument: 'height'。要傳 (x, height)。" },
     { test: (c) => /\.bar\s*\(\s*top10\s*\)/.test(c) || /\.bar\s*\(\s*\w+\.items\s*\(\s*\)\s*\)/.test(c), msg: "不能把 list of tuple 直接丟進 bar()。先拆成兩個串列：words = [w for w, n in top10]、counts = [n for w, n in top10]。" },
     { test: (c) => /FontProperties\s*\(/.test(c) && !/from\s+matplotlib\.font_manager\s+import\s+FontProperties|import\s+matplotlib\.font_manager/.test(c), msg: "用了 FontProperties 卻沒有匯入：from matplotlib.font_manager import FontProperties，否則 NameError。" },
-    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|bar|xticks)\s*\(/), msg: "plt.show() 寫太早，後面的設定不會出現在這張圖上。show 放最後。" }
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|legend|plot|bar|xticks|savefig)\s*\(/), msg: "plt.show() 寫太早，後面的設定不會出現在這張圖上。show 放最後。" },
+    { test: (c) => /FontProperties\s*\(/.test(c) && /msjh(bd|l)?\.(?!ttc["'\s)])\w+/i.test(c), msg: "字型檔路徑錯了：Windows 的微軟正黑體是 .ttc（TrueType Collection），不是 .ttf / .otf。寫錯副檔名會出現 FileNotFoundError（或中文仍是方塊 □）。請照老師的寫法：FontProperties(fname=r\"c:\\windows\\fonts\\msjh.ttc\", size=12)。" }
   ],
   mockResult: { chart: {
     chartType: "bar", title: "新聞字頻前10名", xLabel: "字", yLabel: "次數",
@@ -1949,6 +1987,7 @@ plt.show()` }
     { test: (c) => /\.scatter\s*\(\s*[^,()]+(\([^()]*\))?\s*\)/.test(c) && !/\.scatter\s*\([^)]*,/.test(c), msg: "scatter 只給一個參數會 TypeError: scatter() missing 1 required positional argument: 'y'。要同時給 x 與 y。" },
     { test: (c) => /\.plot\s*\(\s*\w+\s*\[\s*["']SO2["']\s*\]\s*,\s*\w+\s*\[\s*["']O3["']\s*\]\s*\)/.test(c), msg: "plt.plot 會把點依資料順序「連成線」，76 個測站會變成一團亂線。散佈圖請用 plt.scatter。" },
     { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.savefig\s*\(/), msg: "plt.savefig() 寫在 plt.show() 之後，存出來會是空白圖。老師筆記：savefig 必須在 show 之前，否則圖檔就會被清除。" },
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(title|xlabel|ylabel|legend|plot|scatter|bar|xticks|grid)\s*\(/), msg: "plt.show() 寫在 scatter / title / xlabel / ylabel / grid 等設定的前面。show 之後這張圖就結束了，後面的設定會畫到一張新的空白圖上。把 plt.show() 移到最後一行。" },
     { test: (c) => /["'](so2|o3|So2)["']/.test(c), msg: "欄名大小寫要與檔案一致：\"SO2\"、\"O3\"（O 是英文字母 O，不是數字 0），否則 KeyError。" },
     { test: (c) => /["']03["']|["']S02["']/.test(c), msg: "看起來你打成了數字 0：\"03\" / \"S02\"。欄名是英文字母 O：\"O3\"、\"SO2\"，否則 KeyError。" }
   ],
@@ -1966,6 +2005,285 @@ plt.show()` }
 });
 </script>
 <!-- CHECKPOINT: QUESTIONS_11_TO_20_DONE -->
+<script>
+"use strict";
+/* ===================== v2 補齊：第 21～23 題（期末三大高機率缺口） ===================== */
+
+/* ===================== 第 21 題 ===================== */
+QUESTIONS.push({
+  id: 21, lessonTag: "第十一堂", difficulty: "期末高機率", outputType: "console",
+  title: "例外處理：try / except FileNotFoundError / finally 讀取不存在的檔案",
+  prompt: "（Unit08 例外與處理）學校電腦上<b>沒有</b> <code>C:\\Data\\test.txt</code> 這個檔案，直接 <code>open(...).read()</code> 會中斷並拋出 FileNotFoundError（講義 Cell 7「檔案不存在」）。請用 <b>try / except FileNotFoundError / finally</b> 改寫：在 try 裡讀取並印出檔案內容；捕捉到 FileNotFoundError 時印出提示訊息（附上系統內建的錯誤訊息）；並在 finally 印出結束確認訊息。",
+  virtualEnv: { path: R`C:\Data`, fileName: "test.txt（⚠️ 此檔案刻意不存在）", filePreview: R`# Unit08 Cell 7「檔案不存在」：沒有 try 保護時直接執行
+open(r"C:\Data\test.txt", mode="rt", encoding="utf-8").read()
+→ FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Data\\test.txt'
+
+# Unit08 Cell 15「try 的完整寫法」
+# finally : 無論有沒有發生錯誤，或是發生錯誤有沒有被捕捉處理，finally區塊內的程式都會被執行
+#   - 正常執行
+#   - 有發生例外，也有被處理
+#   - 有發生例外，沒有被處理`, outputFilePath: "" },
+  teacherPreferredVars: ["e"],
+  teacherSolution: R`try :
+    print(open(r"C:\Data\test.txt", mode="rt", encoding="utf-8").read())
+except FileNotFoundError as e :
+    print("【錯誤】找不到檔案 :", e)
+finally :
+    print("【finally】程式執行結束")`,
+  lineByLine: [
+    ["try :", "把「可能出錯」的程式放進 try 區塊；try 後面一定要有冒號 :。"],
+    ["    print(open(r\"C:\\Data\\test.txt\", mode=\"rt\", encoding=\"utf-8\").read())", "講義 Cell 7 的匿名物件寫法：開檔 → read() → print。檔案不存在，這一行會拋出 FileNotFoundError，try 區塊剩下的程式直接跳過。"],
+    ["except FileNotFoundError as e :", "except 要和 try「左邊對齊」；只捕捉 FileNotFoundError（大小寫要完全一樣）。as e 把例外物件存進 e，就能使用系統內建的訊息。"],
+    ["    print(\"【錯誤】找不到檔案 :\", e)", "印出提示＋系統訊息：[Errno 2] No such file or directory: 'C:\\\\Data\\\\test.txt'。程式不會中斷。"],
+    ["finally :", "finally 同樣和 try 對齊：無論有沒有發生錯誤、錯誤有沒有被處理，都一定會執行。"],
+    ["    print(\"【finally】程式執行結束\")", "結束確認訊息（常用來關檔、釋放資源）。"]
+  ],
+  hints: [
+    { t: "結構口訣：try → except 錯誤類別 → finally，三個關鍵字左邊對齊、每行結尾都有冒號 :，底下的程式都要縮排 4 格。" },
+    { t: "骨架：", code: R`try :
+    開檔並讀取、印出
+except 錯誤類別 as e :
+    印出提示訊息 + e
+finally :
+    印出結束訊息` },
+    { t: "填空版：", code: R`___ :
+    print(open(r"C:\Data\test.txt", mode="rt", encoding="utf-8").read())
+______ FileNotFoundError as e :
+    print("【錯誤】找不到檔案 :", ___)
+_______ :
+    print("【finally】程式執行結束")` }
+  ],
+  validation: {
+    paths: [R`C:\Data\test.txt`],
+    rules: [
+      { re: /^\s*try\b/m, msg: "要用 try : 把「開檔讀取」包起來，否則檔案不存在時程式會直接中斷。" },
+      { re: /(^|[^\w.])open\s*\(/, msg: "try 裡面要用 open(...) 開啟 C:\\Data\\test.txt 並讀取。" },
+      { re: /^\s*except\s*\(?[^\n:]*\bFileNotFoundError\b/m, msg: "要捕捉「檔案不存在」的例外：except FileNotFoundError :（或 except FileNotFoundError as e :）。" },
+      { re: /^\s*finally\b/m, msg: "題目要求加上 finally : 區塊，印出結束確認訊息。" },
+      { check: "countAtLeast", re: /print\s*\(/g, n: 2, msg: "except 區塊要 print 提示訊息、finally 區塊也要 print 結束訊息（至少兩個 print）。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c, code) => {
+        const S = analyze(code).stmts;
+        const tries = S.map((s, i) => ({ s, i })).filter(o => o.s.kw === "try");
+        const opens = S.filter(s => /(^|[^\w.])open\s*\(/.test(s.masked));
+        return opens.some(o => !tries.some(t => {
+          if (o.startLine <= t.s.endLine) return false;
+          for (let j = t.i + 1; j < S.length; j++) if (S[j].indent <= t.s.indent) return S[j].startLine > o.startLine;
+          return true;
+        }));
+      }, msg: "open(...) 寫在 try 區塊「外面」（或根本沒有 try）：檔案不存在時，錯誤在進入 try 之前就發生了，except 根本接不到 → 程式直接中斷，出現 FileNotFoundError: [Errno 2] No such file or directory。要把開檔的那一行縮排放進 try : 底下。" },
+    { test: (c, code) => {
+        const S = analyze(code).stmts;
+        return S.some((s, i) => {
+          if (!/^(except|finally)$/.test(s.kw)) return false;
+          for (let j = i - 1; j >= 0; j--) {
+            if (S[j].indent < s.indent) return true;
+            if (S[j].indent === s.indent) return !/^(try|except|else)$/.test(S[j].kw);
+          }
+          return true;
+        });
+      }, msg: "except / finally 沒有和 try「左邊對齊」：它們縮排在 try 的區塊裡面，Python 會當成沒有對應的 try → SyntaxError: invalid syntax。try、except、finally 三個關鍵字的開頭必須在同一欄。" },
+    { test: (c) => [...c.matchAll(/^\s*except\s*\(?\s*([A-Za-z_]\w*)/gm)].some(m => m[1] !== "FileNotFoundError" && /^file_?not_?found/i.test(m[1])), msg: "例外類別名稱拼錯了：Python 區分大小寫，正確是 FileNotFoundError（F、N、F、E 大寫，結尾是 Error 不是 Exception）。拼錯時一發生錯誤就會變成 NameError: name '...' is not defined。" },
+    { test: (c) => /^\s*(try|finally)\s*$/m.test(c) || /^\s*except\b[^:\n]*$/m.test(c), msg: "try / except / finally 那一行結尾少了冒號 :。它們都是「區塊開頭」，跟 if、for 一樣一定要用 : 結尾 → 否則 SyntaxError: expected ':'。" },
+    { test: (c) => /^\s*catch\b/m.test(c), msg: "Python 沒有 catch（那是 Java / JavaScript 的寫法）。Python 捕捉例外用 except：except FileNotFoundError as e :。" }
+  ],
+  mockResult: { console: R`【錯誤】找不到檔案 : [Errno 2] No such file or directory: 'C:\\Data\\test.txt'
+【finally】程式執行結束` }
+});
+
+/* ===================== 第 22 題 ===================== */
+QUESTIONS.push({
+  id: 22, lessonTag: "第九堂", difficulty: "期末高機率", outputType: "console",
+  title: "遺漏值偵測與刪除 + iloc／loc：isna().sum()、dropna(subset=...)、取前 3 列",
+  prompt: "（Unit05 DataFrame 遺漏值的偵測與處理 ＋ .iloc / .loc）讀入 <code>C:\\Data\\PyData\\AirQty2016-06-01_UTF8.csv</code>，依序完成：① 用 <code>.isna().sum()</code> 印出<b>每個欄位</b>的遺漏值數量；② 用 <code>.dropna(subset=[\"CO\", \"O3\"])</code> 只刪除 <code>CO</code> 或 <code>O3</code> 有遺漏值的列，<b>結果要保留下來</b>，並印出新的 shape；③ 用 <code>.iloc</code>（或 <code>.loc</code>）取出刪除後資料<b>前 3 列</b>的 <code>SiteName</code> 與 <code>CO</code> 兩欄並印出。",
+  virtualEnv: { path: R`C:\Data\PyData`, fileName: "AirQty2016-06-01_UTF8.csv", filePreview: AIRQTY_PREVIEW + R`
+
+# 欄位位置（.iloc 用的整數索引，從 0 開始）
+#  0 SiteName  1 County  2 PSI  3 MajorPollutant  4 Status  5 SO2  6 CO  7 O3  8 PM10 ...
+# 講義：.iloc[ ] : 使用 index（位置）    .loc[ ] : 使用 label（標籤，切片「含」終點）
+# 講義：inplace=True  : 會將物件本身變更，不回傳任何東西
+#       inplace=False : 不會將物件本身變更，只會回傳變更後的結果`, outputFilePath: "" },
+  teacherPreferredVars: ["fname", "airQty"],
+  teacherSolution: R`import pandas as pd
+
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+
+# step 1 : 觀察每個 column 的遺漏值
+print(airQty.isna().sum(axis=0))
+
+# step 2 : 只刪除 CO 或 O3 有遺漏值的 row，結果要接回 airQty
+airQty = airQty.dropna(subset=["CO", "O3"])
+print(airQty.shape)
+
+# step 3 : iloc 用位置 : 前 3 列、第 0 欄(SiteName) 與 第 6 欄(CO)
+print(airQty.iloc[:3, [0, 6]])`,
+  lineByLine: [
+    ["print(airQty.isna().sum(axis=0))", "isna() 把每格變成 True/False（是不是 NaN）；sum(axis=0) 逐欄加總 True 的個數 → 每欄遺漏值數量（CO 1、O3 2、MajorPollutant 75…）。兩個方法都要加括號。"],
+    ["airQty = airQty.dropna(subset=[\"CO\", \"O3\"])", "subset 指定只看 CO、O3 兩欄，有 NaN 的列才刪除。dropna 預設 inplace=False「只回傳結果、不改原物件」，所以一定要用 airQty = 接回來。"],
+    ["print(airQty.shape)", "CO 缺 1 列（關山）、O3 缺 2 列，三列互不重複 → 76 - 3 = 73 列：(73, 17)。"],
+    ["print(airQty.iloc[:3, [0, 6]])", "iloc 只吃「整數位置」：:3 = 前 3 列；[0, 6] = 第 0 欄 SiteName 與第 6 欄 CO。注意 index 1（關山）已被刪除，所以印出的 index 是 0、2、3。"],
+    ["# 另解：airQty.loc[:, [\"SiteName\", \"CO\"]].head(3)", "loc 用「標籤」（欄名字串）；列標籤切片含終點，刪除後 index 不連續，用 head(3) 取前 3 列最保險。"]
+  ],
+  hints: [
+    { t: "三個步驟各一個 print：① isna().sum() → ② dropna(subset=...) 並接回變數、印 shape → ③ iloc 用整數位置、loc 用欄名字串。" },
+    { t: "骨架：", code: R`airQty = pd.read_csv(路徑, encoding=...)
+print(airQty.isna().sum())
+airQty = airQty.dropna(subset=[兩個欄名])
+print(airQty.shape)
+print(airQty.iloc[前3列, [欄位位置們]])` },
+    { t: "填空版：", code: R`import pandas as pd
+fname = r"C:\Data\PyData\AirQty2016-06-01_UTF8.csv"
+airQty = pd.read_csv(fname, sep=",", encoding="utf-8", engine="python")
+print(airQty.____().sum(axis=0))
+airQty = airQty.______(subset=["CO", "___"])
+print(airQty._____)
+print(airQty.____[:3, [___, ___]])` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyData\AirQty2016-06-01_UTF8.csv`],
+    rules: [
+      { re: /read_csv\s*\(/, msg: "請先用 pd.read_csv 讀入資料。" },
+      { re: /\.(isna|isnull)\s*\(\s*\)\s*\.\s*sum\s*\(/, msg: "步驟①：用 airQty.isna().sum() 印出每個欄位的遺漏值數量（isna 與 sum 都要加括號）。" },
+      { test: (c) => [...c.matchAll(/\.dropna\s*\(([^)]*)\)/g)].some(m => { const sm = /subset\s*=\s*\[([^\]]*)\]/.exec(m[1]); return !!sm && /["']CO["']/.test(sm[1]) && /["']O3["']/.test(sm[1]); }), msg: "步驟②：用 dropna(subset=[\"CO\", \"O3\"]) 只刪除 CO 或 O3 有遺漏值的列。" },
+      { re: /\.shape\b(?!\s*\()/, msg: "步驟②：刪除後要印出新的 .shape（屬性，不加括號）。" },
+      { test: (c) => {
+          if (/\.iloc\s*\[\s*(0\s*)?:\s*3\s*,\s*\[\s*0\s*,\s*6\s*\]\s*\]/.test(c)) return true;
+          const rows3 = /\.iloc\s*\[\s*(0\s*)?:\s*3\b/.test(c) || /\.head\s*\(\s*3\s*\)/.test(c) || /\.loc\s*\[\s*(0\s*)?:\s*3\s*,/.test(c);
+          return /\.(iloc|loc)\s*\[/.test(c) && rows3 && H.hasMultiCol(c, ["SiteName", "CO"]);
+        }, msg: "步驟③：取前 3 列的 SiteName 與 CO：airQty.iloc[:3, [0, 6]]（iloc 用位置），或 airQty.loc[:, [\"SiteName\", \"CO\"]].head(3)（loc 用標籤）。提醒：刪除後 index 1 已不存在，loc[:2] 只會剩 2 列。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => /\.(isna|isnull)\b(?!\s*\()/.test(c), msg: "isna 忘了加括號：airQty.isna.sum() 中的 airQty.isna 只是「方法本身」，不是結果 → AttributeError: 'method' object has no attribute 'sum'。要寫 airQty.isna().sum()。" },
+    { test: (c) => /\.dropna\s*\(/.test(c) && !/^[ \t]*\w+\s*=(?!=)[^\n]*\.dropna\s*\(/m.test(c) && !/inplace\s*=\s*True/.test(c), msg: "dropna() 的結果沒有保留：預設 inplace=False「不會改變 airQty 本身，只會將運算後的結果 return」。沒有接回變數的話，airQty 仍是 76 列，後面的 iloc 還會取到 CO 是 NaN 的關山。請寫 airQty = airQty.dropna(subset=[...])，或加上 inplace=True（二擇一）。" },
+    { test: (c) => /^[ \t]*\w+\s*=(?!=)[^\n]*\.dropna\s*\([^)]*inplace\s*=\s*True/m.test(c), msg: "inplace=True 和「= 接回」不能同時用：講義說 inplace=True「會將物件本身變更，不回傳任何東西，也就是 None」→ airQty 變成 None，下一行 airQty.shape 會 AttributeError: 'NoneType' object has no attribute 'shape'。二擇一：airQty = airQty.dropna(...) 或 airQty.dropna(..., inplace=True)。" },
+    { test: (c) => /\.iloc\s*\[[^\]]*["']/.test(c), msg: "iloc 只接受「整數位置」，不能放欄名字串 → IndexError: .iloc requires numeric indexers。SiteName 是第 0 欄、CO 是第 6 欄：airQty.iloc[:3, [0, 6]]；想用欄名請改用 loc：airQty.loc[:, [\"SiteName\", \"CO\"]].head(3)。" },
+    { test: (c) => [...c.matchAll(/\.dropna\s*\(([^)]*)\)/g)].some(m => !/subset\s*=/.test(m[1]) && !/axis\s*=\s*1/.test(m[1])), msg: "dropna() 沒有指定 subset，會刪除「任何一欄」有 NaN 的列。MajorPollutant 有 75 個遺漏值，唯一有值的三重站 O3 又是 NaN → 全部 76 列都被刪光，shape 變成 (0, 17)！請寫 dropna(subset=[\"CO\", \"O3\"])。" }
+  ],
+  mockResult: { console: R`SiteName           0
+County             0
+PSI                0
+MajorPollutant    75
+Status             0
+SO2                0
+CO                 1
+O3                 2
+PM10               1
+PM2.5              0
+NO2                0
+WindSpeed          4
+WindDirec          4
+FPMI               0
+NOx                0
+NO                 0
+PublishTime        0
+dtype: int64
+(73, 17)
+  SiteName    CO
+0       麥寮  0.11
+2       馬公  0.09
+3       金門  0.08` }
+});
+
+/* ===================== 第 23 題 ===================== */
+QUESTIONS.push({
+  id: 23, lessonTag: "第十堂", difficulty: "期末高機率", outputType: "file",
+  title: "subplot 並排原圖與灰階圖 → savefig 存檔（必須在 show 之前）",
+  prompt: "（Unit06 plt.subplot() 切割畫面 ＋ 灰階轉換 ＋ savefig）請讀入 <code>C:\\Data\\PyImages\\各種蔬果.jpg</code>，用公式 <code>Gray = 0.299*R + 0.587*G + 0.114*B</code> 轉成灰階；再用 <code>plt.subplot(1, 2, 1)</code> 與 <code>plt.subplot(1, 2, 2)</code> 把<b>原圖（左）</b>與<b>灰階圖（右，cmap=\"gray\"）</b>並排顯示，並用 <code>plt.savefig()</code> 存成 <code>C:\\Data\\各種蔬果.jpg</code>。<b>老師提醒：savefig 必須寫在 plt.show() 之前，否則圖檔就會被清除。</b>",
+  virtualEnv: { path: R`C:\Data\PyImages`, fileName: "各種蔬果.jpg", filePreview: R`# Unit06 老師範例（Cell 47）
+fname = r"C:\Data\PyImages\各種蔬果.jpg"
+img = plt.imread(fname)                 → numpy.ndarray，shape = (高, 寬, 3)
+img_gray = img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114   → 二維 (高, 寬)
+plt.imshow(img_gray, cmap="gray")      # cmap : color map
+plt.savefig(r"C:\Data\各種蔬果.jpg")    # 將影像檔案存檔，必須在plt.show()之前，否則圖檔就會被清除
+plt.show()
+
+# plt.subplot(列數, 行數, 第幾格)：第幾格從 1 開始，由左而右、由上而下編號
+#   plt.subplot(1, 2, 1) → 左格    plt.subplot(1, 2, 2) → 右格`, outputFilePath: R`C:\Data\各種蔬果.jpg` },
+  teacherPreferredVars: ["fname", "img", "img_gray"],
+  teacherSolution: R`import matplotlib.pyplot as plt
+
+fname = r"C:\Data\PyImages\各種蔬果.jpg"
+img = plt.imread(fname)
+img_gray = img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114
+
+plt.figure(figsize=[6, 3])
+
+plt.subplot(1, 2, 1)
+plt.imshow(img)
+
+plt.subplot(1, 2, 2)
+plt.imshow(img_gray, cmap="gray")      # cmap : color map
+
+plt.tight_layout()
+plt.savefig(r"C:\Data\各種蔬果.jpg")    # 將影像檔案存檔，必須在plt.show()之前，否則圖檔就會被清除
+plt.show()`,
+  lineByLine: [
+    ["img = plt.imread(fname)", "讀入影像 → (高, 寬, 3) 的 ndarray。"],
+    ["img_gray = img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114", "R、G、B 三個通道加權相加 → 二維灰階陣列（少了通道維度）。"],
+    ["plt.figure(figsize=[6, 3])", "建立一張寬 6 高 3 的畫布，左右各放一張圖。"],
+    ["plt.subplot(1, 2, 1)", "把畫面切成 1 列 2 行，接下來畫在「第 1 格（左）」。格子編號從 1 開始，不是 0。"],
+    ["plt.imshow(img)", "左格顯示原圖（三維 RGB，不需要 cmap）。"],
+    ["plt.subplot(1, 2, 2)", "切換到第 2 格（右）。"],
+    ["plt.imshow(img_gray, cmap=\"gray\")", "二維陣列一定要指定 cmap=\"gray\"，否則 matplotlib 會用預設的彩色色票（viridis）畫成黃綠紫的假色圖。"],
+    ["plt.tight_layout()", "自動調整兩格的間距（老師在規則 subplot 範例中使用）。"],
+    ["plt.savefig(r\"C:\\Data\\各種蔬果.jpg\")", "存檔！必須在 show 之前：show 之後目前的圖就被清除，存出來會是空白圖。"],
+    ["plt.show()", "最後才顯示。"]
+  ],
+  hints: [
+    { t: "流程：imread → 灰階公式 → subplot(1, 2, 1) + imshow(原圖) → subplot(1, 2, 2) + imshow(灰階, cmap=\"gray\") → savefig → show（show 永遠最後）。" },
+    { t: "骨架：", code: R`img = plt.imread(路徑)
+img_gray = R*0.299 + G*0.587 + B*0.114
+plt.subplot(1, 2, 第1格)
+plt.imshow(原圖)
+plt.subplot(1, 2, 第2格)
+plt.imshow(灰階, cmap=?)
+plt.savefig(輸出路徑)
+plt.show()` },
+    { t: "填空版：", code: R`import matplotlib.pyplot as plt
+fname = r"C:\Data\PyImages\各種蔬果.jpg"
+img = plt.imread(fname)
+img_gray = img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114
+plt.figure(figsize=[6, 3])
+plt.subplot(1, 2, ___)
+plt.imshow(img)
+plt.subplot(1, 2, ___)
+plt.imshow(img_gray, cmap="______")
+plt._______(r"C:\Data\各種蔬果.jpg")
+plt.______()` }
+  ],
+  validation: {
+    paths: [R`C:\Data\PyImages\各種蔬果.jpg`, R`C:\Data\各種蔬果.jpg`],
+    rules: [
+      { any: [/import\s+matplotlib\.pyplot\s+as\s+\w+/, /from\s+matplotlib\s+import\s+pyplot/], msg: "要 import matplotlib.pyplot as plt。" },
+      { re: /imread\s*\(/, msg: "請用 plt.imread(fname) 讀入影像。" },
+      { test: (c) => /0\.299/.test(c) && /0\.587/.test(c) && /0\.114/.test(c), msg: "灰階公式：img[:, :, 0]*0.299 + img[:, :, 1]*0.587 + img[:, :, 2]*0.114。" },
+      { test: (c) => (/subplot\s*\(\s*1\s*,\s*2\s*,\s*1\s*\)/.test(c) || /subplot\s*\(\s*121\s*\)/.test(c)) && (/subplot\s*\(\s*1\s*,\s*2\s*,\s*2\s*\)/.test(c) || /subplot\s*\(\s*122\s*\)/.test(c)), msg: "要用 plt.subplot(1, 2, 1) 與 plt.subplot(1, 2, 2) 把畫面切成左右兩格（格子編號從 1 開始）。" },
+      { check: "countAtLeast", re: /\.imshow\s*\(/g, n: 2, msg: "兩格各要一個 plt.imshow(...)：左格原圖、右格灰階圖。" },
+      { re: /\.savefig\s*\(/, msg: "要用 plt.savefig(r\"C:\\Data\\各種蔬果.jpg\") 把整張圖存檔。" },
+      { re: /\.show\s*\(\s*\)/, msg: "最後要 plt.show() 顯示圖表。" }
+    ]
+  },
+  diagnostics: [
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.savefig\s*\(/), msg: "plt.savefig() 寫在 plt.show() 之後！老師的註解：「將影像檔案存檔，必須在plt.show()之前，否則圖檔就會被清除」→ 存出來的 C:\\Data\\各種蔬果.jpg 會是一張空白圖。把 savefig 移到 show 的上一行。" },
+    { test: (c) => /\.imshow\s*\(/.test(c) && !/cmap\s*=\s*["']gray["']/.test(c), msg: "灰階圖忘了加 cmap=\"gray\"：二維陣列沒有指定色票時，matplotlib 會用預設的 viridis 彩色色票，畫出黃綠紫的「假色圖」而不是灰階。要寫 plt.imshow(img_gray, cmap=\"gray\")。" },
+    { test: (c) => [...c.matchAll(/subplot\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/g)].some(m => +m[3] < 1 || +m[3] > (+m[1]) * (+m[2])), msg: "subplot 的格子編號是從 1 開始（不是 0），最大到 列數×行數。plt.subplot(1, 2, 0) 會出現 ValueError: num must be an integer with 1 <= num <= 2, not 0。左格是 1、右格是 2。" },
+    { test: (c) => H.orderWrong(c, /\.show\s*\(\s*\)/, /\.(subplot|imshow|title|tight_layout)\s*\(/), msg: "plt.show() 寫在 subplot / imshow 的前面：show 之後這張圖就結束了，後面的子圖會畫到一張新的畫布上，左右兩張圖無法並排。plt.show() 要放在最後一行。" }
+  ],
+  mockResult: { file: { path: R`C:\Data\各種蔬果.jpg`, binary: true, content: R`(JPG 影像檔，無法以記事本閱讀)
+畫布：figsize=[6, 3]，plt.subplot 切成 1 列 × 2 行
+  ┌───────────────┬───────────────┐
+  │ subplot(1,2,1)│ subplot(1,2,2)│
+  │  原圖（RGB）   │ 灰階 cmap=gray │
+  └───────────────┴───────────────┘
+# savefig 在 show 之前 → 存到完整的並排圖；
+# 若寫在 show 之後 → 只會存到一張空白圖。` } }
+});
+</script>
+<!-- CHECKPOINT: QUESTIONS_21_TO_23_DONE -->
 <script>
 "use strict";
 /* ==========================================================================
@@ -2190,7 +2508,42 @@ const H = {
     while ((mb = gb.exec(code))) { if (mb.index > ma.index) return true; }
     return false;
   },
-  nospace(code) { return analyze(code).clean.replace(/\s+/g, ""); }
+  nospace(code) { return analyze(code).clean.replace(/\s+/g, ""); },
+  /* v2：收集所有「合法的多欄位選取」所用的欄名清單（不鎖欄位順序）
+     支援 df[[...]]、df.loc[列, [...]]、cols = [...] 再 df[cols] / df.loc[列, cols] */
+  multiColLists(code) {
+    const c = analyze(code).clean;
+    const names = s => (s.match(/["'][^"'\n]*["']/g) || []).map(x => x.slice(1, -1));
+    const out = [];
+    let m;
+    const reDbl = /\[\s*\[([^\[\]]*)\]\s*\]/g;
+    while ((m = reDbl.exec(c))) out.push(names(m[1]));
+    const reLoc = /\.loc\s*\[[^\[\],]*,\s*\[([^\[\]]*)\]\s*\]/g;
+    while ((m = reLoc.exec(c))) out.push(names(m[1]));
+    const reVar = /^[ \t]*([A-Za-z_]\w*)\s*=\s*\[([^\[\]]*)\]\s*$/gm;
+    while ((m = reVar.exec(c))) {
+      const v = m[1];
+      if (new RegExp("[\\w\\])]\\s*\\[\\s*" + v + "\\s*\\]|\\.loc\\s*\\[[^\\[\\],]*,\\s*" + v + "\\s*\\]").test(c)) out.push(names(m[2]));
+    }
+    return out;
+  },
+  hasMultiCol(code, cols) { return H.multiColLists(code).some(l => cols.every(n => l.includes(n))); },
+  /* v2：單層中括號選多欄 df["A", "B"] → KeyError（cols 中任兩個欄名出現在同一層 [ ] 內） */
+  singleBracketMulti(code, cols) {
+    const c = analyze(code).clean;
+    const alt = cols.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    return new RegExp("[\\w\\])]\\s*\\[\\s*[\"'](" + alt + ")[\"']\\s*,\\s*[\"'](" + alt + ")[\"']").test(c);
+  },
+  /* v2：由 read_csv 接回來的 DataFrame 變數名稱 */
+  readCsvVars(code) {
+    const c = analyze(code).clean;
+    return [...c.matchAll(/^[ \t]*([A-Za-z_]\w*)\s*=\s*(?:\w+\s*\.\s*)?read_csv\s*\(/gm)].map(m => m[1]);
+  },
+  /* v2：某變數最後一次「整個被重新賦值」的右側內容（不含 df[...] = 欄位賦值） */
+  assignments(code, name) {
+    const c = analyze(code).clean;
+    return [...c.matchAll(new RegExp("^[ \\t]*" + name + "\\s*=(?!=)\\s*([^\\n]*)$", "gm"))].map(m => m[1]);
+  }
 };
 
 /* ==========================================================================
@@ -2312,6 +2665,7 @@ function reTest(re, s) { re.lastIndex = 0; const ok = re.test(s); re.lastIndex =
 function checkRule(rule, A, q) {
   const clean = A.clean;
   if (rule.anyOf) return rule.anyOf.some(r => checkRule(r, A, q));
+  if (typeof rule.test === "function") return !!rule.test(clean, A);   // v2：自訂判斷函式（不綁變數名稱的結構檢查）
   if (!rule.check) {
     if (rule.re) return reTest(rule.re, clean);
     if (rule.any) return rule.any.some(r => reTest(r, clean));
@@ -2417,15 +2771,20 @@ function evaluateUserCode(rawCode, question) {
     if (!ok) result.ruleFails.push({ msg: rule.msg });
   });
 
-  result.pass = result.syntaxErrors.length === 0 && result.ruleFails.length === 0;
+  // v2：無論 ruleFails 是否為空，一律先跑 diagnostics。
+  //   fatal !== false（預設）→ 致命邏輯錯誤：放進 diagHits 並阻斷過關
+  //   fatal === false        → 提醒性質：併入 warnings（黃色提醒框），不阻斷過關
+  (question.diagnostics || []).forEach(dg => {
+    let hit = false;
+    try { hit = !!dg.test(A.clean, code); } catch (e) { hit = false; }
+    if (!hit) return;
+    if (dg.fatal === false) result.warnings.push({ title: "🧑‍🏫 家教提醒（不扣分）", msg: dg.msg });
+    else result.diagHits.push(dg.msg);
+  });
 
-  if (!result.pass) {
-    (question.diagnostics || []).forEach(dg => {
-      let hit = false;
-      try { hit = !!dg.test(A.clean, code); } catch (e) { hit = false; }
-      if (hit) result.diagHits.push(dg.msg);
-    });
-  } else {
+  result.pass = result.syntaxErrors.length === 0 && result.ruleFails.length === 0 && result.diagHits.length === 0;
+
+  if (result.pass) {
     // 命名彩蛋：只提醒、不扣分
     const missing = (question.teacherPreferredVars || []).filter(nm => !new RegExp("(^|[^\\w.])" + nm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\w)").test(A.masked));
     if (missing.length) result.egg = `💡 邏輯完全正確！（小提醒：老師習慣命名為 ${missing.map(x => "<code>" + escapeHtml(x) + "</code>").join("、")} 喔，考試時用你順手的命名也完全沒問題！）`;
@@ -2731,6 +3090,10 @@ function runQuestion(q, card, silent) {
     if (!res.empty) state.status[q.id] = res.pass ? "pass" : "fail";
     state.codes[q.id] = ta.value;
     saveState(true);
+  } else if (!res.empty && state.status[q.id] && state.status[q.id] !== (res.pass ? "pass" : "fail")) {
+    // v2：載入時重新批改舊作答（不加作答次數）；若新版引擎判定結果不同（例如舊版誤判過關），同步更新進度
+    state.status[q.id] = res.pass ? "pass" : "fail";
+    saveState();
   }
   renderOutput(card, q, res);
   updateAttempts(card, q);
